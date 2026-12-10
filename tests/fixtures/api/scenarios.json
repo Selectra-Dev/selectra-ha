@@ -64,7 +64,8 @@
     "lang": "ja",
     "time_zone": "Asia/Tokyo",
     "answers": {
-      "postcode": "100-0001"
+      "postcode": "100-0001",
+      "provider_id": "326"
     },
     "expect": {
       "category": "flat_rate"
