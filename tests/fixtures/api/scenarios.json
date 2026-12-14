@@ -76,7 +76,10 @@
     "lang": "fr",
     "time_zone": "Europe/Brussels",
     "answers": {
-      "postcode": "1000"
+      "postcode": "1000",
+      "provider_id": "7577",
+      "offer_id": "87059",
+      "option_id": "131"
     },
     "expect": {
       "category": "flat_rate"
