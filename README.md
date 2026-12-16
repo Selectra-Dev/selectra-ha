@@ -303,6 +303,19 @@ entity: binary_sensor.edf_tempo_planned_run
 title: EDF   # optional; defaults to the provider
 ```
 
+### The price bar in a tile
+
+Any **tile** on any dashboard can show today's prices as a thin bar chart, with the price now and a line for the time now: edit the tile → **Features** → **Add feature** → **Selectra price today**. Under a Selectra tile it follows that contract; under any other tile — your washing machine's plug, the EV charger — pick the contract, so you see when power is cheap right where you switch the device.
+
+```yaml
+type: tile
+entity: switch.washing_machine
+features:
+  - type: custom:selectra-price-bar
+    entity: binary_sensor.edf_tempo_planned_run
+    price_unit: minor   # optional; ct/kWh, ¢/kWh…
+```
+
 ### Your own cards
 
 The sensors work in any card. **An Entities card** with the day summary:

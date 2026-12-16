@@ -77,6 +77,9 @@ def test_dashboard_section_and_badge_ship_with_the_card() -> None:
     assert 'strategyType: "dashboard"' in card
     assert 'strategyType: "section"' in card
     assert "window.customBadges" in card
+    # The tile feature: Edit tile → Features → Add feature lists it.
+    assert 'customElements.define("selectra-price-bar"' in card
+    assert "window.customCardFeatures" in card
 
 
 async def test_entries_loading_together_register_the_card_once(
