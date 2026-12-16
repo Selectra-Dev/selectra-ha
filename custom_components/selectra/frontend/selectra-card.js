@@ -1010,14 +1010,24 @@ function unitOf(config) {
   return config?.price_unit === "minor" ? { price_unit: "minor" } : {};
 }
 
-/** The price unit choice of a page, worded for the first of its contracts that has one. */
+/**
+ * The price unit choice of a page, worded with every currency on it that has
+ * a smaller unit: "€/kWh · $/kWh" or "ct/kWh · ¢/kWh". Each card then shows
+ * its own contract's currency; null when none of them has a smaller unit.
+ */
 function pageUnitChoice(hass, contracts) {
   const language = hass.locale?.language || hass.language;
+  const main = new Set();
+  const minor = new Set();
   for (const contract of contracts) {
     const units = priceUnitChoice(hass.states?.[contract.entities.planned_run]?.attributes?.currency, language);
-    if (units) return units;
+    if (units) {
+      main.add(units[0].label);
+      minor.add(units[1].label);
+    }
   }
-  return null;
+  if (!main.size) return null;
+  return [{ value: "main", label: [...main].join(" · ") }, { value: "minor", label: [...minor].join(" · ") }];
 }
 
 function noContractCard(hass) {
