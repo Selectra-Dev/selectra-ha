@@ -511,17 +511,36 @@ class SelectraCardEditor extends HTMLElement {
  * ------------------------------------------------------------------------- */
 
 /** Every block, in the order it appears, and whether it shows by default. */
+/** The blocks of one contract, and whether each shows when nobody chose. */
 const BLOCKS = [
-  { key: "show_card", default: true },
-  { key: "show_price_history", default: true },
-  { key: "show_run_history", default: true },
-  { key: "show_details", default: false },
+  { key: "show_card", default: () => true },
+  // A flat or time-of-use price repeats itself day after day; only a dynamic one changes.
+  { key: "show_price_history", default: (contract) => contract.dynamic },
+  { key: "show_run_history", default: () => true },
+  { key: "show_details", default: () => false },
 ];
 
-function shows(config, key) {
-  const block = BLOCKS.find((b) => b.key === key);
-  const value = config ? config[key] : undefined;
-  return value === undefined ? (block ? block.default : true) : Boolean(value);
+/** What a block shows when this contract has no choice of its own: the page's choice, else the default. */
+function blockDefault(config, contract, key) {
+  const value = config?.[key];
+  return value === undefined ? BLOCKS.find((b) => b.key === key).default(contract) : Boolean(value);
+}
+
+/** Whether a block shows for this contract: its own choice, else the page's, else the default. */
+function shows(config, contract, key) {
+  const own = config?.per_contract?.[contract.deviceId]?.[key];
+  return own === undefined ? blockDefault(config, contract, key) : Boolean(own);
+}
+
+/** Keep only the choices that differ from what would show anyway, so later defaults still apply. */
+function choicesOf(config, contract, values) {
+  const choices = {};
+  for (const block of BLOCKS) {
+    if (values[block.key] !== undefined && Boolean(values[block.key]) !== blockDefault(config, contract, block.key)) {
+      choices[block.key] = Boolean(values[block.key]);
+    }
+  }
+  return choices;
 }
 
 /** Each Selectra contract, with its entities by what they are. */
@@ -542,6 +561,7 @@ function selectraContracts(hass) {
   }
   return [...contracts.values()]
     .filter((c) => c.entities.planned_run)
+    .map((c) => ({ ...c, dynamic: hass.states?.[c.entities.planned_run]?.attributes?.mode === "dynamic" }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -564,12 +584,12 @@ function contractCards(hass, contract, config) {
   const e = contract.entities;
   const rows = (ids) => ids.filter(Boolean).map((id) => row(hass, contract, id));
   const cards = [];
-  if (shows(config, "show_card")) {
+  if (shows(config, contract, "show_card")) {
     cards.push({ type: "custom:selectra-card", entity: e.planned_run });
   } else {
     cards.push({ type: "heading", heading: contract.name, icon: "mdi:flash" });
   }
-  if (shows(config, "show_price_history") && e.current_price) {
+  if (shows(config, contract, "show_price_history") && e.current_price) {
     cards.push({
       type: "history-graph",
       title: t("price_history"),
@@ -577,7 +597,7 @@ function contractCards(hass, contract, config) {
       entities: rows([e.current_price, e.feed_in_price]),
     });
   }
-  if (shows(config, "show_run_history")) {
+  if (shows(config, contract, "show_run_history")) {
     cards.push({
       type: "history-graph",
       title: t("run_history"),
@@ -585,7 +605,7 @@ function contractCards(hass, contract, config) {
       entities: rows([e.planned_run]),
     });
   }
-  if (shows(config, "show_details")) {
+  if (shows(config, contract, "show_details")) {
     cards.push({
       type: "entities",
       title: t("details"),
@@ -665,29 +685,61 @@ class SelectraStrategyEditor extends HTMLElement {
       this._form = document.createElement("ha-form");
       // The section picks one contract, so its picker is labelled with the singular word ("details" is "Contract").
       this._form.computeLabel = (schema) => text(this._hass, schema.name === "entity" ? "details" : schema.name);
-      this._form.addEventListener("value-changed", (event) => {
-        const config = { ...this._config, ...event.detail.value };
-        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
-      });
+      this._form.addEventListener("value-changed", (event) => this._changed(event.detail.value));
       this.appendChild(this._form);
     }
-    const data = { ...this._config };
-    for (const block of BLOCKS) {
-      data[block.key] = shows(this._config, block.key);
-    }
-    const schema = this.section
-      ? [{ name: "entity", selector: { entity: { integration: "selectra", domain: "binary_sensor" } } }]
-      : [
+    const blockSwitches = BLOCKS.map((block) => ({ name: block.key, selector: { boolean: {} } }));
+    const data = {};
+    let schema;
+    if (this.section) {
+      // One contract: its switches sit right under the picker.
+      const all = selectraContracts(this._hass);
+      const contract = all.find((c) => c.entities.planned_run === this._config.entity) || all[0];
+      data.entity = this._config.entity;
+      for (const block of BLOCKS) data[block.key] = contract ? shows(this._config, contract, block.key) : false;
+      schema = [{ name: "entity", selector: { entity: { integration: "selectra", domain: "binary_sensor" } } }, ...blockSwitches];
+    } else {
+      // Every contract gets its own fold with the same switches, so one can differ from the others.
+      const contracts = pickContracts(this._hass, this._config.contracts);
+      data.contracts = this._config.contracts || [];
+      data.show_badges = this._config.show_badges !== false;
+      schema = [
         { name: "contracts", selector: { device: { multiple: true, filter: { integration: "selectra" } } } },
         { name: "show_badges", selector: { boolean: {} } },
       ];
-    if (!this.section) data.show_badges = this._config.show_badges !== false;
-    for (const block of BLOCKS) {
-      schema.push({ name: block.key, selector: { boolean: {} } });
+      for (const contract of contracts) {
+        data[contract.deviceId] = Object.fromEntries(BLOCKS.map((b) => [b.key, shows(this._config, contract, b.key)]));
+        schema.push({ type: "expandable", name: contract.deviceId, title: contract.name, icon: "mdi:flash", schema: blockSwitches });
+      }
     }
     this._form.hass = this._hass;
     this._form.data = data;
     this._form.schema = schema;
+  }
+
+  /** Turn what the form shows back into a config that stores only real choices. */
+  _changed(value) {
+    const config = { ...this._config };
+    if (this.section) {
+      config.entity = value.entity;
+      const all = selectraContracts(this._hass);
+      const contract = all.find((c) => c.entities.planned_run === value.entity) || all[0];
+      for (const block of BLOCKS) delete config[block.key];
+      if (contract) Object.assign(config, choicesOf({}, contract, value));
+    } else {
+      config.contracts = value.contracts || [];
+      if (value.show_badges === false) config.show_badges = false;
+      else delete config.show_badges;
+      const perContract = {};
+      for (const contract of pickContracts(this._hass, config.contracts)) {
+        const choices = choicesOf(config, contract, value[contract.deviceId] || {});
+        if (Object.keys(choices).length) perContract[contract.deviceId] = choices;
+      }
+      if (Object.keys(perContract).length) config.per_contract = perContract;
+      else delete config.per_contract;
+    }
+    if (!config.contracts?.length) delete config.contracts;
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
   }
 }
 

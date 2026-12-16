@@ -257,20 +257,22 @@ title: My electricity   # optional; defaults to the contract's name
 
 ### A ready-made Selectra dashboard
 
-**Settings → Dashboards → Add dashboard → Selectra** (under *Community dashboards*) builds a page with every contract side by side: a price badge per contract at the top, then for each contract the Selectra card, its price over the last 7 days and Planned Run over the last 2 days. It follows your contracts by itself: add or remove one and the page changes with it.
+**Settings → Dashboards → Add dashboard → Selectra** (under *Community dashboards*) builds a page with every contract side by side: a price badge per contract at the top, then for each contract the Selectra card, its price over the last 7 days (on dynamic plans; a flat or time-of-use price repeats itself every day) and Planned Run over the last 2 days. It follows your contracts by itself: add or remove one and the page changes with it.
 
-Open the dashboard and select ✏️ to choose what it shows: which contracts (empty means all of them), and each block on or off — the badges, the card, the price history, the Planned Run history and a list with the contract's provider, offer and option (off by default).
+Open the dashboard and select ✏️ to choose what it shows: which contracts (empty means all of them), the badges, and per contract each block on or off — the card, the price history, the Planned Run history and a list with the contract's provider, offer and option (off by default).
 
 ```yaml
 strategy:
   type: custom:selectra
   contracts: []              # device IDs; empty = every contract
   show_badges: true
-  show_card: true
-  show_price_history: true
-  show_run_history: true
-  show_details: false
+  show_details: true         # optional: a block for every contract at once
+  per_contract:              # optional: one contract's own choice
+    <device_id>:
+      show_price_history: true
 ```
+
+The blocks are `show_card`, `show_price_history`, `show_run_history` and `show_details`.
 
 ### A Selectra section
 
