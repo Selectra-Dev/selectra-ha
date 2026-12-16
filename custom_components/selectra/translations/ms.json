@@ -28,7 +28,21 @@
           "option_id": "Pilihan tarif",
           "province_id": "Negeri / Wilayah",
           "off_peak_hours_id": "Waktu luar puncak",
-          "power_id": "Kuasa yang dilanggan"
+          "power_id": "Kuasa yang dilanggan",
+          "custom_off_peak_hours": "Waktu luar puncak tersuai",
+          "feed_in": "Tarif eksport solar",
+          "feed_in_year": "Tahun mula beroperasi",
+          "feed_in_month": "Bulan mula beroperasi",
+          "feed_in_kwp": "Kuasa puncak (kWp)",
+          "feed_in_plant_type": "Jenis pemasangan",
+          "feed_in_value_type": "Model pampasan",
+          "feed_in_mode": "Mod eksport",
+          "feed_in_basis": "Asas pampasan",
+          "feed_in_production": "Pengeluaran tahunan (kWh)",
+          "feed_in_price": "Kadar eksport",
+          "feed_in_tariff_id": "Tarif eksport",
+          "feed_in_grid_id": "Tempoh tarif eksport",
+          "zipcode": "Poskod"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "Strategi Pengoptimuman",
         "description": "Pilih cara menentukan masa terbaik untuk menjalankan peranti anda.",
         "data": {
-          "strategy": "Strategi"
+          "strategy": "Strategi",
+          "run_when_negative": "Tetap beroperasi apabila harga negatif"
+        },
+        "data_description": {
+          "run_when_negative": "Operasi berjadual juga aktif pada setiap jam berharga negatif, walaupun di luar jam yang dipilih oleh strategi."
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "Nilai"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Perbaharui token API anda",
+        "description": "Token API untuk {title} tidak lagi berfungsi. Masukkan token baharu: jawapan anda kekal, dan setiap kontrak yang menggunakan token lama mendapat token baharu.\n\nTiada token? Dapatkan di {register_url}. Perlukan bantuan? Hubungi {support_email}.",
+        "data": {
+          "token": "Token API"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Waktu luar puncak tersuai",
+        "description": "Masukkan julat waktu luar puncak anda. Julat 1 wajib, julat 2 dan 3 pilihan.",
+        "data": {
+          "off_peak_start_1": "Julat 1 — mula",
+          "off_peak_end_1": "Julat 1 — tamat",
+          "off_peak_start_2": "Julat 2 — mula (pilihan)",
+          "off_peak_end_2": "Julat 2 — tamat (pilihan)",
+          "off_peak_start_3": "Julat 3 — mula (pilihan)",
+          "off_peak_end_3": "Julat 3 — tamat (pilihan)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "Sila masukkan nilai antara 1 dan 24.",
       "qualification_error": "Pilihan yang dipilih tidak tersedia. Sila cuba pilihan lain.",
       "question_error": "{question_error}",
-      "invalid_answer": "Jawapan ini tidak diterima. Sila semak dan cuba lagi."
+      "invalid_answer": "Jawapan ini tidak diterima. Sila semak dan cuba lagi.",
+      "incomplete_off_peak_range": "Setiap julat luar puncak memerlukan waktu mula dan tamat.",
+      "rate_limited": "Terlalu banyak permintaan ke Selectra API. Tunggu beberapa minit dan cuba lagi."
     },
     "abort": {
       "api_error": "Ralat berlaku semasa berkomunikasi dengan API Selectra.",
       "no_questions": "Tiada soalan kelayakan diterima daripada API.",
       "reconfigure_successful": "Konfigurasi berjaya dikemas kini.",
-      "feed_in_not_available": "Tarif eksport elektrik belum tersedia untuk negara atau token anda, jadi tiada apa yang perlu diubah. Tetapan anda kekal seperti sebelum ini."
+      "feed_in_not_available": "Tarif eksport elektrik belum tersedia untuk negara atau token anda, jadi tiada apa yang perlu diubah. Tetapan anda kekal seperti sebelum ini.",
+      "reauth_successful": "Token API baharu anda telah disimpan.",
+      "rate_limited": "Terlalu banyak permintaan ke Selectra API. Tunggu dan cuba lagi kemudian."
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "Strategi Pengoptimuman",
         "description": "Pilih cara menentukan masa terbaik untuk menjalankan peranti anda.",
         "data": {
-          "strategy": "Strategi"
+          "strategy": "Strategi",
+          "run_when_negative": "Tetap beroperasi apabila harga negatif"
+        },
+        "data_description": {
+          "run_when_negative": "Operasi berjadual juga aktif pada setiap jam berharga negatif, walaupun di luar jam yang dipilih oleh strategi."
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Operasi berjadual"
+      },
+      "negative_price": {
+        "name": "Harga negatif"
+      },
+      "negative_feed_in_price": {
+        "name": "Harga eksport negatif"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "Pilihan"
+      },
+      "today_lowest_price": {
+        "name": "Harga terendah hari ini"
+      },
+      "today_highest_price": {
+        "name": "Harga tertinggi hari ini"
+      },
+      "today_average_price": {
+        "name": "Harga purata hari ini"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Harga terendah esok"
+      },
+      "tomorrow_highest_price": {
+        "name": "Harga tertinggi esok"
+      },
+      "tomorrow_average_price": {
+        "name": "Harga purata esok"
+      },
+      "next_planned_run": {
+        "name": "Operasi berjadual seterusnya"
+      },
+      "today_cheapest_hours": {
+        "name": "Jam termurah hari ini"
+      },
+      "today_most_expensive_hours": {
+        "name": "Jam termahal hari ini"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Jam termurah esok"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Jam termahal esok"
+      },
+      "today_negative_hours": {
+        "name": "Jam harga negatif hari ini"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Jam harga negatif esok"
+      },
+      "feed_in_price": {
+        "name": "Harga eksport"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} memerlukan jawapan baharu",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Jawab soalan sekali lagi",
+            "description": "Selectra tidak lagi dapat mengira harga {title}: {reason}\n\nSeterusnya Konfigurasi semula dibuka: anda hanya menjawab apa yang berubah."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Buka Tetapan → Peranti & perkhidmatan → Selectra, pilih ⋮ di sebelah {title}, kemudian Konfigurasi semula."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Token API anda tidak lagi berfungsi. Masukkan yang baharu di halaman integrasi Selectra."
+    },
+    "rate_limited": {
+      "message": "Terlalu banyak permintaan ke Selectra API. Ia akan mencuba semula secara automatik."
+    },
+    "server_error": {
+      "message": "Selectra API tidak tersedia buat masa ini (ralat {status}). Ia akan mencuba semula secara automatik."
+    },
+    "api_error": {
+      "message": "Selectra API tidak dapat menjawab: {error}"
+    },
+    "processing_error": {
+      "message": "Jawapan Selectra API tidak dapat dibaca: {error}"
     }
   }
 }

@@ -28,7 +28,21 @@
           "option_id": "ตัวเลือกอัตราค่าไฟ",
           "province_id": "จังหวัด / พื้นที่",
           "off_peak_hours_id": "ชั่วโมงนอกพีค",
-          "power_id": "กำลังไฟที่สัญญา"
+          "power_id": "กำลังไฟที่สัญญา",
+          "custom_off_peak_hours": "ช่วง Off-Peak ที่กำหนดเอง",
+          "feed_in": "อัตราขายไฟโซลาร์คืน",
+          "feed_in_year": "ปีที่เริ่มใช้งาน",
+          "feed_in_month": "เดือนที่เริ่มใช้งาน",
+          "feed_in_kwp": "กำลังสูงสุด (kWp)",
+          "feed_in_plant_type": "ประเภทการติดตั้ง",
+          "feed_in_value_type": "รูปแบบค่าตอบแทน",
+          "feed_in_mode": "รูปแบบการขายไฟ",
+          "feed_in_basis": "ฐานค่าตอบแทน",
+          "feed_in_production": "ผลิตต่อปี (kWh)",
+          "feed_in_price": "อัตราขายไฟคืน",
+          "feed_in_tariff_id": "อัตราขายไฟคืน",
+          "feed_in_grid_id": "ช่วงเวลาของอัตราขายไฟคืน",
+          "zipcode": "รหัสไปรษณีย์"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "กลยุทธ์การเพิ่มประสิทธิภาพ",
         "description": "เลือกวิธีกำหนดเวลาที่ดีที่สุดสำหรับการทำงานของอุปกรณ์",
         "data": {
-          "strategy": "กลยุทธ์"
+          "strategy": "กลยุทธ์",
+          "run_when_negative": "ทำงานด้วยเมื่อราคาติดลบ"
+        },
+        "data_description": {
+          "run_when_negative": "การทำงานตามแผนจะเปิดในทุกชั่วโมงที่ราคาติดลบด้วย แม้อยู่นอกชั่วโมงที่กลยุทธ์เลือก"
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "ค่า"
+        }
+      },
+      "reauth_confirm": {
+        "title": "ต่ออายุโทเค็น API",
+        "description": "โทเค็น API ของ {title} ใช้งานไม่ได้แล้ว กรอกโทเค็นใหม่: คำตอบของคุณยังคงเดิม และทุกสัญญาที่ใช้โทเค็นเก่าจะได้รับโทเค็นใหม่\n\nยังไม่มีโทเค็น? รับได้ที่ {register_url} ต้องการความช่วยเหลือ? ติดต่อ {support_email}",
+        "data": {
+          "token": "โทเค็น API"
+        }
+      },
+      "custom_off_peak": {
+        "title": "ช่วง Off-Peak ที่กำหนดเอง",
+        "description": "กรอกช่วงเวลา Off-Peak ของคุณ ช่วงที่ 1 จำเป็น ส่วนช่วงที่ 2 และ 3 ไม่บังคับ",
+        "data": {
+          "off_peak_start_1": "ช่วง 1 — เริ่ม",
+          "off_peak_end_1": "ช่วง 1 — สิ้นสุด",
+          "off_peak_start_2": "ช่วง 2 — เริ่ม (ไม่บังคับ)",
+          "off_peak_end_2": "ช่วง 2 — สิ้นสุด (ไม่บังคับ)",
+          "off_peak_start_3": "ช่วง 3 — เริ่ม (ไม่บังคับ)",
+          "off_peak_end_3": "ช่วง 3 — สิ้นสุด (ไม่บังคับ)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "กรุณากรอกค่าระหว่าง 1 ถึง 24",
       "qualification_error": "ตัวเลือกที่เลือกไม่พร้อมใช้งาน กรุณาลองเลือกตัวเลือกอื่น",
       "question_error": "{question_error}",
-      "invalid_answer": "คำตอบนี้ไม่ได้รับการยอมรับ โปรดตรวจสอบและลองอีกครั้ง"
+      "invalid_answer": "คำตอบนี้ไม่ได้รับการยอมรับ โปรดตรวจสอบและลองอีกครั้ง",
+      "incomplete_off_peak_range": "แต่ละช่วง Off-Peak ต้องมีทั้งเวลาเริ่มและเวลาสิ้นสุด",
+      "rate_limited": "มีคำขอไปยัง Selectra API มากเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง"
     },
     "abort": {
       "api_error": "เกิดข้อผิดพลาดขณะสื่อสารกับ API ของ Selectra",
       "no_questions": "ไม่ได้รับคำถามคุณสมบัติจาก API",
       "reconfigure_successful": "อัปเดตการตั้งค่าเรียบร้อยแล้ว",
-      "feed_in_not_available": "อัตรารับซื้อไฟฟ้ายังไม่มีสำหรับประเทศหรือโทเค็นของคุณ จึงไม่มีอะไรต้องเปลี่ยน การตั้งค่าของคุณยังคงเดิม"
+      "feed_in_not_available": "อัตรารับซื้อไฟฟ้ายังไม่มีสำหรับประเทศหรือโทเค็นของคุณ จึงไม่มีอะไรต้องเปลี่ยน การตั้งค่าของคุณยังคงเดิม",
+      "reauth_successful": "บันทึกโทเค็น API ใหม่แล้ว",
+      "rate_limited": "มีคำขอไปยัง Selectra API มากเกินไป โปรดรอแล้วลองใหม่ภายหลัง"
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "กลยุทธ์การเพิ่มประสิทธิภาพ",
         "description": "เลือกวิธีกำหนดเวลาที่ดีที่สุดสำหรับการทำงานของอุปกรณ์",
         "data": {
-          "strategy": "กลยุทธ์"
+          "strategy": "กลยุทธ์",
+          "run_when_negative": "ทำงานด้วยเมื่อราคาติดลบ"
+        },
+        "data_description": {
+          "run_when_negative": "การทำงานตามแผนจะเปิดในทุกชั่วโมงที่ราคาติดลบด้วย แม้อยู่นอกชั่วโมงที่กลยุทธ์เลือก"
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "การทำงานตามแผน"
+      },
+      "negative_price": {
+        "name": "ราคาติดลบ"
+      },
+      "negative_feed_in_price": {
+        "name": "ราคาขายไฟคืนติดลบ"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "ตัวเลือก"
+      },
+      "today_lowest_price": {
+        "name": "ราคาต่ำสุดวันนี้"
+      },
+      "today_highest_price": {
+        "name": "ราคาสูงสุดวันนี้"
+      },
+      "today_average_price": {
+        "name": "ราคาเฉลี่ยวันนี้"
+      },
+      "tomorrow_lowest_price": {
+        "name": "ราคาต่ำสุดพรุ่งนี้"
+      },
+      "tomorrow_highest_price": {
+        "name": "ราคาสูงสุดพรุ่งนี้"
+      },
+      "tomorrow_average_price": {
+        "name": "ราคาเฉลี่ยพรุ่งนี้"
+      },
+      "next_planned_run": {
+        "name": "การทำงานตามแผนครั้งถัดไป"
+      },
+      "today_cheapest_hours": {
+        "name": "ช่วงเวลาที่ถูกที่สุดวันนี้"
+      },
+      "today_most_expensive_hours": {
+        "name": "ช่วงเวลาที่แพงที่สุดวันนี้"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "ช่วงเวลาที่ถูกที่สุดพรุ่งนี้"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "ช่วงเวลาที่แพงที่สุดพรุ่งนี้"
+      },
+      "today_negative_hours": {
+        "name": "ชั่วโมงราคาติดลบวันนี้"
+      },
+      "tomorrow_negative_hours": {
+        "name": "ชั่วโมงราคาติดลบพรุ่งนี้"
+      },
+      "feed_in_price": {
+        "name": "ราคาขายไฟคืน"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} ต้องการคำตอบใหม่",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ตอบคำถามอีกครั้ง",
+            "description": "Selectra คำนวณราคาของ {title} ไม่ได้แล้ว: {reason}\n\nจากนั้นการกำหนดค่าใหม่จะเปิดขึ้น คุณตอบเฉพาะสิ่งที่เปลี่ยนไป"
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "เปิด การตั้งค่า → อุปกรณ์และบริการ → Selectra เลือก ⋮ ข้าง {title} แล้วเลือกกำหนดค่าใหม่"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "โทเค็น API ใช้งานไม่ได้แล้ว กรอกโทเค็นใหม่ในหน้าการผสานรวม Selectra"
+    },
+    "rate_limited": {
+      "message": "มีคำขอไปยัง Selectra API มากเกินไป ระบบจะลองใหม่เอง"
+    },
+    "server_error": {
+      "message": "Selectra API ใช้งานไม่ได้ในขณะนี้ (ข้อผิดพลาด {status}) ระบบจะลองใหม่เอง"
+    },
+    "api_error": {
+      "message": "Selectra API ตอบกลับไม่ได้: {error}"
+    },
+    "processing_error": {
+      "message": "อ่านคำตอบของ Selectra API ไม่ได้: {error}"
     }
   }
 }

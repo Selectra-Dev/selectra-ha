@@ -68,7 +68,11 @@
         "title": "Optimization Strategy",
         "description": "Choose how to determine the best time to run your devices.",
         "data": {
-          "strategy": "Strategy"
+          "strategy": "Strategy",
+          "run_when_negative": "Also run when the price is negative"
+        },
+        "data_description": {
+          "run_when_negative": "Planned Run is also on in every hour with a negative price, even outside the hours the strategy picks."
         }
       },
       "strategy_value": {
@@ -76,6 +80,13 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "Value"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew your API token",
+        "description": "The API token of {title} no longer works. Enter a new one: your answers stay as they are, and every contract that used the old token gets the new one.\n\nNo token? Get one at {register_url}. Need help? Contact {support_email}.",
+        "data": {
+          "token": "API Token"
         }
       }
     },
@@ -95,7 +106,8 @@
       "no_questions": "No qualification questions received from the API.",
       "rate_limited": "Too many requests to the Selectra API. Please wait and try again later.",
       "reconfigure_successful": "Configuration updated successfully.",
-      "feed_in_not_available": "Feed-in tariffs aren't available for your country or your token yet, so there is nothing to change. Your setup stays as it was."
+      "feed_in_not_available": "Feed-in tariffs aren't available for your country or your token yet, so there is nothing to change. Your setup stays as it was.",
+      "reauth_successful": "Your new API token is saved."
     }
   },
   "options": {
@@ -111,7 +123,11 @@
         "title": "Optimization Strategy",
         "description": "Choose how to determine the best time to run your devices.",
         "data": {
-          "strategy": "Strategy"
+          "strategy": "Strategy",
+          "run_when_negative": "Also run when the price is negative"
+        },
+        "data_description": {
+          "run_when_negative": "Planned Run is also on in every hour with a negative price, even outside the hours the strategy picks."
         }
       },
       "strategy_value": {
@@ -143,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Planned Run"
+      },
+      "negative_price": {
+        "name": "Negative Price"
+      },
+      "negative_feed_in_price": {
+        "name": "Negative Feed-in Price"
       }
     },
     "sensor": {
@@ -160,7 +182,79 @@
       },
       "feed_in_price": {
         "name": "Feed-in Price"
+      },
+      "today_lowest_price": {
+        "name": "Today Lowest Price"
+      },
+      "today_highest_price": {
+        "name": "Today Highest Price"
+      },
+      "today_average_price": {
+        "name": "Today Average Price"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Tomorrow Lowest Price"
+      },
+      "tomorrow_highest_price": {
+        "name": "Tomorrow Highest Price"
+      },
+      "tomorrow_average_price": {
+        "name": "Tomorrow Average Price"
+      },
+      "next_planned_run": {
+        "name": "Next Planned Run"
+      },
+      "today_cheapest_hours": {
+        "name": "Today Cheapest Hours"
+      },
+      "today_most_expensive_hours": {
+        "name": "Today Most Expensive Hours"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Tomorrow Cheapest Hours"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Tomorrow Most Expensive Hours"
+      },
+      "today_negative_hours": {
+        "name": "Today Negative Hours"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Tomorrow Negative Hours"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} needs new answers",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Answer the questions again",
+            "description": "Selectra can no longer price {title}: {reason}\n\nNext, Reconfigure opens: you only answer what changed."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Open Settings → Devices & services → Selectra, choose ⋮ next to {title}, then Reconfigure."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Your API token no longer works. Enter a new one on the Selectra integration page."
+    },
+    "rate_limited": {
+      "message": "Too many requests to the Selectra API. It tries again by itself."
+    },
+    "server_error": {
+      "message": "The Selectra API is unavailable for now (error {status}). It tries again by itself."
+    },
+    "api_error": {
+      "message": "The Selectra API could not answer: {error}"
+    },
+    "processing_error": {
+      "message": "The Selectra API's answer could not be read: {error}"
     }
   }
 }

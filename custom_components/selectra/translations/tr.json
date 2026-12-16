@@ -28,7 +28,21 @@
           "option_id": "Tarife seçeneği",
           "province_id": "İl / Bölge",
           "off_peak_hours_id": "Gece saatleri",
-          "power_id": "Sözleşme gücü"
+          "power_id": "Sözleşme gücü",
+          "custom_off_peak_hours": "Özel düşük tarife saatleri",
+          "feed_in": "Güneş enerjisi satış tarifesi",
+          "feed_in_year": "Devreye alma yılı",
+          "feed_in_month": "Devreye alma ayı",
+          "feed_in_kwp": "Tepe gücü (kWp)",
+          "feed_in_plant_type": "Tesis türü",
+          "feed_in_value_type": "Bedel modeli",
+          "feed_in_mode": "Satış şekli",
+          "feed_in_basis": "Bedel esası",
+          "feed_in_production": "Yıllık üretim (kWh)",
+          "feed_in_price": "Satış fiyatı",
+          "feed_in_tariff_id": "Satış tarifesi",
+          "feed_in_grid_id": "Satış tarifesi dönemi",
+          "zipcode": "Posta kodu"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "Optimizasyon Stratejisi",
         "description": "Cihazlarınızı çalıştırmak için en iyi zamanın nasıl belirleneceğini seçin.",
         "data": {
-          "strategy": "Strateji"
+          "strategy": "Strateji",
+          "run_when_negative": "Fiyat negatifken de çalış"
+        },
+        "data_description": {
+          "run_when_negative": "Planlı çalışma, stratejinin seçtiği saatlerin dışında da fiyatın negatif olduğu her saatte açıktır."
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "Değer"
+        }
+      },
+      "reauth_confirm": {
+        "title": "API anahtarınızı yenileyin",
+        "description": "{title} için API anahtarı artık çalışmıyor. Yeni bir anahtar girin: yanıtlarınız aynı kalır ve eski anahtarı kullanan her sözleşme yenisini alır.\n\nAnahtarınız yok mu? {register_url} adresinden alın. Yardım mı gerekiyor? {support_email} adresine yazın.",
+        "data": {
+          "token": "API Anahtarı"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Özel düşük tarife saatleri",
+        "description": "Düşük tarife saat aralıklarınızı girin. 1. aralık zorunlu, 2. ve 3. aralıklar isteğe bağlıdır.",
+        "data": {
+          "off_peak_start_1": "Aralık 1 — başlangıç",
+          "off_peak_end_1": "Aralık 1 — bitiş",
+          "off_peak_start_2": "Aralık 2 — başlangıç (isteğe bağlı)",
+          "off_peak_end_2": "Aralık 2 — bitiş (isteğe bağlı)",
+          "off_peak_start_3": "Aralık 3 — başlangıç (isteğe bağlı)",
+          "off_peak_end_3": "Aralık 3 — bitiş (isteğe bağlı)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "Lütfen 1 ile 24 arasında bir değer girin.",
       "qualification_error": "Seçilen seçenek mevcut değil. Lütfen farklı bir seçim deneyin.",
       "question_error": "{question_error}",
-      "invalid_answer": "Bu yanıt kabul edilmedi. Lütfen kontrol edip tekrar deneyin."
+      "invalid_answer": "Bu yanıt kabul edilmedi. Lütfen kontrol edip tekrar deneyin.",
+      "incomplete_off_peak_range": "Her düşük tarife aralığı için başlangıç ve bitiş saati girilmelidir.",
+      "rate_limited": "Selectra API'ye çok fazla istek gönderildi. Birkaç dakika bekleyip yeniden deneyin."
     },
     "abort": {
       "api_error": "Selectra API ile iletişim sırasında bir hata oluştu.",
       "no_questions": "API'den yeterlilik sorusu alınamadı.",
       "reconfigure_successful": "Yapılandırma başarıyla güncellendi.",
-      "feed_in_not_available": "Şebekeye satış tarifeleri ülkeniz veya anahtarınız için henüz mevcut değil, bu yüzden değiştirilecek bir şey yok. Kurulumunuz olduğu gibi kalır."
+      "feed_in_not_available": "Şebekeye satış tarifeleri ülkeniz veya anahtarınız için henüz mevcut değil, bu yüzden değiştirilecek bir şey yok. Kurulumunuz olduğu gibi kalır.",
+      "reauth_successful": "Yeni API anahtarınız kaydedildi.",
+      "rate_limited": "Selectra API'ye çok fazla istek gönderildi. Bekleyip daha sonra yeniden deneyin."
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "Optimizasyon Stratejisi",
         "description": "Cihazlarınızı çalıştırmak için en iyi zamanın nasıl belirleneceğini seçin.",
         "data": {
-          "strategy": "Strateji"
+          "strategy": "Strateji",
+          "run_when_negative": "Fiyat negatifken de çalış"
+        },
+        "data_description": {
+          "run_when_negative": "Planlı çalışma, stratejinin seçtiği saatlerin dışında da fiyatın negatif olduğu her saatte açıktır."
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Planlı çalışma"
+      },
+      "negative_price": {
+        "name": "Negatif fiyat"
+      },
+      "negative_feed_in_price": {
+        "name": "Negatif satış fiyatı"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "Seçenek"
+      },
+      "today_lowest_price": {
+        "name": "Bugünkü en düşük fiyat"
+      },
+      "today_highest_price": {
+        "name": "Bugünkü en yüksek fiyat"
+      },
+      "today_average_price": {
+        "name": "Bugünkü ortalama fiyat"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Yarınki en düşük fiyat"
+      },
+      "tomorrow_highest_price": {
+        "name": "Yarınki en yüksek fiyat"
+      },
+      "tomorrow_average_price": {
+        "name": "Yarınki ortalama fiyat"
+      },
+      "next_planned_run": {
+        "name": "Sonraki planlı çalışma"
+      },
+      "today_cheapest_hours": {
+        "name": "Bugünün en ucuz saatleri"
+      },
+      "today_most_expensive_hours": {
+        "name": "Bugünün en pahalı saatleri"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Yarının en ucuz saatleri"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Yarının en pahalı saatleri"
+      },
+      "today_negative_hours": {
+        "name": "Bugün negatif fiyatlı saatler"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Yarın negatif fiyatlı saatler"
+      },
+      "feed_in_price": {
+        "name": "Satış fiyatı"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} için yeni yanıtlar gerekiyor",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Soruları yeniden yanıtlayın",
+            "description": "Selectra artık {title} için fiyat hesaplayamıyor: {reason}\n\nArdından Yeniden yapılandır açılır: yalnızca değişenleri yanıtlarsınız."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Ayarlar → Cihazlar ve hizmetler → Selectra'yı açın, {title} yanındaki ⋮ simgesini, ardından Yeniden yapılandır'ı seçin."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "API anahtarınız artık çalışmıyor. Selectra entegrasyon sayfasında yenisini girin."
+    },
+    "rate_limited": {
+      "message": "Selectra API'ye çok fazla istek gönderildi. Kendiliğinden yeniden denenecek."
+    },
+    "server_error": {
+      "message": "Selectra API şu anda kullanılamıyor (hata {status}). Kendiliğinden yeniden denenecek."
+    },
+    "api_error": {
+      "message": "Selectra API yanıt veremedi: {error}"
+    },
+    "processing_error": {
+      "message": "Selectra API'nin yanıtı okunamadı: {error}"
     }
   }
 }

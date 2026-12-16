@@ -28,7 +28,21 @@
           "option_id": "资费选项",
           "province_id": "省份 / 地区",
           "off_peak_hours_id": "非高峰时段",
-          "power_id": "签约功率"
+          "power_id": "签约功率",
+          "custom_off_peak_hours": "自定义低谷时段",
+          "feed_in": "光伏上网电价",
+          "feed_in_year": "投运年份",
+          "feed_in_month": "投运月份",
+          "feed_in_kwp": "峰值功率 (kWp)",
+          "feed_in_plant_type": "装置类型",
+          "feed_in_value_type": "补偿模式",
+          "feed_in_mode": "上网方式",
+          "feed_in_basis": "补偿基准",
+          "feed_in_production": "年发电量 (kWh)",
+          "feed_in_price": "上网电价",
+          "feed_in_tariff_id": "上网电价方案",
+          "feed_in_grid_id": "上网电价期间",
+          "zipcode": "邮政编码"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "优化策略",
         "description": "选择如何确定设备运行的最佳时间。",
         "data": {
-          "strategy": "策略"
+          "strategy": "策略",
+          "run_when_negative": "电价为负时也运行"
+        },
+        "data_description": {
+          "run_when_negative": "电价为负的每个小时，即使不在策略选择的时段内，计划运行也会开启。"
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "值"
+        }
+      },
+      "reauth_confirm": {
+        "title": "更新 API 令牌",
+        "description": "{title} 的 API 令牌已失效。请输入新的令牌：您的回答保持不变，所有使用旧令牌的合同都会改用新令牌。\n\n还没有令牌？请在 {register_url} 获取。需要帮助？请联系 {support_email}。",
+        "data": {
+          "token": "API 令牌"
+        }
+      },
+      "custom_off_peak": {
+        "title": "自定义低谷时段",
+        "description": "请输入您的低谷时段。时段 1 为必填，时段 2 和 3 为选填。",
+        "data": {
+          "off_peak_start_1": "时段 1 — 开始",
+          "off_peak_end_1": "时段 1 — 结束",
+          "off_peak_start_2": "时段 2 — 开始 (选填)",
+          "off_peak_end_2": "时段 2 — 结束 (选填)",
+          "off_peak_start_3": "时段 3 — 开始 (选填)",
+          "off_peak_end_3": "时段 3 — 结束 (选填)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "请输入 1 到 24 之间的值。",
       "qualification_error": "所选选项不可用。请尝试其他选择。",
       "question_error": "{question_error}",
-      "invalid_answer": "此回答未被接受。请检查后重试。"
+      "invalid_answer": "此回答未被接受。请检查后重试。",
+      "incomplete_off_peak_range": "每个低谷时段都必须填写开始和结束时间。",
+      "rate_limited": "对 Selectra API 的请求过多。请等待几分钟后重试。"
     },
     "abort": {
       "api_error": "与 Selectra API 通信时发生错误。",
       "no_questions": "未从 API 收到资格确认问题。",
       "reconfigure_successful": "配置已成功更新。",
-      "feed_in_not_available": "您所在的国家或您的令牌尚不支持上网电价，因此无需更改。您的设置保持不变。"
+      "feed_in_not_available": "您所在的国家或您的令牌尚不支持上网电价，因此无需更改。您的设置保持不变。",
+      "reauth_successful": "新的 API 令牌已保存。",
+      "rate_limited": "对 Selectra API 的请求过多。请稍后再试。"
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "优化策略",
         "description": "选择如何确定设备运行的最佳时间。",
         "data": {
-          "strategy": "策略"
+          "strategy": "策略",
+          "run_when_negative": "电价为负时也运行"
+        },
+        "data_description": {
+          "run_when_negative": "电价为负的每个小时，即使不在策略选择的时段内，计划运行也会开启。"
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "计划运行"
+      },
+      "negative_price": {
+        "name": "负电价"
+      },
+      "negative_feed_in_price": {
+        "name": "负上网电价"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "选项"
+      },
+      "today_lowest_price": {
+        "name": "今日最低价格"
+      },
+      "today_highest_price": {
+        "name": "今日最高价格"
+      },
+      "today_average_price": {
+        "name": "今日平均价格"
+      },
+      "tomorrow_lowest_price": {
+        "name": "明日最低价格"
+      },
+      "tomorrow_highest_price": {
+        "name": "明日最高价格"
+      },
+      "tomorrow_average_price": {
+        "name": "明日平均价格"
+      },
+      "next_planned_run": {
+        "name": "下次计划运行"
+      },
+      "today_cheapest_hours": {
+        "name": "今日最便宜时段"
+      },
+      "today_most_expensive_hours": {
+        "name": "今日最贵时段"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "明日最便宜时段"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "明日最贵时段"
+      },
+      "today_negative_hours": {
+        "name": "今日负电价时长"
+      },
+      "tomorrow_negative_hours": {
+        "name": "明日负电价时长"
+      },
+      "feed_in_price": {
+        "name": "上网电价"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} 需要重新回答",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "重新回答问题",
+            "description": "Selectra 已无法为 {title} 计算价格：{reason}\n\n接下来将打开重新配置：您只需回答有变化的部分。"
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "打开 设置 → 设备与服务 → Selectra，选择 {title} 旁的 ⋮，然后选择重新配置。"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "您的 API 令牌已失效。请在 Selectra 集成页面输入新令牌。"
+    },
+    "rate_limited": {
+      "message": "对 Selectra API 的请求过多。系统会自动重试。"
+    },
+    "server_error": {
+      "message": "Selectra API 暂时不可用（错误 {status}）。系统会自动重试。"
+    },
+    "api_error": {
+      "message": "Selectra API 无法响应：{error}"
+    },
+    "processing_error": {
+      "message": "无法读取 Selectra API 的响应：{error}"
     }
   }
 }

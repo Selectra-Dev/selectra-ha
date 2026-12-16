@@ -56,7 +56,11 @@
         "title": "最適化戦略",
         "description": "デバイスを稼働させる最適な時間帯の決定方法を選択してください。",
         "data": {
-          "strategy": "戦略"
+          "strategy": "戦略",
+          "run_when_negative": "価格がマイナスのときも稼働"
+        },
+        "data_description": {
+          "run_when_negative": "価格がマイナスの時間帯は、戦略が選んだ時間帯以外でも計画稼働をオンにします。"
         }
       },
       "strategy_value": {
@@ -77,6 +81,13 @@
           "off_peak_start_3": "時間帯3 — 開始（任意）",
           "off_peak_end_3": "時間帯3 — 終了（任意）"
         }
+      },
+      "reauth_confirm": {
+        "title": "API トークンを更新",
+        "description": "{title} の API トークンが使えなくなりました。新しいトークンを入力してください。回答はそのまま残り、古いトークンを使っていたすべての契約に新しいトークンが設定されます。\n\nトークンがない場合は {register_url} で取得できます。お困りの場合は {support_email} までご連絡ください。",
+        "data": {
+          "token": "APIトークン"
+        }
       }
     },
     "error": {
@@ -95,7 +106,8 @@
       "no_questions": "APIから資格確認の質問が受信されませんでした。",
       "reconfigure_successful": "設定が正常に更新されました。",
       "rate_limited": "Selectra APIへのリクエストが多すぎます。しばらく待ってから、もう一度お試しください。",
-      "feed_in_not_available": "お住まいの国またはトークンでは売電価格にまだ対応していないため、変更する項目はありません。設定はそのままです。"
+      "feed_in_not_available": "お住まいの国またはトークンでは売電価格にまだ対応していないため、変更する項目はありません。設定はそのままです。",
+      "reauth_successful": "新しい API トークンを保存しました。"
     }
   },
   "options": {
@@ -111,7 +123,11 @@
         "title": "最適化戦略",
         "description": "デバイスを稼働させる最適な時間帯の決定方法を選択してください。",
         "data": {
-          "strategy": "戦略"
+          "strategy": "戦略",
+          "run_when_negative": "価格がマイナスのときも稼働"
+        },
+        "data_description": {
+          "run_when_negative": "価格がマイナスの時間帯は、戦略が選んだ時間帯以外でも計画稼働をオンにします。"
         }
       },
       "strategy_value": {
@@ -143,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "計画稼働"
+      },
+      "negative_price": {
+        "name": "マイナス価格"
+      },
+      "negative_feed_in_price": {
+        "name": "マイナス売電価格"
       }
     },
     "sensor": {
@@ -160,7 +182,79 @@
       },
       "feed_in_price": {
         "name": "売電単価"
+      },
+      "today_lowest_price": {
+        "name": "今日の最安価格"
+      },
+      "today_highest_price": {
+        "name": "今日の最高価格"
+      },
+      "today_average_price": {
+        "name": "今日の平均価格"
+      },
+      "tomorrow_lowest_price": {
+        "name": "明日の最安価格"
+      },
+      "tomorrow_highest_price": {
+        "name": "明日の最高価格"
+      },
+      "tomorrow_average_price": {
+        "name": "明日の平均価格"
+      },
+      "next_planned_run": {
+        "name": "次の計画稼働"
+      },
+      "today_cheapest_hours": {
+        "name": "今日の最安時間帯"
+      },
+      "today_most_expensive_hours": {
+        "name": "今日の最高値時間帯"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "明日の最安時間帯"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "明日の最高値時間帯"
+      },
+      "today_negative_hours": {
+        "name": "今日のマイナス価格の時間"
+      },
+      "tomorrow_negative_hours": {
+        "name": "明日のマイナス価格の時間"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} に新しい回答が必要です",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "質問にもう一度回答",
+            "description": "Selectra は {title} の料金を計算できなくなりました: {reason}\n\n次に再設定が開きます。変わった点だけ回答してください。"
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "設定 → デバイスとサービス → Selectra を開き、{title} の横の ⋮ から再設定を選んでください。"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "API トークンが使えなくなりました。Selectra 統合のページで新しいトークンを入力してください。"
+    },
+    "rate_limited": {
+      "message": "Selectra API へのリクエストが多すぎます。自動的に再試行します。"
+    },
+    "server_error": {
+      "message": "Selectra API は現在利用できません (エラー {status})。自動的に再試行します。"
+    },
+    "api_error": {
+      "message": "Selectra API が応答できませんでした: {error}"
+    },
+    "processing_error": {
+      "message": "Selectra API の応答を読み取れませんでした: {error}"
     }
   }
 }

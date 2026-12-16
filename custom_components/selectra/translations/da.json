@@ -28,7 +28,21 @@
           "option_id": "Tarifmulighed",
           "province_id": "Region / Område",
           "off_peak_hours_id": "Lavlasttimer",
-          "power_id": "Abonneret effekt"
+          "power_id": "Abonneret effekt",
+          "custom_off_peak_hours": "Egne lavlasttimer",
+          "feed_in": "Afregning af solcellestrøm",
+          "feed_in_year": "Idriftsættelsesår",
+          "feed_in_month": "Idriftsættelsesmåned",
+          "feed_in_kwp": "Spidseffekt (kWp)",
+          "feed_in_plant_type": "Anlægstype",
+          "feed_in_value_type": "Afregningsmodel",
+          "feed_in_mode": "Afregningsform",
+          "feed_in_basis": "Afregningsgrundlag",
+          "feed_in_production": "Årlig produktion (kWh)",
+          "feed_in_price": "Afregningspris",
+          "feed_in_tariff_id": "Afregningstarif",
+          "feed_in_grid_id": "Periode for afregningstarif",
+          "zipcode": "Postnummer"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "Optimeringsstrategi",
         "description": "Vælg hvordan det bedste tidspunkt for dine enheder bestemmes.",
         "data": {
-          "strategy": "Strategi"
+          "strategy": "Strategi",
+          "run_when_negative": "Kør også når prisen er negativ"
+        },
+        "data_description": {
+          "run_when_negative": "Planlagt drift er også tændt i hver time med negativ pris, også uden for de timer, strategien vælger."
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "Værdi"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Forny dit API-token",
+        "description": "API-tokenet for {title} virker ikke længere. Indtast et nyt: dine svar forbliver de samme, og alle aftaler, der brugte det gamle token, får det nye.\n\nIntet token? Hent et på {register_url}. Brug for hjælp? Skriv til {support_email}.",
+        "data": {
+          "token": "API-token"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Egne lavlasttimer",
+        "description": "Angiv dine lavlastperioder. Periode 1 er påkrævet, periode 2 og 3 er valgfri.",
+        "data": {
+          "off_peak_start_1": "Periode 1 — start",
+          "off_peak_end_1": "Periode 1 — slut",
+          "off_peak_start_2": "Periode 2 — start (valgfri)",
+          "off_peak_end_2": "Periode 2 — slut (valgfri)",
+          "off_peak_start_3": "Periode 3 — start (valgfri)",
+          "off_peak_end_3": "Periode 3 — slut (valgfri)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "Indtast en værdi mellem 1 og 24.",
       "qualification_error": "Den valgte mulighed er ikke tilgængelig. Prøv venligst et andet valg.",
       "question_error": "{question_error}",
-      "invalid_answer": "Svaret blev ikke godkendt. Kontrollér det, og prøv igen."
+      "invalid_answer": "Svaret blev ikke godkendt. Kontrollér det, og prøv igen.",
+      "incomplete_off_peak_range": "Hver lavlastperiode skal have både start- og sluttidspunkt.",
+      "rate_limited": "For mange forespørgsler til Selectra API. Vent et par minutter, og prøv igen."
     },
     "abort": {
       "api_error": "Der opstod en fejl under kommunikationen med Selectra API.",
       "no_questions": "Ingen kvalifikationsspørgsmål modtaget fra API.",
       "reconfigure_successful": "Konfigurationen er opdateret.",
-      "feed_in_not_available": "Afregning for solcellestrøm er endnu ikke tilgængelig for dit land eller dit token, så der er intet at ændre. Din opsætning forbliver som før."
+      "feed_in_not_available": "Afregning for solcellestrøm er endnu ikke tilgængelig for dit land eller dit token, så der er intet at ændre. Din opsætning forbliver som før.",
+      "reauth_successful": "Dit nye API-token er gemt.",
+      "rate_limited": "For mange forespørgsler til Selectra API. Vent, og prøv igen senere."
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "Optimeringsstrategi",
         "description": "Vælg hvordan det bedste tidspunkt for dine enheder bestemmes.",
         "data": {
-          "strategy": "Strategi"
+          "strategy": "Strategi",
+          "run_when_negative": "Kør også når prisen er negativ"
+        },
+        "data_description": {
+          "run_when_negative": "Planlagt drift er også tændt i hver time med negativ pris, også uden for de timer, strategien vælger."
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Planlagt drift"
+      },
+      "negative_price": {
+        "name": "Negativ pris"
+      },
+      "negative_feed_in_price": {
+        "name": "Negativ afregningspris"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "Mulighed"
+      },
+      "today_lowest_price": {
+        "name": "Laveste pris i dag"
+      },
+      "today_highest_price": {
+        "name": "Højeste pris i dag"
+      },
+      "today_average_price": {
+        "name": "Gennemsnitspris i dag"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Laveste pris i morgen"
+      },
+      "tomorrow_highest_price": {
+        "name": "Højeste pris i morgen"
+      },
+      "tomorrow_average_price": {
+        "name": "Gennemsnitspris i morgen"
+      },
+      "next_planned_run": {
+        "name": "Næste planlagte drift"
+      },
+      "today_cheapest_hours": {
+        "name": "Billigste timer i dag"
+      },
+      "today_most_expensive_hours": {
+        "name": "Dyreste timer i dag"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Billigste timer i morgen"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Dyreste timer i morgen"
+      },
+      "today_negative_hours": {
+        "name": "Timer med negativ pris i dag"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Timer med negativ pris i morgen"
+      },
+      "feed_in_price": {
+        "name": "Afregningspris"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} skal have nye svar",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Besvar spørgsmålene igen",
+            "description": "Selectra kan ikke længere beregne priser for {title}: {reason}\n\nDerefter åbner Omkonfigurer: du svarer kun på det, der er ændret."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Åbn Indstillinger → Enheder og tjenester → Selectra, vælg ⋮ ved {title} og derefter Omkonfigurer."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Dit API-token virker ikke længere. Indtast et nyt på Selectra-integrationens side."
+    },
+    "rate_limited": {
+      "message": "For mange forespørgsler til Selectra API. Der prøves igen automatisk."
+    },
+    "server_error": {
+      "message": "Selectra API er ikke tilgængelig lige nu (fejl {status}). Der prøves igen automatisk."
+    },
+    "api_error": {
+      "message": "Selectra API kunne ikke svare: {error}"
+    },
+    "processing_error": {
+      "message": "Svaret fra Selectra API kunne ikke læses: {error}"
     }
   }
 }

@@ -28,7 +28,21 @@
           "option_id": "Tùy chọn giá",
           "province_id": "Tỉnh / Khu vực",
           "off_peak_hours_id": "Giờ thấp điểm",
-          "power_id": "Công suất đăng ký"
+          "power_id": "Công suất đăng ký",
+          "custom_off_peak_hours": "Giờ thấp điểm tùy chỉnh",
+          "feed_in": "Giá bán điện mặt trời",
+          "feed_in_year": "Năm đưa vào vận hành",
+          "feed_in_month": "Tháng đưa vào vận hành",
+          "feed_in_kwp": "Công suất đỉnh (kWp)",
+          "feed_in_plant_type": "Loại hệ thống",
+          "feed_in_value_type": "Mô hình bù trừ",
+          "feed_in_mode": "Hình thức bán điện",
+          "feed_in_basis": "Cơ sở bù trừ",
+          "feed_in_production": "Sản lượng hằng năm (kWh)",
+          "feed_in_price": "Giá bán điện",
+          "feed_in_tariff_id": "Biểu giá bán điện",
+          "feed_in_grid_id": "Kỳ áp dụng biểu giá bán điện",
+          "zipcode": "Mã bưu chính"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "Chiến lược tối ưu hóa",
         "description": "Chọn cách xác định thời điểm tốt nhất để vận hành thiết bị của bạn.",
         "data": {
-          "strategy": "Chiến lược"
+          "strategy": "Chiến lược",
+          "run_when_negative": "Vẫn vận hành khi giá âm"
+        },
+        "data_description": {
+          "run_when_negative": "Vận hành theo kế hoạch cũng bật trong mọi giờ có giá âm, kể cả ngoài các giờ mà chiến lược chọn."
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "Giá trị"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Gia hạn mã API",
+        "description": "Mã API của {title} không còn hoạt động. Hãy nhập mã mới: câu trả lời của bạn được giữ nguyên, và mọi hợp đồng dùng mã cũ sẽ nhận mã mới.\n\nChưa có mã? Nhận tại {register_url}. Cần trợ giúp? Liên hệ {support_email}.",
+        "data": {
+          "token": "Mã API"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Giờ thấp điểm tùy chỉnh",
+        "description": "Nhập các khung giờ thấp điểm. Khung 1 là bắt buộc, khung 2 và 3 là tùy chọn.",
+        "data": {
+          "off_peak_start_1": "Khung 1 — bắt đầu",
+          "off_peak_end_1": "Khung 1 — kết thúc",
+          "off_peak_start_2": "Khung 2 — bắt đầu (tùy chọn)",
+          "off_peak_end_2": "Khung 2 — kết thúc (tùy chọn)",
+          "off_peak_start_3": "Khung 3 — bắt đầu (tùy chọn)",
+          "off_peak_end_3": "Khung 3 — kết thúc (tùy chọn)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "Vui lòng nhập giá trị từ 1 đến 24.",
       "qualification_error": "Tùy chọn đã chọn không khả dụng. Vui lòng thử lựa chọn khác.",
       "question_error": "{question_error}",
-      "invalid_answer": "Câu trả lời này không được chấp nhận. Vui lòng kiểm tra và thử lại."
+      "invalid_answer": "Câu trả lời này không được chấp nhận. Vui lòng kiểm tra và thử lại.",
+      "incomplete_off_peak_range": "Mỗi khung giờ thấp điểm cần có giờ bắt đầu và giờ kết thúc.",
+      "rate_limited": "Quá nhiều yêu cầu tới Selectra API. Hãy đợi vài phút rồi thử lại."
     },
     "abort": {
       "api_error": "Đã xảy ra lỗi khi giao tiếp với API Selectra.",
       "no_questions": "Không nhận được câu hỏi xác nhận từ API.",
       "reconfigure_successful": "Cấu hình đã được cập nhật thành công.",
-      "feed_in_not_available": "Giá bán điện lên lưới chưa có cho quốc gia hoặc mã của bạn, nên không có gì để thay đổi. Cài đặt của bạn vẫn giữ nguyên."
+      "feed_in_not_available": "Giá bán điện lên lưới chưa có cho quốc gia hoặc mã của bạn, nên không có gì để thay đổi. Cài đặt của bạn vẫn giữ nguyên.",
+      "reauth_successful": "Đã lưu mã API mới.",
+      "rate_limited": "Quá nhiều yêu cầu tới Selectra API. Hãy đợi rồi thử lại sau."
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "Chiến lược tối ưu hóa",
         "description": "Chọn cách xác định thời điểm tốt nhất để vận hành thiết bị của bạn.",
         "data": {
-          "strategy": "Chiến lược"
+          "strategy": "Chiến lược",
+          "run_when_negative": "Vẫn vận hành khi giá âm"
+        },
+        "data_description": {
+          "run_when_negative": "Vận hành theo kế hoạch cũng bật trong mọi giờ có giá âm, kể cả ngoài các giờ mà chiến lược chọn."
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Vận hành theo kế hoạch"
+      },
+      "negative_price": {
+        "name": "Giá âm"
+      },
+      "negative_feed_in_price": {
+        "name": "Giá bán điện âm"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "Tùy chọn"
+      },
+      "today_lowest_price": {
+        "name": "Giá thấp nhất hôm nay"
+      },
+      "today_highest_price": {
+        "name": "Giá cao nhất hôm nay"
+      },
+      "today_average_price": {
+        "name": "Giá trung bình hôm nay"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Giá thấp nhất ngày mai"
+      },
+      "tomorrow_highest_price": {
+        "name": "Giá cao nhất ngày mai"
+      },
+      "tomorrow_average_price": {
+        "name": "Giá trung bình ngày mai"
+      },
+      "next_planned_run": {
+        "name": "Lần vận hành theo kế hoạch tiếp theo"
+      },
+      "today_cheapest_hours": {
+        "name": "Giờ rẻ nhất hôm nay"
+      },
+      "today_most_expensive_hours": {
+        "name": "Giờ đắt nhất hôm nay"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Giờ rẻ nhất ngày mai"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Giờ đắt nhất ngày mai"
+      },
+      "today_negative_hours": {
+        "name": "Số giờ giá âm hôm nay"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Số giờ giá âm ngày mai"
+      },
+      "feed_in_price": {
+        "name": "Giá bán điện"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} cần câu trả lời mới",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Trả lời lại các câu hỏi",
+            "description": "Selectra không còn tính được giá cho {title}: {reason}\n\nTiếp theo, Cấu hình lại sẽ mở ra: bạn chỉ trả lời những gì đã thay đổi."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Mở Cài đặt → Thiết bị & dịch vụ → Selectra, chọn ⋮ cạnh {title}, rồi Cấu hình lại."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Mã API của bạn không còn hoạt động. Hãy nhập mã mới trên trang tích hợp Selectra."
+    },
+    "rate_limited": {
+      "message": "Quá nhiều yêu cầu tới Selectra API. Hệ thống sẽ tự thử lại."
+    },
+    "server_error": {
+      "message": "Selectra API hiện không khả dụng (lỗi {status}). Hệ thống sẽ tự thử lại."
+    },
+    "api_error": {
+      "message": "Selectra API không thể trả lời: {error}"
+    },
+    "processing_error": {
+      "message": "Không đọc được câu trả lời của Selectra API: {error}"
     }
   }
 }

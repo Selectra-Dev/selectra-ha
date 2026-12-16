@@ -68,7 +68,11 @@
         "title": "Stratégie d'optimisation",
         "description": "Choisissez comment déterminer le meilleur moment pour faire fonctionner vos appareils.",
         "data": {
-          "strategy": "Stratégie"
+          "strategy": "Stratégie",
+          "run_when_negative": "Fonctionner aussi quand le prix est négatif"
+        },
+        "data_description": {
+          "run_when_negative": "La marche planifiée est aussi active à chaque heure où le prix est négatif, même en dehors des heures choisies par la stratégie."
         }
       },
       "strategy_value": {
@@ -76,6 +80,13 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "Valeur"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renouvelez votre clé API",
+        "description": "La clé API de {title} ne fonctionne plus. Saisissez-en une nouvelle : vos réponses restent les mêmes, et chaque contrat qui utilisait l'ancienne clé reçoit la nouvelle.\n\nPas de clé ? Obtenez-en une sur {register_url}. Besoin d'aide ? Écrivez à {support_email}.",
+        "data": {
+          "token": "Clé API"
         }
       }
     },
@@ -95,7 +106,8 @@
       "no_questions": "Aucune question de qualification reçue de l'API.",
       "rate_limited": "Trop de requêtes vers l'API Selectra. Veuillez patienter et réessayer plus tard.",
       "reconfigure_successful": "Configuration mise à jour avec succès.",
-      "feed_in_not_available": "Les tarifs de rachat ne sont pas encore disponibles pour votre pays ou votre jeton : il n'y a rien à modifier. Votre configuration reste inchangée."
+      "feed_in_not_available": "Les tarifs de rachat ne sont pas encore disponibles pour votre pays ou votre jeton : il n'y a rien à modifier. Votre configuration reste inchangée.",
+      "reauth_successful": "Votre nouvelle clé API est enregistrée."
     }
   },
   "options": {
@@ -111,7 +123,11 @@
         "title": "Stratégie d'optimisation",
         "description": "Choisissez comment déterminer le meilleur moment pour faire fonctionner vos appareils.",
         "data": {
-          "strategy": "Stratégie"
+          "strategy": "Stratégie",
+          "run_when_negative": "Fonctionner aussi quand le prix est négatif"
+        },
+        "data_description": {
+          "run_when_negative": "La marche planifiée est aussi active à chaque heure où le prix est négatif, même en dehors des heures choisies par la stratégie."
         }
       },
       "strategy_value": {
@@ -143,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Marche planifiée"
+      },
+      "negative_price": {
+        "name": "Prix négatif"
+      },
+      "negative_feed_in_price": {
+        "name": "Tarif de rachat négatif"
       }
     },
     "sensor": {
@@ -160,7 +182,79 @@
       },
       "feed_in_price": {
         "name": "Prix d'injection"
+      },
+      "today_lowest_price": {
+        "name": "Prix le plus bas aujourd'hui"
+      },
+      "today_highest_price": {
+        "name": "Prix le plus haut aujourd'hui"
+      },
+      "today_average_price": {
+        "name": "Prix moyen aujourd'hui"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Prix le plus bas demain"
+      },
+      "tomorrow_highest_price": {
+        "name": "Prix le plus haut demain"
+      },
+      "tomorrow_average_price": {
+        "name": "Prix moyen demain"
+      },
+      "next_planned_run": {
+        "name": "Prochaine marche planifiée"
+      },
+      "today_cheapest_hours": {
+        "name": "Heures les moins chères aujourd'hui"
+      },
+      "today_most_expensive_hours": {
+        "name": "Heures les plus chères aujourd'hui"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Heures les moins chères demain"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Heures les plus chères demain"
+      },
+      "today_negative_hours": {
+        "name": "Heures à prix négatif aujourd'hui"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Heures à prix négatif demain"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} a besoin de nouvelles réponses",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Répondre à nouveau aux questions",
+            "description": "Selectra ne peut plus calculer les prix de {title} : {reason}\n\nEnsuite, Reconfigurer s'ouvre : vous ne répondez qu'à ce qui a changé."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Ouvrez Paramètres → Appareils et services → Selectra, choisissez ⋮ à côté de {title}, puis Reconfigurer."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Votre clé API ne fonctionne plus. Saisissez-en une nouvelle sur la page de l'intégration Selectra."
+    },
+    "rate_limited": {
+      "message": "Trop de requêtes vers l'API Selectra. Une nouvelle tentative aura lieu automatiquement."
+    },
+    "server_error": {
+      "message": "L'API Selectra est momentanément indisponible (erreur {status}). Une nouvelle tentative aura lieu automatiquement."
+    },
+    "api_error": {
+      "message": "L'API Selectra n'a pas pu répondre : {error}"
+    },
+    "processing_error": {
+      "message": "La réponse de l'API Selectra n'a pas pu être lue : {error}"
     }
   }
 }

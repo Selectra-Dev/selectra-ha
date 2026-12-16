@@ -2,19 +2,20 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 import logging
 from typing import Any
 
-from homeassistant.components.persistent_notification import (
-    async_create as pn_async_create,
-    async_dismiss as pn_async_dismiss,
-)
 from homeassistant.config_entries import ConfigEntry, ConfigEntryAuthFailed
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.event import async_track_point_in_time
+from homeassistant.helpers.event import (
+    async_track_point_in_time,
+    async_track_time_change,
+)
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -34,6 +35,7 @@ from .const import (
     CONF_CATEGORY,
     CONF_MODE,
     CONF_QUALIFICATION_INPUTS,
+    CONF_RUN_WHEN_NEGATIVE,
     CONF_SELECTED_PERIODS,
     CONF_STRATEGY,
     CONF_STRATEGY_VALUE,
@@ -51,7 +53,25 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-NOTIFICATION_ID = f"{DOMAIN}_requalification"
+
+def _failed(key: str, retry_after: float | None = None, **placeholders: str) -> UpdateFailed:
+    """An update failure the integration page shows in the user's language."""
+    return UpdateFailed(
+        translation_domain=DOMAIN,
+        translation_key=key,
+        translation_placeholders=placeholders or None,
+        retry_after=retry_after,
+    )
+
+
+def _auth_failed() -> ConfigEntryAuthFailed:
+    """The token stopped working: Home Assistant offers Re-authenticate."""
+    return ConfigEntryAuthFailed(translation_domain=DOMAIN, translation_key="auth_failed")
+
+
+def requalification_issue_id(entry_id: str) -> str:
+    """One Repairs entry per contract, so two never overwrite each other."""
+    return f"requalification_{entry_id}"
 
 
 @dataclass
@@ -67,6 +87,31 @@ class SelectraData:
     active_periods: list[dict[str, Any]] = field(default_factory=list)
     requalification: bool = False
     has_feed_in: bool = False
+    # Lowest, highest and average price of today and tomorrow (local days);
+    # None while that day is not fully priced. See _day_summary.
+    today: DaySummary | None = None
+    tomorrow: DaySummary | None = None
+    # When Planned Run next turns on, from off; None when not known yet.
+    next_run: datetime | None = None
+
+
+@dataclass
+class DaySummary:
+    """One local day's prices, summed up."""
+
+    lowest: float
+    highest: float
+    # Weighted by how long each price lasts: a one-hour peak counts for one
+    # hour, not as much as a nine-hour off-peak period.
+    average: float
+    # Every stretch of the day at the lowest and at the highest price, as
+    # (start, end) in order: a time-of-use day often has its lowest price
+    # twice, from midnight and again late in the evening.
+    lowest_windows: list[tuple[datetime, datetime]]
+    highest_windows: list[tuple[datetime, datetime]]
+    # The stretches below zero, and how many hours they add up to.
+    negative_windows: list[tuple[datetime, datetime]] = field(default_factory=list)
+    negative_hours: float = 0.0
 
 
 class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
@@ -82,6 +127,7 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         self._details: dict[str, Any] = {}
         self._cache = SelectraCache(hass, entry.entry_id)
         self._next_change_unsub: CALLBACK_TYPE | None = None
+        self._midnight_unsub: CALLBACK_TYPE | None = None
 
         super().__init__(
             hass,
@@ -111,6 +157,13 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         """Fetch initial details data. Called once before the first poll."""
         inputs = self._entry.data[CONF_QUALIFICATION_INPUTS]
 
+        # "Today" and "tomorrow" move on at midnight, which is not always a
+        # period boundary (an off-peak period often runs from 22:00 to 6:00).
+        if self._midnight_unsub is None:
+            self._midnight_unsub = async_track_time_change(
+                self.hass, self._handle_midnight, hour=0, minute=0, second=0
+            )
+
         await self._cache.async_load()
         cached = self._cache.get(CACHE_DETAILS, inputs)
         if cached is not None:
@@ -121,15 +174,13 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         try:
             self._details = await self._client.get_details(inputs)
         except SelectraRateLimitError as err:
-            raise UpdateFailed(
-                "Rate limited by the Selectra API", retry_after=err.retry_after
-            ) from err
+            raise _failed("rate_limited", retry_after=err.retry_after) from err
         except SelectraServerError as err:
-            raise UpdateFailed(f"Server error {err.status}") from err
+            raise _failed("server_error", status=str(err.status)) from err
         except SelectraAuthError as err:
-            raise ConfigEntryAuthFailed from err
+            raise _auth_failed() from err
         except SelectraApiError as err:
-            raise UpdateFailed(str(err)) from err
+            raise _failed("api_error", error=str(err)) from err
 
         await self._cache.async_store(
             CACHE_DETAILS, inputs, self._details, dt_util.utcnow() + DETAILS_CACHE_TTL
@@ -149,11 +200,18 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
                 price_data = await self._client.get_prices(inputs)
         except SelectraRequalificationError as err:
             _LOGGER.warning("Requalification required: %s", err.reason)
-            pn_async_create(
+            ir.async_create_issue(
                 self.hass,
-                f"{err.reason}",
-                title="Selectra: Reconfiguration Required",
-                notification_id=NOTIFICATION_ID,
+                DOMAIN,
+                requalification_issue_id(self._entry.entry_id),
+                is_fixable=True,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key="requalification",
+                translation_placeholders={
+                    "title": self._entry.title,
+                    "reason": err.reason,
+                },
+                data={"entry_id": self._entry.entry_id, "reason": err.reason},
             )
             self._cancel_next_change_timer()
             data.requalification = True
@@ -164,23 +222,23 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         except SelectraAuthError as err:
             _LOGGER.debug("Authentication error: %s", err)
             self._cancel_next_change_timer()
-            raise ConfigEntryAuthFailed from err
+            raise _auth_failed() from err
         except SelectraRateLimitError as err:
             retry_after = err.retry_after if err.retry_after is not None else 86400
             _LOGGER.debug(
                 "Rate limited by Selectra API, retry_after=%s", retry_after
             )
-            raise UpdateFailed(
-                "Rate limited by Selectra API", retry_after=retry_after
-            ) from err
+            raise _failed("rate_limited", retry_after=retry_after) from err
         except SelectraServerError as err:
             _LOGGER.debug("Selectra server error %s", err.status)
-            raise UpdateFailed(f"Server error {err.status}", retry_after=1800) from err
+            raise _failed("server_error", retry_after=1800, status=str(err.status)) from err
         except SelectraApiError as err:
-            raise UpdateFailed(f"Error fetching Selectra data: {err}") from err
+            raise _failed("api_error", error=str(err)) from err
 
-        # Dismiss any previous requalification notification on success
-        pn_async_dismiss(self.hass, NOTIFICATION_ID)
+        # Prices again: whatever needed fixing is fixed.
+        ir.async_delete_issue(
+            self.hass, DOMAIN, requalification_issue_id(self._entry.entry_id)
+        )
 
         # `next_update` is both what paces the polling and how long the
         # payload stays worth keeping, so it is read once for both uses.
@@ -222,8 +280,6 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
                 else:
                     data.binary_state = False
             else:
-                strategy = self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
-                value = self._setting(CONF_STRATEGY_VALUE, 30)
                 local_tz = dt_util.get_default_time_zone()
 
                 today_periods = _get_day_periods(data.prices, now, local_tz)
@@ -234,13 +290,8 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
                     )
                     data.binary_state = None
                     data.active_periods = []
-                elif strategy == STRATEGY_CHEAPEST_PERCENT:
-                    data.active_periods = _compute_cheapest_percent(today_periods, value)
-                    data.binary_state = _is_in_active_periods(now, data.active_periods)
                 else:
-                    data.active_periods = _compute_cheapest_consecutive(
-                        today_periods, value
-                    )
+                    data.active_periods = self._plan_day(today_periods)
                     data.binary_state = _is_in_active_periods(now, data.active_periods)
 
             # Mark active flag on prices list
@@ -261,13 +312,14 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
             data.next_change = _find_next_change(
                 data.prices, now, data.binary_state
             )
+            self._summarize(data, now)
 
             # Programmer un timer local sur la prochaine frontiere de periode
             next_boundary = _find_next_period_boundary(data.prices, now)
             self._schedule_next_change_timer(next_boundary)
 
         except Exception as err:
-            raise UpdateFailed(f"Error processing Selectra data: {err}") from err
+            raise _failed("processing_error", error=str(err)) from err
 
         return data
 
@@ -329,7 +381,64 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
     async def async_shutdown(self) -> None:
         """Cleanup a l'unload de l'entree."""
         self._cancel_next_change_timer()
+        if self._midnight_unsub is not None:
+            self._midnight_unsub()
+            self._midnight_unsub = None
         await super().async_shutdown()
+
+    def _summarize(self, data: SelectraData, now: datetime) -> None:
+        """Fill in the day summaries and the next planned run.
+
+        Made from the prices already held, so they cost no API call. A flat
+        offer has one price all day and Planned Run always on: nothing to sum
+        up, and no sensors are made for it.
+        """
+        if self.mode == MODE_FLAT:
+            return
+        local_tz = dt_util.get_default_time_zone()
+        today_start = now.astimezone(local_tz).replace(
+            hour=0, minute=0, second=0, microsecond=0
+        )
+        tomorrow_start = _next_local_midnight(today_start)
+        data.today = _day_summary(data.prices, today_start)
+        data.tomorrow = _day_summary(data.prices, tomorrow_start)
+        data.next_run = _find_next_run(data.prices, now, data.binary_state)
+        if data.next_run is None and self.mode != MODE_CLASSIC:
+            # Today's cheapest hours are only picked for today; once they
+            # have passed, the next run is among tomorrow's, if published.
+            data.next_run = self._first_run_on(data.prices, tomorrow_start, now)
+
+    def _first_run_on(
+        self, prices: list[dict[str, Any]], day_start: datetime, now: datetime
+    ) -> datetime | None:
+        """Where the dynamic strategy will start Planned Run on a given day."""
+        day_periods = _get_day_periods(prices, day_start, day_start.tzinfo)
+        if not _covers_day(day_periods, day_start):
+            return None
+        active = self._plan_day(day_periods)
+        starts = [p["start"] for p in active if p["start"] > now]
+        return min(starts) if starts else None
+
+    def _plan_day(self, day_periods: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """The periods of one day in which the dynamic strategy runs.
+
+        Plus, unless turned off, every period with a negative price: using
+        power then earns money, even outside the cheapest block the strategy
+        picked.
+        """
+        strategy = self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
+        value = self._setting(CONF_STRATEGY_VALUE, 30)
+        if strategy == STRATEGY_CHEAPEST_PERCENT:
+            active = _compute_cheapest_percent(day_periods, value)
+        else:
+            active = _compute_cheapest_consecutive(day_periods, value)
+        if self._setting(CONF_RUN_WHEN_NEGATIVE, True):
+            chosen = {id(p) for p in active}
+            active = active + [
+                p for p in day_periods if p["price"] < 0 and id(p) not in chosen
+            ]
+            active.sort(key=lambda p: p["start"])
+        return active
 
     def _cancel_next_change_timer(self) -> None:
         """Annule le timer de transition local."""
@@ -356,6 +465,13 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         except Exception:
             _LOGGER.exception("Error in local state recalculation")
 
+    async def _handle_midnight(self, _now: datetime) -> None:
+        """Move today and tomorrow on, without an API call."""
+        try:
+            self._recalculate_local_state()
+        except Exception:
+            _LOGGER.exception("Error in local state recalculation")
+
     def _recalculate_local_state(self) -> None:
         """Recalcule l'etat a partir des prix en memoire, sans appel API."""
         if self.data is None or not self.data.prices:
@@ -376,19 +492,14 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
                 data.binary_state = False
         else:
             # Mode dynamique : recalculer active_periods pour le jour courant
-            strategy = self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
-            value = self._setting(CONF_STRATEGY_VALUE, 30)
             local_tz = dt_util.get_default_time_zone()
             today_periods = _get_day_periods(data.prices, now, local_tz)
 
             if not today_periods:
                 data.binary_state = None
                 data.active_periods = []
-            elif strategy == STRATEGY_CHEAPEST_PERCENT:
-                data.active_periods = _compute_cheapest_percent(today_periods, value)
-                data.binary_state = _is_in_active_periods(now, data.active_periods)
             else:
-                data.active_periods = _compute_cheapest_consecutive(today_periods, value)
+                data.active_periods = self._plan_day(today_periods)
                 data.binary_state = _is_in_active_periods(now, data.active_periods)
 
             # Mettre a jour les flags is_active sur les prix
@@ -404,6 +515,7 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
                     p["is_active"] = False
 
         data.next_change = _find_next_change(data.prices, now, data.binary_state)
+        self._summarize(data, now)
 
         self.async_update_listeners()
 
@@ -712,4 +824,118 @@ def _find_next_period_boundary(
     if future:
         future.sort(key=lambda p: p["start"])
         return future[0]["start"]
+    return None
+
+
+def _next_local_midnight(day_start: datetime) -> datetime:
+    """The local midnight after `day_start`, also on a 23- or 25-hour day."""
+    tz = day_start.tzinfo
+    return (day_start + timedelta(hours=26)).astimezone(tz).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+
+
+def _covers_day(day_periods: list[dict[str, Any]], day_start: datetime) -> bool:
+    """Whether the clamped periods price the whole local day."""
+    day_end = _next_local_midnight(day_start)
+    length = (day_end.astimezone(dt_util.UTC) - day_start.astimezone(dt_util.UTC)).total_seconds()
+    covered = sum(
+        (p["end"].astimezone(dt_util.UTC) - p["start"].astimezone(dt_util.UTC)).total_seconds()
+        for p in day_periods
+    )
+    return covered >= length * 0.99
+
+
+def _day_summary(
+    prices: list[dict[str, Any]], day_start: datetime
+) -> DaySummary | None:
+    """Lowest, highest and time-weighted average price of one local day.
+
+    None unless the whole day is priced: a dynamic offer's tomorrow before
+    the day-ahead prices are out, or the end of a series, would otherwise
+    show the lowest of a few hours as the lowest of the day.
+    """
+    periods = _get_day_periods(prices, day_start, day_start.tzinfo)
+    if not periods or not _covers_day(periods, day_start):
+        return None
+
+    total = 0.0
+    seconds = 0.0
+    for p in periods:
+        duration = (
+            p["end"].astimezone(dt_util.UTC) - p["start"].astimezone(dt_util.UTC)
+        ).total_seconds()
+        total += p["price"] * duration
+        seconds += duration
+
+    lowest = min(p["price"] for p in periods)
+    highest = max(p["price"] for p in periods)
+    negative = _windows_where(periods, lambda price: price < 0)
+    return DaySummary(
+        lowest=lowest,
+        highest=highest,
+        average=round(total / seconds, 6),
+        lowest_windows=_windows_at(periods, lowest),
+        highest_windows=_windows_at(periods, highest),
+        negative_windows=negative,
+        negative_hours=round(
+            sum(
+                (end.astimezone(dt_util.UTC) - start.astimezone(dt_util.UTC)).total_seconds()
+                for start, end in negative
+            )
+            / 3600,
+            2,
+        ),
+    )
+
+
+def _windows_at(
+    periods: list[dict[str, Any]], price: float
+) -> list[tuple[datetime, datetime]]:
+    """The stretches of time at `price`, back-to-back periods joined.
+
+    Hourly prices of 0.04 from 14:00 and from 15:00 make one 14:00-16:00
+    window, not two.
+    """
+    return _windows_where(periods, lambda other: abs(other - price) <= 1e-9)
+
+
+def _windows_where(
+    periods: list[dict[str, Any]], matches: Callable[[float], bool]
+) -> list[tuple[datetime, datetime]]:
+    """The stretches of time whose price matches, back-to-back periods joined."""
+    windows: list[tuple[datetime, datetime]] = []
+    for p in sorted(periods, key=lambda p: p["start"]):
+        if not matches(p["price"]):
+            continue
+        if windows and windows[-1][1] == p["start"]:
+            windows[-1] = (windows[-1][0], p["end"])
+        else:
+            windows.append((p["start"], p["end"]))
+    return windows
+
+
+def _find_next_run(
+    prices: list[dict[str, Any]], now: datetime, current_state: bool | None
+) -> datetime | None:
+    """When Planned Run next turns on: the next active period after an off one.
+
+    A run going on now does not count; the answer is the start of the run
+    after it. A gap between periods counts as off.
+    """
+    if current_state is None:
+        return None
+    was_on = current_state
+    current = _find_current_period(prices, now)
+    previous_end = current["end"] if current else now
+    for p in sorted(prices, key=lambda p: p["start"]):
+        if p["start"] <= now:
+            continue
+        if p["start"] > previous_end:
+            was_on = False
+        is_on = p.get("is_active", False)
+        if is_on and not was_on:
+            return p["start"]
+        was_on = is_on
+        previous_end = p["end"]
     return None

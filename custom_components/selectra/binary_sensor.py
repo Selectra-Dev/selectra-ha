@@ -11,8 +11,16 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, extract_feed_in_fields
+from .const import (
+    CONF_QUALIFICATION_INPUTS,
+    DOMAIN,
+    FEED_IN_PRICE_KEY,
+    MODE_DYNAMIC,
+    extract_feed_in_fields,
+    has_feed_in_opt_in,
+)
 from .coordinator import SelectraCoordinator, SelectraData
+from .entity import selectra_device_info
 
 
 async def async_setup_entry(
@@ -22,7 +30,27 @@ async def async_setup_entry(
 ) -> None:
     """Set up Selectra binary sensor from a config entry."""
     coordinator: SelectraCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([SelectraPlannedRunSensor(coordinator, entry)])
+    entities: list[BinarySensorEntity] = [SelectraPlannedRunSensor(coordinator, entry)]
+
+    # Only a dynamic price follows the market below zero; a flat or
+    # time-of-use price never does.
+    if coordinator.mode == MODE_DYNAMIC:
+        entities.append(
+            SelectraNegativePriceSensor(coordinator, entry, "negative_price", "price")
+        )
+    # Exporting in a negative feed-in hour costs money, whatever the
+    # consumption price does: worth a signal to stop exporting on.
+    data: SelectraData | None = coordinator.data
+    if has_feed_in_opt_in(entry.data.get(CONF_QUALIFICATION_INPUTS, {})) or (
+        data is not None and data.has_feed_in
+    ):
+        entities.append(
+            SelectraNegativePriceSensor(
+                coordinator, entry, "negative_feed_in_price", FEED_IN_PRICE_KEY
+            )
+        )
+
+    async_add_entities(entities)
 
 
 class SelectraPlannedRunSensor(
@@ -44,6 +72,7 @@ class SelectraPlannedRunSensor(
     ) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_planned_run"
+        self._attr_device_info = selectra_device_info(coordinator, entry)
 
     @property
     def is_on(self) -> bool | None:
@@ -107,3 +136,41 @@ class SelectraPlannedRunSensor(
         attrs["prices"] = prices_attr
 
         return attrs
+
+
+class SelectraNegativePriceSensor(
+    CoordinatorEntity[SelectraCoordinator], BinarySensorEntity
+):
+    """On while the current price, or feed-in rate, is below zero."""
+
+    _attr_has_entity_name = True
+
+    def __init__(
+        self,
+        coordinator: SelectraCoordinator,
+        entry: ConfigEntry,
+        key: str,
+        price_key: str,
+    ) -> None:
+        super().__init__(coordinator)
+        self._price_key = price_key
+        self._attr_translation_key = key
+        self._attr_unique_id = f"{entry.entry_id}_{key}"
+        self._attr_device_info = selectra_device_info(coordinator, entry)
+
+    @property
+    def is_on(self) -> bool | None:
+        data: SelectraData | None = self.coordinator.data
+        if data is None or data.requalification or data.current_period is None:
+            return None
+        price = data.current_period.get(self._price_key)
+        if price is None:
+            return None
+        return price < 0
+
+    @property
+    def available(self) -> bool:
+        data: SelectraData | None = self.coordinator.data
+        if data is not None and data.requalification:
+            return False
+        return super().available

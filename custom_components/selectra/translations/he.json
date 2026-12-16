@@ -28,7 +28,21 @@
           "option_id": "אפשרות תעריף",
           "province_id": "מחוז / אזור",
           "off_peak_hours_id": "שעות שפל",
-          "power_id": "הספק מנוי"
+          "power_id": "הספק מנוי",
+          "custom_off_peak_hours": "שעות שפל מותאמות",
+          "feed_in": "תעריף הזנה סולארי",
+          "feed_in_year": "שנת הפעלה",
+          "feed_in_month": "חודש הפעלה",
+          "feed_in_kwp": "הספק שיא (kWp)",
+          "feed_in_plant_type": "סוג מתקן",
+          "feed_in_value_type": "מודל תגמול",
+          "feed_in_mode": "אופן הזנה",
+          "feed_in_basis": "בסיס התגמול",
+          "feed_in_production": "ייצור שנתי (kWh)",
+          "feed_in_price": "תעריף הזנה",
+          "feed_in_tariff_id": "תעריף הזנה",
+          "feed_in_grid_id": "תקופת תעריף ההזנה",
+          "zipcode": "מיקוד"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "אסטרטגיית אופטימיזציה",
         "description": "בחר כיצד לקבוע את הזמן הטוב ביותר להפעלת המכשירים שלך.",
         "data": {
-          "strategy": "אסטרטגיה"
+          "strategy": "אסטרטגיה",
+          "run_when_negative": "להפעיל גם כשהמחיר שלילי"
+        },
+        "data_description": {
+          "run_when_negative": "ההפעלה המתוכננת פועלת גם בכל שעה שבה המחיר שלילי, גם מחוץ לשעות שהאסטרטגיה בוחרת."
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "ערך"
+        }
+      },
+      "reauth_confirm": {
+        "title": "חדשו את אסימון ה-API",
+        "description": "אסימון ה-API של {title} כבר לא עובד. הזינו אסימון חדש: התשובות שלכם נשמרות, וכל חוזה שהשתמש באסימון הישן מקבל את החדש.\n\nאין לכם אסימון? קבלו אחד ב-{register_url}. צריכים עזרה? כתבו ל-{support_email}.",
+        "data": {
+          "token": "טוקן API"
+        }
+      },
+      "custom_off_peak": {
+        "title": "שעות שפל מותאמות",
+        "description": "הזינו את טווחי שעות השפל. טווח 1 הוא חובה, טווחים 2 ו-3 רשות.",
+        "data": {
+          "off_peak_start_1": "טווח 1 — התחלה",
+          "off_peak_end_1": "טווח 1 — סיום",
+          "off_peak_start_2": "טווח 2 — התחלה (רשות)",
+          "off_peak_end_2": "טווח 2 — סיום (רשות)",
+          "off_peak_start_3": "טווח 3 — התחלה (רשות)",
+          "off_peak_end_3": "טווח 3 — סיום (רשות)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "הזן ערך בין 1 ל-24.",
       "qualification_error": "האפשרות שנבחרה אינה זמינה. אנא נסו בחירה אחרת.",
       "question_error": "{question_error}",
-      "invalid_answer": "התשובה לא התקבלה. יש לבדוק אותה ולנסות שוב."
+      "invalid_answer": "התשובה לא התקבלה. יש לבדוק אותה ולנסות שוב.",
+      "incomplete_off_peak_range": "לכל טווח שפל יש להזין שעת התחלה ושעת סיום.",
+      "rate_limited": "יותר מדי בקשות ל-Selectra API. המתינו כמה דקות ונסו שוב."
     },
     "abort": {
       "api_error": "אירעה שגיאה בתקשורת עם ה-API של Selectra.",
       "no_questions": "לא התקבלו שאלות התאמה מה-API.",
       "reconfigure_successful": "ההגדרות עודכנו בהצלחה.",
-      "feed_in_not_available": "תעריפי הזנה לרשת עדיין אינם זמינים למדינה או לאסימון שלך, ולכן אין מה לשנות. ההגדרה נשארת כפי שהייתה."
+      "feed_in_not_available": "תעריפי הזנה לרשת עדיין אינם זמינים למדינה או לאסימון שלך, ולכן אין מה לשנות. ההגדרה נשארת כפי שהייתה.",
+      "reauth_successful": "אסימון ה-API החדש נשמר.",
+      "rate_limited": "יותר מדי בקשות ל-Selectra API. המתינו ונסו שוב מאוחר יותר."
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "אסטרטגיית אופטימיזציה",
         "description": "בחר כיצד לקבוע את הזמן הטוב ביותר להפעלת המכשירים שלך.",
         "data": {
-          "strategy": "אסטרטגיה"
+          "strategy": "אסטרטגיה",
+          "run_when_negative": "להפעיל גם כשהמחיר שלילי"
+        },
+        "data_description": {
+          "run_when_negative": "ההפעלה המתוכננת פועלת גם בכל שעה שבה המחיר שלילי, גם מחוץ לשעות שהאסטרטגיה בוחרת."
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "הפעלה מתוכננת"
+      },
+      "negative_price": {
+        "name": "מחיר שלילי"
+      },
+      "negative_feed_in_price": {
+        "name": "תעריף הזנה שלילי"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "אפשרות"
+      },
+      "today_lowest_price": {
+        "name": "המחיר הנמוך היום"
+      },
+      "today_highest_price": {
+        "name": "המחיר הגבוה היום"
+      },
+      "today_average_price": {
+        "name": "המחיר הממוצע היום"
+      },
+      "tomorrow_lowest_price": {
+        "name": "המחיר הנמוך מחר"
+      },
+      "tomorrow_highest_price": {
+        "name": "המחיר הגבוה מחר"
+      },
+      "tomorrow_average_price": {
+        "name": "המחיר הממוצע מחר"
+      },
+      "next_planned_run": {
+        "name": "ההפעלה המתוכננת הבאה"
+      },
+      "today_cheapest_hours": {
+        "name": "השעות הזולות היום"
+      },
+      "today_most_expensive_hours": {
+        "name": "השעות היקרות היום"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "השעות הזולות מחר"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "השעות היקרות מחר"
+      },
+      "today_negative_hours": {
+        "name": "שעות במחיר שלילי היום"
+      },
+      "tomorrow_negative_hours": {
+        "name": "שעות במחיר שלילי מחר"
+      },
+      "feed_in_price": {
+        "name": "מחיר הזנה"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} צריך תשובות חדשות",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ענו שוב על השאלות",
+            "description": "Selectra כבר לא יכולה לתמחר את {title}: {reason}\n\nלאחר מכן תיפתח הגדרה מחדש: תענו רק על מה שהשתנה."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "פתחו הגדרות ← מכשירים ושירותים ← Selectra, בחרו ⋮ ליד {title} ואז הגדרה מחדש."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "אסימון ה-API כבר לא עובד. הזינו אסימון חדש בדף השילוב של Selectra."
+    },
+    "rate_limited": {
+      "message": "יותר מדי בקשות ל-Selectra API. ניסיון חוזר יתבצע אוטומטית."
+    },
+    "server_error": {
+      "message": "Selectra API אינו זמין כרגע (שגיאה {status}). ניסיון חוזר יתבצע אוטומטית."
+    },
+    "api_error": {
+      "message": "Selectra API לא הצליח לענות: {error}"
+    },
+    "processing_error": {
+      "message": "לא ניתן היה לקרוא את תשובת Selectra API: {error}"
     }
   }
 }

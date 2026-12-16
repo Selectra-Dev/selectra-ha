@@ -28,7 +28,21 @@
           "option_id": "Opción tarifaria",
           "province_id": "Provincia / Zona",
           "off_peak_hours_id": "Franja de horas valle",
-          "power_id": "Potencia contratada"
+          "power_id": "Potencia contratada",
+          "custom_off_peak_hours": "Horas valle personalizadas",
+          "feed_in": "Compensación de excedentes solares",
+          "feed_in_year": "Año de puesta en marcha",
+          "feed_in_month": "Mes de puesta en marcha",
+          "feed_in_kwp": "Potencia pico (kWp)",
+          "feed_in_plant_type": "Tipo de instalación",
+          "feed_in_value_type": "Modelo de compensación",
+          "feed_in_mode": "Modalidad de vertido",
+          "feed_in_basis": "Base de la compensación",
+          "feed_in_production": "Producción anual (kWh)",
+          "feed_in_price": "Precio de excedentes",
+          "feed_in_tariff_id": "Tarifa de excedentes",
+          "feed_in_grid_id": "Periodo de la tarifa de excedentes",
+          "zipcode": "Código postal"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "Estrategia de optimización",
         "description": "Elige cómo determinar el mejor momento para hacer funcionar tus dispositivos.",
         "data": {
-          "strategy": "Estrategia"
+          "strategy": "Estrategia",
+          "run_when_negative": "Funcionar también con precio negativo"
+        },
+        "data_description": {
+          "run_when_negative": "El funcionamiento planificado también se activa en cada hora con precio negativo, aunque esté fuera de las horas que elige la estrategia."
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "Valor"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renueva tu token de API",
+        "description": "El token de API de {title} ya no funciona. Introduce uno nuevo: tus respuestas se mantienen y cada contrato que usaba el token antiguo recibe el nuevo.\n\n¿No tienes token? Consíguelo en {register_url}. ¿Necesitas ayuda? Escribe a {support_email}.",
+        "data": {
+          "token": "Token de API"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Horas valle personalizadas",
+        "description": "Introduce tus franjas valle. La franja 1 es obligatoria; las franjas 2 y 3 son opcionales.",
+        "data": {
+          "off_peak_start_1": "Franja 1 — inicio",
+          "off_peak_end_1": "Franja 1 — fin",
+          "off_peak_start_2": "Franja 2 — inicio (opcional)",
+          "off_peak_end_2": "Franja 2 — fin (opcional)",
+          "off_peak_start_3": "Franja 3 — inicio (opcional)",
+          "off_peak_end_3": "Franja 3 — fin (opcional)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "Introduce un valor entre 1 y 24.",
       "qualification_error": "La opción seleccionada no está disponible. Por favor, prueba con otra selección.",
       "question_error": "{question_error}",
-      "invalid_answer": "Esta respuesta no ha sido aceptada. Compruébela e inténtelo de nuevo."
+      "invalid_answer": "Esta respuesta no ha sido aceptada. Compruébela e inténtelo de nuevo.",
+      "incomplete_off_peak_range": "Cada franja valle necesita una hora de inicio y una de fin.",
+      "rate_limited": "Demasiadas solicitudes a la API de Selectra. Espera unos minutos y vuelve a intentarlo."
     },
     "abort": {
       "api_error": "Se ha producido un error al comunicarse con la API de Selectra.",
       "no_questions": "No se han recibido preguntas de cualificación de la API.",
       "reconfigure_successful": "Configuración actualizada correctamente.",
-      "feed_in_not_available": "Las tarifas de compensación aún no están disponibles para su país o su token, así que no hay nada que cambiar. Su configuración queda igual."
+      "feed_in_not_available": "Las tarifas de compensación aún no están disponibles para su país o su token, así que no hay nada que cambiar. Su configuración queda igual.",
+      "reauth_successful": "Tu nuevo token de API se ha guardado.",
+      "rate_limited": "Demasiadas solicitudes a la API de Selectra. Espera y vuelve a intentarlo más tarde."
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "Estrategia de optimización",
         "description": "Elige cómo determinar el mejor momento para hacer funcionar tus dispositivos.",
         "data": {
-          "strategy": "Estrategia"
+          "strategy": "Estrategia",
+          "run_when_negative": "Funcionar también con precio negativo"
+        },
+        "data_description": {
+          "run_when_negative": "El funcionamiento planificado también se activa en cada hora con precio negativo, aunque esté fuera de las horas que elige la estrategia."
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Funcionamiento planificado"
+      },
+      "negative_price": {
+        "name": "Precio negativo"
+      },
+      "negative_feed_in_price": {
+        "name": "Precio de excedentes negativo"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "Opción"
+      },
+      "today_lowest_price": {
+        "name": "Precio más bajo hoy"
+      },
+      "today_highest_price": {
+        "name": "Precio más alto hoy"
+      },
+      "today_average_price": {
+        "name": "Precio medio hoy"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Precio más bajo mañana"
+      },
+      "tomorrow_highest_price": {
+        "name": "Precio más alto mañana"
+      },
+      "tomorrow_average_price": {
+        "name": "Precio medio mañana"
+      },
+      "next_planned_run": {
+        "name": "Próximo funcionamiento planificado"
+      },
+      "today_cheapest_hours": {
+        "name": "Horas más baratas hoy"
+      },
+      "today_most_expensive_hours": {
+        "name": "Horas más caras hoy"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Horas más baratas mañana"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Horas más caras mañana"
+      },
+      "today_negative_hours": {
+        "name": "Horas con precio negativo hoy"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Horas con precio negativo mañana"
+      },
+      "feed_in_price": {
+        "name": "Precio de excedentes"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} necesita nuevas respuestas",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Vuelve a responder las preguntas",
+            "description": "Selectra ya no puede calcular los precios de {title}: {reason}\n\nA continuación se abre Reconfigurar: solo respondes lo que ha cambiado."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Abre Ajustes → Dispositivos y servicios → Selectra, elige ⋮ junto a {title} y luego Reconfigurar."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Tu token de API ya no funciona. Introduce uno nuevo en la página de la integración Selectra."
+    },
+    "rate_limited": {
+      "message": "Demasiadas solicitudes a la API de Selectra. Lo volverá a intentar automáticamente."
+    },
+    "server_error": {
+      "message": "La API de Selectra no está disponible ahora (error {status}). Lo volverá a intentar automáticamente."
+    },
+    "api_error": {
+      "message": "La API de Selectra no pudo responder: {error}"
+    },
+    "processing_error": {
+      "message": "No se pudo leer la respuesta de la API de Selectra: {error}"
     }
   }
 }

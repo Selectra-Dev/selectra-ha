@@ -28,7 +28,21 @@
           "option_id": "মূল্য বিকল্প",
           "province_id": "বিভাগ / অঞ্চল",
           "off_peak_hours_id": "অফ-পিক সময়",
-          "power_id": "চুক্তিবদ্ধ বিদ্যুৎ"
+          "power_id": "চুক্তিবদ্ধ বিদ্যুৎ",
+          "custom_off_peak_hours": "নিজস্ব অফ-পিক সময়",
+          "feed_in": "সৌর ফিড-ইন ট্যারিফ",
+          "feed_in_year": "চালুর বছর",
+          "feed_in_month": "চালুর মাস",
+          "feed_in_kwp": "সর্বোচ্চ ক্ষমতা (kWp)",
+          "feed_in_plant_type": "স্থাপনার ধরন",
+          "feed_in_value_type": "ক্ষতিপূরণ মডেল",
+          "feed_in_mode": "ফিড-ইন মোড",
+          "feed_in_basis": "ক্ষতিপূরণের ভিত্তি",
+          "feed_in_production": "বার্ষিক উৎপাদন (kWh)",
+          "feed_in_price": "ফিড-ইন হার",
+          "feed_in_tariff_id": "ফিড-ইন ট্যারিফ",
+          "feed_in_grid_id": "ফিড-ইন ট্যারিফের সময়কাল",
+          "zipcode": "পোস্টাল কোড"
         }
       },
       "select_periods": {
@@ -42,7 +56,11 @@
         "title": "অপ্টিমাইজেশন কৌশল",
         "description": "আপনার ডিভাইসগুলি চালানোর সেরা সময় কীভাবে নির্ধারণ করবেন তা চয়ন করুন।",
         "data": {
-          "strategy": "কৌশল"
+          "strategy": "কৌশল",
+          "run_when_negative": "মূল্য ঋণাত্মক হলেও চালান"
+        },
+        "data_description": {
+          "run_when_negative": "মূল্য ঋণাত্মক এমন প্রতিটি ঘণ্টায় পরিকল্পিত পরিচালনা চালু থাকে, কৌশলটি যে ঘণ্টাগুলো বেছে নেয় তার বাইরেও।"
         }
       },
       "strategy_value": {
@@ -50,6 +68,25 @@
         "description": "{value_description}",
         "data": {
           "strategy_value": "মান"
+        }
+      },
+      "reauth_confirm": {
+        "title": "আপনার API টোকেন নবায়ন করুন",
+        "description": "{title}-এর API টোকেন আর কাজ করছে না। একটি নতুন টোকেন দিন: আপনার উত্তরগুলো একই থাকবে, এবং পুরোনো টোকেন ব্যবহার করা প্রতিটি চুক্তি নতুনটি পাবে।\n\nটোকেন নেই? {register_url} থেকে নিন। সাহায্য দরকার? {support_email}-এ যোগাযোগ করুন।",
+        "data": {
+          "token": "API টোকেন"
+        }
+      },
+      "custom_off_peak": {
+        "title": "নিজস্ব অফ-পিক সময়",
+        "description": "আপনার অফ-পিক সময়সীমা লিখুন। সীমা 1 আবশ্যক, সীমা 2 ও 3 ঐচ্ছিক।",
+        "data": {
+          "off_peak_start_1": "সীমা 1 — শুরু",
+          "off_peak_end_1": "সীমা 1 — শেষ",
+          "off_peak_start_2": "সীমা 2 — শুরু (ঐচ্ছিক)",
+          "off_peak_end_2": "সীমা 2 — শেষ (ঐচ্ছিক)",
+          "off_peak_start_3": "সীমা 3 — শুরু (ঐচ্ছিক)",
+          "off_peak_end_3": "সীমা 3 — শেষ (ঐচ্ছিক)"
         }
       }
     },
@@ -60,13 +97,17 @@
       "invalid_hours": "অনুগ্রহ করে ১ থেকে ২৪ এর মধ্যে একটি মান লিখুন।",
       "qualification_error": "নির্বাচিত বিকল্পটি উপলব্ধ নয়। অনুগ্রহ করে অন্য একটি নির্বাচন চেষ্টা করুন।",
       "question_error": "{question_error}",
-      "invalid_answer": "এই উত্তরটি গ্রহণ করা হয়নি। অনুগ্রহ করে এটি যাচাই করে আবার চেষ্টা করুন।"
+      "invalid_answer": "এই উত্তরটি গ্রহণ করা হয়নি। অনুগ্রহ করে এটি যাচাই করে আবার চেষ্টা করুন।",
+      "incomplete_off_peak_range": "প্রতিটি অফ-পিক সীমার শুরু ও শেষ সময় দুটোই দিতে হবে।",
+      "rate_limited": "Selectra API-তে অনেক বেশি অনুরোধ। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
     },
     "abort": {
       "api_error": "Selectra API-এর সাথে যোগাযোগের সময় একটি ত্রুটি ঘটেছে।",
       "no_questions": "API থেকে কোনো যোগ্যতা প্রশ্ন পাওয়া যায়নি।",
       "reconfigure_successful": "কনফিগারেশন সফলভাবে আপডেট হয়েছে।",
-      "feed_in_not_available": "আপনার দেশ বা টোকেনের জন্য ফিড-ইন ট্যারিফ এখনও উপলব্ধ নয়, তাই বদলানোর কিছু নেই। আপনার সেটআপ আগের মতোই থাকবে।"
+      "feed_in_not_available": "আপনার দেশ বা টোকেনের জন্য ফিড-ইন ট্যারিফ এখনও উপলব্ধ নয়, তাই বদলানোর কিছু নেই। আপনার সেটআপ আগের মতোই থাকবে।",
+      "reauth_successful": "আপনার নতুন API টোকেন সংরক্ষিত হয়েছে।",
+      "rate_limited": "Selectra API-তে অনেক বেশি অনুরোধ। অপেক্ষা করে পরে আবার চেষ্টা করুন।"
     }
   },
   "options": {
@@ -82,7 +123,11 @@
         "title": "অপ্টিমাইজেশন কৌশল",
         "description": "আপনার ডিভাইসগুলি চালানোর সেরা সময় কীভাবে নির্ধারণ করবেন তা চয়ন করুন।",
         "data": {
-          "strategy": "কৌশল"
+          "strategy": "কৌশল",
+          "run_when_negative": "মূল্য ঋণাত্মক হলেও চালান"
+        },
+        "data_description": {
+          "run_when_negative": "মূল্য ঋণাত্মক এমন প্রতিটি ঘণ্টায় পরিকল্পিত পরিচালনা চালু থাকে, কৌশলটি যে ঘণ্টাগুলো বেছে নেয় তার বাইরেও।"
         }
       },
       "strategy_value": {
@@ -114,6 +159,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "পরিকল্পিত পরিচালনা"
+      },
+      "negative_price": {
+        "name": "ঋণাত্মক মূল্য"
+      },
+      "negative_feed_in_price": {
+        "name": "ঋণাত্মক ফিড-ইন মূল্য"
       }
     },
     "sensor": {
@@ -128,7 +179,82 @@
       },
       "option": {
         "name": "বিকল্প"
+      },
+      "today_lowest_price": {
+        "name": "আজকের সর্বনিম্ন মূল্য"
+      },
+      "today_highest_price": {
+        "name": "আজকের সর্বোচ্চ মূল্য"
+      },
+      "today_average_price": {
+        "name": "আজকের গড় মূল্য"
+      },
+      "tomorrow_lowest_price": {
+        "name": "আগামীকালের সর্বনিম্ন মূল্য"
+      },
+      "tomorrow_highest_price": {
+        "name": "আগামীকালের সর্বোচ্চ মূল্য"
+      },
+      "tomorrow_average_price": {
+        "name": "আগামীকালের গড় মূল্য"
+      },
+      "next_planned_run": {
+        "name": "পরবর্তী পরিকল্পিত পরিচালনা"
+      },
+      "today_cheapest_hours": {
+        "name": "আজকের সবচেয়ে সস্তা সময়"
+      },
+      "today_most_expensive_hours": {
+        "name": "আজকের সবচেয়ে দামি সময়"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "আগামীকালের সবচেয়ে সস্তা সময়"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "আগামীকালের সবচেয়ে দামি সময়"
+      },
+      "today_negative_hours": {
+        "name": "আজকের ঋণাত্মক মূল্যের ঘণ্টা"
+      },
+      "tomorrow_negative_hours": {
+        "name": "আগামীকালের ঋণাত্মক মূল্যের ঘণ্টা"
+      },
+      "feed_in_price": {
+        "name": "ফিড-ইন মূল্য"
       }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title}-এর নতুন উত্তর দরকার",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "প্রশ্নগুলোর আবার উত্তর দিন",
+            "description": "Selectra আর {title}-এর মূল্য হিসাব করতে পারছে না: {reason}\n\nএরপর পুনর্বিন্যাস খুলবে: শুধু যা বদলেছে তার উত্তর দেবেন।"
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "সেটিংস → ডিভাইস ও পরিষেবা → Selectra খুলুন, {title}-এর পাশে ⋮ বেছে নিন, তারপর পুনর্বিন্যাস।"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "আপনার API টোকেন আর কাজ করছে না। Selectra ইন্টিগ্রেশন পৃষ্ঠায় নতুন টোকেন দিন।"
+    },
+    "rate_limited": {
+      "message": "Selectra API-তে অনেক বেশি অনুরোধ। এটি নিজে থেকেই আবার চেষ্টা করবে।"
+    },
+    "server_error": {
+      "message": "Selectra API এখন উপলব্ধ নয় (ত্রুটি {status})। এটি নিজে থেকেই আবার চেষ্টা করবে।"
+    },
+    "api_error": {
+      "message": "Selectra API উত্তর দিতে পারেনি: {error}"
+    },
+    "processing_error": {
+      "message": "Selectra API-এর উত্তর পড়া যায়নি: {error}"
     }
   }
 }

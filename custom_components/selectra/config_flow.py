@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import logging
 from typing import Any
 
 import voluptuous as vol
 
 from homeassistant.config_entries import (
+    SOURCE_REAUTH,
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
@@ -39,6 +41,7 @@ from .const import (
     CONF_MODE,
     CONF_QUALIFICATION_INPUTS,
     CONF_SELECTED_PERIODS,
+    CONF_RUN_WHEN_NEGATIVE,
     CONF_STRATEGY,
     CONF_STRATEGY_VALUE,
     CONF_TOKEN,
@@ -375,8 +378,15 @@ def _periods_schema(
     )
 
 
-def _strategy_schema(default: str | None = None) -> vol.Schema:
-    """The choice between the two dynamic strategies."""
+def _strategy_schema(
+    default: str | None = None, run_when_negative: bool | None = None
+) -> vol.Schema:
+    """The choice between the two dynamic strategies.
+
+    With it, whether Planned Run also runs in every negative-price hour: a
+    strategy of the 3 cheapest hours in a row would otherwise leave out the
+    rest of a 6-hour stretch in which using power earns money.
+    """
     marker = (
         vol.Required("strategy", default=default)
         if default
@@ -392,7 +402,11 @@ def _strategy_schema(default: str | None = None) -> vol.Schema:
                     ],
                     translation_key="strategy",
                 )
-            )
+            ),
+            vol.Required(
+                CONF_RUN_WHEN_NEGATIVE,
+                default=True if run_when_negative is None else run_when_negative,
+            ): BooleanSelector(),
         }
     )
 
@@ -708,11 +722,15 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         """Dynamic mode step A: choose strategy."""
         if user_input is not None:
             self._strategy = user_input["strategy"]
+            self._run_when_negative = user_input.get(CONF_RUN_WHEN_NEGATIVE, True)
             return await self.async_step_strategy_value()
 
         return self.async_show_form(
             step_id="strategy",
-            data_schema=_strategy_schema(self._reconfigure_setting(CONF_STRATEGY)),
+            data_schema=_strategy_schema(
+                self._reconfigure_setting(CONF_STRATEGY),
+                self._reconfigure_setting(CONF_RUN_WHEN_NEGATIVE),
+            ),
         )
 
     async def async_step_strategy_value(
@@ -763,6 +781,7 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         elif self._mode == MODE_DYNAMIC:
             data[CONF_STRATEGY] = self._strategy
             data[CONF_STRATEGY_VALUE] = strategy_value or 0
+            data[CONF_RUN_WHEN_NEGATIVE] = getattr(self, "_run_when_negative", True)
         # MODE_FLAT: no additional config needed
 
         # Build title from offer details
@@ -812,6 +831,71 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="reconfigure",
             menu_options=["change_offer", "change_feed_in", "start_over"],
         )
+
+    async def async_step_reauth(
+        self, entry_data: Mapping[str, Any]
+    ) -> ConfigFlowResult:
+        """The API token stopped working: ask for a new one, keep the rest."""
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Check the new token, then hand it to every contract that used the old one."""
+        entry = self._get_reauth_entry()
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            self._token = user_input[CONF_TOKEN]
+            try:
+                await self._get_client().qualify({}, lang=_get_ha_language(self.hass))
+            except SelectraAuthError:
+                errors["base"] = "invalid_auth"
+            except SelectraRateLimitError:
+                errors["base"] = "rate_limited"
+            except SelectraApiError:
+                errors["base"] = "cannot_connect"
+            else:
+                self._share_new_token(entry, self._token)
+                return self.async_update_reload_and_abort(
+                    entry, data_updates={CONF_TOKEN: self._token}
+                )
+
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=vol.Schema(
+                {vol.Required(CONF_TOKEN): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
+            ),
+            errors=errors,
+            description_placeholders={
+                "title": entry.title,
+                "register_url": "https://api.selectra.com/ha/register",
+                "support_email": "support.home-assistant@selectra.info",
+            },
+        )
+
+    def _share_new_token(self, entry: ConfigEntry, token: str) -> None:
+        """One token usually serves every contract: renew them all at once.
+
+        Their own re-authenticate requests are closed, so the user is not
+        asked again for each contract.
+        """
+        old_token = entry.data[CONF_TOKEN]
+        renewed: set[str] = set()
+        for other in self.hass.config_entries.async_entries(DOMAIN):
+            if other.entry_id == entry.entry_id or other.data.get(CONF_TOKEN) != old_token:
+                continue
+            self.hass.config_entries.async_update_entry(
+                other, data={**other.data, CONF_TOKEN: token}
+            )
+            self.hass.config_entries.async_schedule_reload(other.entry_id)
+            renewed.add(other.entry_id)
+
+        for flow in self.hass.config_entries.flow.async_progress_by_handler(
+            DOMAIN, match_context={"source": SOURCE_REAUTH}
+        ):
+            if flow["context"].get("entry_id") in renewed:
+                self.hass.config_entries.flow.async_abort(flow["flow_id"])
 
     async def async_step_change_offer(
         self, user_input: dict[str, Any] | None = None
@@ -939,12 +1023,14 @@ class SelectraOptionsFlow(OptionsFlowWithReload):
         """Dynamic: which strategy picks the cheap hours."""
         if user_input is not None:
             self._strategy = user_input["strategy"]
+            self._run_when_negative = user_input.get(CONF_RUN_WHEN_NEGATIVE, True)
             return await self.async_step_strategy_value()
 
         return self.async_show_form(
             step_id="strategy",
             data_schema=_strategy_schema(
-                self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
+                self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT),
+                self._setting(CONF_RUN_WHEN_NEGATIVE, True),
             ),
         )
 
@@ -965,6 +1051,7 @@ class SelectraOptionsFlow(OptionsFlowWithReload):
                         **self.config_entry.options,
                         CONF_STRATEGY: self._strategy,
                         CONF_STRATEGY_VALUE: value,
+                        CONF_RUN_WHEN_NEGATIVE: self._run_when_negative,
                     }
                 )
             errors["base"] = error

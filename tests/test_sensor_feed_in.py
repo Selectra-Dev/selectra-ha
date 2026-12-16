@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, patch
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from tests.helpers import selectra_state
 from custom_components.selectra.const import (
     CONF_CATEGORY,
     CONF_MODE,
@@ -17,8 +18,8 @@ from custom_components.selectra.const import (
     MODE_FLAT,
 )
 
-FEED_IN_SENSOR = "sensor.feed_in_price"
-PLANNED_RUN = "binary_sensor.planned_run"
+FEED_IN_SENSOR = "feed_in_price"
+PLANNED_RUN = "planned_run"
 
 OPTED_IN_INPUTS = {
     "country_code": "fr",
@@ -69,7 +70,7 @@ async def test_feed_in_sensor_holds_the_rate_and_its_extras(
     """The sensor state is the injection rate; the extras become attributes."""
     await _setup(hass, OPTED_IN_INPUTS, flat_details, prices_with_feed_in)
 
-    state = hass.states.get(FEED_IN_SENSOR)
+    state = selectra_state(hass, FEED_IN_SENSOR)
     assert state is not None
     assert float(state.state) == 0.1276
     assert state.attributes["unit_of_measurement"] == "EUR/kWh"
@@ -87,8 +88,8 @@ async def test_no_feed_in_sensor_without_an_opt_in(
     """A contract that never opted in gets no feed-in entity at all."""
     await _setup(hass, PLAIN_INPUTS, flat_details, prices_without_feed_in)
 
-    assert hass.states.get(FEED_IN_SENSOR) is None
-    assert hass.states.get("sensor.current_price") is not None
+    assert selectra_state(hass, FEED_IN_SENSOR) is None
+    assert selectra_state(hass, "current_price") is not None
 
 
 async def test_prices_attribute_carries_the_feed_in_series(
@@ -99,7 +100,7 @@ async def test_prices_attribute_carries_the_feed_in_series(
     """Charts can plot consumption and injection from the same attribute."""
     await _setup(hass, OPTED_IN_INPUTS, flat_details, prices_with_feed_in)
 
-    state = hass.states.get(PLANNED_RUN)
+    state = selectra_state(hass, PLANNED_RUN)
     assert state is not None
     assert state.attributes["prices"][0]["feed_in_price"] == 0.1276
     assert state.attributes["feed_in_price"] == 0.1276
@@ -113,7 +114,32 @@ async def test_prices_attribute_stays_clean_without_feed_in(
     """No opt-in means no feed-in keys anywhere in the payload."""
     await _setup(hass, PLAIN_INPUTS, flat_details, prices_without_feed_in)
 
-    state = hass.states.get(PLANNED_RUN)
+    state = selectra_state(hass, PLANNED_RUN)
     assert state is not None
     assert not any(key.startswith("feed_in") for key in state.attributes["prices"][0])
     assert not any(key.startswith("feed_in") for key in state.attributes)
+
+
+
+async def test_negative_feed_in_rate_is_signalled(
+    hass: HomeAssistant,
+    flat_details: dict[str, Any],
+    prices_with_feed_in: dict[str, Any],
+) -> None:
+    """Exporting then costs money: a signal to stop exporting on."""
+    prices_with_feed_in["prices"][0]["feed_in_price"] = -0.01
+    await _setup(hass, OPTED_IN_INPUTS, flat_details, prices_with_feed_in)
+
+    assert selectra_state(hass, "negative_feed_in_price").state == "on"
+    # A flat consumption price is never below zero: no signal for it.
+    assert selectra_state(hass, "negative_price") is None
+
+
+async def test_no_negative_feed_in_signal_without_an_opt_in(
+    hass: HomeAssistant,
+    flat_details: dict[str, Any],
+    prices_without_feed_in: dict[str, Any],
+) -> None:
+    await _setup(hass, PLAIN_INPUTS, flat_details, prices_without_feed_in)
+
+    assert selectra_state(hass, "negative_feed_in_price") is None
