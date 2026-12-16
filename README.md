@@ -251,6 +251,7 @@ It shows, for today and (once published) tomorrow:
 
 - **the price now**, coloured by how it compares with the rest of the day;
 - **the average**, **the cheapest and most expensive price with their hours**, the **negative-price hours** if there are any, and **the next planned run**;
+- **the peak day**, on an offer with a peak-day calendar: the Tempo colour, the EJP day or a utility's critical peak event with its hours. An event's hours are shaded over the bars, under a red line;
 - **a bar per price period**: green for the cheap third of the day, orange in between, red for the expensive third, blue below zero. Planned Run is marked under the bars and a dotted line shows the time now. Tap or hover a bar for its hours and price; a dashed line follows your feed-in rate if you have one.
 
 ```yaml
@@ -263,7 +264,7 @@ title: My electricity   # optional; defaults to the contract's name
 
 **Settings → Dashboards → Add dashboard → Selectra** (under *Community dashboards*) builds a page with every contract side by side: a price badge per contract at the top, then for each contract the Selectra card, its price over the last 7 days (on dynamic plans; a flat or time-of-use price repeats itself every day) and Planned Run over the last 2 days. It follows your contracts by itself: add or remove one and the page changes with it.
 
-Open the dashboard and select ✏️ to choose what it shows: which contracts (empty means all of them), the badges, and per contract each block on or off — the card, the price history, the Planned Run history and a list with the contract's provider, offer and option (off by default).
+Open the dashboard and select ✏️ to choose what it shows: which contracts (empty means all of them), the badges, and per contract each block on or off — the card, the price history, the Planned Run history, the peak days (on contracts with a peak-day calendar) and a list with the contract's provider, offer and option (off by default).
 
 ```yaml
 strategy:
@@ -276,7 +277,7 @@ strategy:
       show_price_history: true
 ```
 
-The blocks are `show_card`, `show_price_history`, `show_run_history` and `show_details`.
+The blocks are `show_card`, `show_price_history`, `show_run_history`, `show_peak_days` and `show_details`.
 
 ### A Selectra section
 
