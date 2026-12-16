@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Vrijednost"
         }
+      },
+      "reauth_confirm": {
+        "title": "Obnovite API token",
+        "description": "API token za {title} više ne radi. Unesite novi: vaši odgovori ostaju isti, a svaki ugovor koji je koristio stari token dobiva novi.\n\nNemate token? Nabavite ga na {register_url}. Trebate pomoć? Pišite na {support_email}.",
+        "data": {
+          "token": "API token"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Došlo je do pogreške pri komunikaciji sa Selectra API-jem.",
       "no_questions": "Nisu primljena pitanja za kvalifikaciju od API-ja.",
       "reconfigure_successful": "Konfiguracija je uspješno ažurirana.",
-      "feed_in_not_available": "Tarife za predanu energiju još nisu dostupne za vašu državu ili token, pa nema što promijeniti. Postavke ostaju kakve su bile."
+      "feed_in_not_available": "Tarife za predanu energiju još nisu dostupne za vašu državu ili token, pa nema što promijeniti. Postavke ostaju kakve su bile.",
+      "reauth_successful": "Vaš novi API token je spremljen."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Sati s negativnom cijenom sutra"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} treba nove odgovore",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Ponovno odgovorite na pitanja",
+            "description": "Selectra više ne može izračunati cijene za {title}: {reason}\n\nZatim se otvara Ponovna konfiguracija: odgovarate samo na ono što se promijenilo."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Otvorite Postavke → Uređaji i usluge → Selectra, odaberite ⋮ pored {title}, zatim Ponovna konfiguracija."
+        }
       }
     }
   }

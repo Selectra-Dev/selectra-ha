@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Giá trị"
         }
+      },
+      "reauth_confirm": {
+        "title": "Gia hạn mã API",
+        "description": "Mã API của {title} không còn hoạt động. Hãy nhập mã mới: câu trả lời của bạn được giữ nguyên, và mọi hợp đồng dùng mã cũ sẽ nhận mã mới.\n\nChưa có mã? Nhận tại {register_url}. Cần trợ giúp? Liên hệ {support_email}.",
+        "data": {
+          "token": "Mã API"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Đã xảy ra lỗi khi giao tiếp với API Selectra.",
       "no_questions": "Không nhận được câu hỏi xác nhận từ API.",
       "reconfigure_successful": "Cấu hình đã được cập nhật thành công.",
-      "feed_in_not_available": "Giá bán điện lên lưới chưa có cho quốc gia hoặc mã của bạn, nên không có gì để thay đổi. Cài đặt của bạn vẫn giữ nguyên."
+      "feed_in_not_available": "Giá bán điện lên lưới chưa có cho quốc gia hoặc mã của bạn, nên không có gì để thay đổi. Cài đặt của bạn vẫn giữ nguyên.",
+      "reauth_successful": "Đã lưu mã API mới."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Số giờ giá âm ngày mai"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} cần câu trả lời mới",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Trả lời lại các câu hỏi",
+            "description": "Selectra không còn tính được giá cho {title}: {reason}\n\nTiếp theo, Cấu hình lại sẽ mở ra: bạn chỉ trả lời những gì đã thay đổi."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Mở Cài đặt → Thiết bị & dịch vụ → Selectra, chọn ⋮ cạnh {title}, rồi Cấu hình lại."
+        }
       }
     }
   }

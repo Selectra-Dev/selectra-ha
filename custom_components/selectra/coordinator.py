@@ -8,12 +8,9 @@ from datetime import datetime, timedelta
 import logging
 from typing import Any
 
-from homeassistant.components.persistent_notification import (
-    async_create as pn_async_create,
-    async_dismiss as pn_async_dismiss,
-)
 from homeassistant.config_entries import ConfigEntry, ConfigEntryAuthFailed
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import (
     async_track_point_in_time,
@@ -56,7 +53,10 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-NOTIFICATION_ID = f"{DOMAIN}_requalification"
+
+def requalification_issue_id(entry_id: str) -> str:
+    """One Repairs entry per contract, so two never overwrite each other."""
+    return f"requalification_{entry_id}"
 
 
 @dataclass
@@ -187,11 +187,18 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
                 price_data = await self._client.get_prices(inputs)
         except SelectraRequalificationError as err:
             _LOGGER.warning("Requalification required: %s", err.reason)
-            pn_async_create(
+            ir.async_create_issue(
                 self.hass,
-                f"{err.reason}",
-                title="Selectra: Reconfiguration Required",
-                notification_id=NOTIFICATION_ID,
+                DOMAIN,
+                requalification_issue_id(self._entry.entry_id),
+                is_fixable=True,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key="requalification",
+                translation_placeholders={
+                    "title": self._entry.title,
+                    "reason": err.reason,
+                },
+                data={"entry_id": self._entry.entry_id, "reason": err.reason},
             )
             self._cancel_next_change_timer()
             data.requalification = True
@@ -217,8 +224,10 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         except SelectraApiError as err:
             raise UpdateFailed(f"Error fetching Selectra data: {err}") from err
 
-        # Dismiss any previous requalification notification on success
-        pn_async_dismiss(self.hass, NOTIFICATION_ID)
+        # Prices again: whatever needed fixing is fixed.
+        ir.async_delete_issue(
+            self.hass, DOMAIN, requalification_issue_id(self._entry.entry_id)
+        )
 
         # `next_update` is both what paces the polling and how long the
         # payload stays worth keeping, so it is read once for both uses.

@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Vlera"
         }
+      },
+      "reauth_confirm": {
+        "title": "Rinovoni tokenin API",
+        "description": "Tokeni API i {title} nuk funksionon më. Vendosni një të ri: përgjigjet tuaja mbeten siç janë dhe çdo kontratë që përdorte tokenin e vjetër merr të riun.\n\nNuk keni token? Merrni një te {register_url}. Ju duhet ndihmë? Shkruani te {support_email}.",
+        "data": {
+          "token": "Tokeni API"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Ndodhi një gabim gjatë komunikimit me API-në e Selectra.",
       "no_questions": "Nuk u morën pyetje kualifikimi nga API.",
       "reconfigure_successful": "Konfigurimi u përditësua me sukses.",
-      "feed_in_not_available": "Tarifat për energjinë e dhënë në rrjet nuk janë ende të disponueshme për vendin ose tokenin tuaj, ndaj nuk ka asgjë për të ndryshuar. Konfigurimi mbetet siç ishte."
+      "feed_in_not_available": "Tarifat për energjinë e dhënë në rrjet nuk janë ende të disponueshme për vendin ose tokenin tuaj, ndaj nuk ka asgjë për të ndryshuar. Konfigurimi mbetet siç ishte.",
+      "reauth_successful": "Tokeni i ri API u ruajt."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Orë me çmim negativ nesër"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} ka nevojë për përgjigje të reja",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Përgjigjuni sërish pyetjeve",
+            "description": "Selectra nuk mund të llogarisë më çmimet për {title}: {reason}\n\nMë pas hapet Rikonfigurimi: përgjigjeni vetëm për atë që ka ndryshuar."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Hapni Cilësimet → Pajisjet dhe shërbimet → Selectra, zgjidhni ⋮ pranë {title}, pastaj Rikonfiguro."
+        }
       }
     }
   }

@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Værdi"
         }
+      },
+      "reauth_confirm": {
+        "title": "Forny dit API-token",
+        "description": "API-tokenet for {title} virker ikke længere. Indtast et nyt: dine svar forbliver de samme, og alle aftaler, der brugte det gamle token, får det nye.\n\nIntet token? Hent et på {register_url}. Brug for hjælp? Skriv til {support_email}.",
+        "data": {
+          "token": "API-token"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Der opstod en fejl under kommunikationen med Selectra API.",
       "no_questions": "Ingen kvalifikationsspørgsmål modtaget fra API.",
       "reconfigure_successful": "Konfigurationen er opdateret.",
-      "feed_in_not_available": "Afregning for solcellestrøm er endnu ikke tilgængelig for dit land eller dit token, så der er intet at ændre. Din opsætning forbliver som før."
+      "feed_in_not_available": "Afregning for solcellestrøm er endnu ikke tilgængelig for dit land eller dit token, så der er intet at ændre. Din opsætning forbliver som før.",
+      "reauth_successful": "Dit nye API-token er gemt."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Timer med negativ pris i morgen"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} skal have nye svar",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Besvar spørgsmålene igen",
+            "description": "Selectra kan ikke længere beregne priser for {title}: {reason}\n\nDerefter åbner Omkonfigurer: du svarer kun på det, der er ændret."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Åbn Indstillinger → Enheder og tjenester → Selectra, vælg ⋮ ved {title} og derefter Omkonfigurer."
+        }
       }
     }
   }

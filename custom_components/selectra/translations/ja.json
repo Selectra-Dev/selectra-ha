@@ -81,6 +81,13 @@
           "off_peak_start_3": "時間帯3 — 開始（任意）",
           "off_peak_end_3": "時間帯3 — 終了（任意）"
         }
+      },
+      "reauth_confirm": {
+        "title": "API トークンを更新",
+        "description": "{title} の API トークンが使えなくなりました。新しいトークンを入力してください。回答はそのまま残り、古いトークンを使っていたすべての契約に新しいトークンが設定されます。\n\nトークンがない場合は {register_url} で取得できます。お困りの場合は {support_email} までご連絡ください。",
+        "data": {
+          "token": "APIトークン"
+        }
       }
     },
     "error": {
@@ -99,7 +106,8 @@
       "no_questions": "APIから資格確認の質問が受信されませんでした。",
       "reconfigure_successful": "設定が正常に更新されました。",
       "rate_limited": "Selectra APIへのリクエストが多すぎます。しばらく待ってから、もう一度お試しください。",
-      "feed_in_not_available": "お住まいの国またはトークンでは売電価格にまだ対応していないため、変更する項目はありません。設定はそのままです。"
+      "feed_in_not_available": "お住まいの国またはトークンでは売電価格にまだ対応していないため、変更する項目はありません。設定はそのままです。",
+      "reauth_successful": "新しい API トークンを保存しました。"
     }
   },
   "options": {
@@ -213,6 +221,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "明日のマイナス価格の時間"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} に新しい回答が必要です",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "質問にもう一度回答",
+            "description": "Selectra は {title} の料金を計算できなくなりました: {reason}\n\n次に再設定が開きます。変わった点だけ回答してください。"
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "設定 → デバイスとサービス → Selectra を開き、{title} の横の ⋮ から再設定を選んでください。"
+        }
       }
     }
   }

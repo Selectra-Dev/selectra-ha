@@ -302,8 +302,11 @@ Need help? Contact us at **support.home-assistant@selectra.info**.
 
 ## ❓ FAQ & Troubleshooting
 
-**"Reconfiguration Required" notification appears / entities show as `unavailable`.**
-Your contract details need to be refreshed (e.g. your provider changed something). Open **Settings → Devices & Services → Selectra → Reconfigure** and re-run the setup. Entities come back automatically once reconfiguration succeeds.
+**"<contract> needs new answers" under Settings → Repairs / entities show as `unavailable`.**
+Selectra can no longer price that contract, for example because the offer ended or the provider changed it. Open the entry under **Settings → Repairs**: it says why, and **Submit** takes you to **Reconfigure**, where you only answer what changed. (On Home Assistant before 2026.3 it tells you where to find Reconfigure instead.) The entry disappears by itself once prices come back.
+
+**"Re-authenticate" appears on the Selectra integration.**
+Your API token no longer works. Select **Re-authenticate** and enter a new token: your answers stay as they are, and every contract that used the old token gets the new one in one go. No token? Register at the [API page](https://api.selectra.com/ha/register).
 
 **"Invalid or missing API key" during setup.**
 Double-check the token, or register for a free one at the [API page](https://api.selectra.com/ha/register). Still stuck? Email **support.home-assistant@selectra.info**.
@@ -330,7 +333,7 @@ No. Responses are cached on disk: your contract details for 48 hours, and prices
 
 We welcome contributions of all kinds! Here's how you can help:
 
-- **🐛 Report bugs** — [Open an issue](../../issues) with steps to reproduce.
+- **🐛 Report bugs** — [Open an issue](../../issues) with steps to reproduce. Please attach the contract's diagnostics: **Settings → Devices & Services → Selectra → ⋮ next to the contract → Download diagnostics**. The file holds your answers, offer and recent prices, with your API token and address left out.
 - **💡 Suggest features** — We're very open to ideas and requests. Tell us what would make this integration more useful for you.
 - **🔧 Submit a PR** — Fork the repo, make your changes, and open a pull request.
 

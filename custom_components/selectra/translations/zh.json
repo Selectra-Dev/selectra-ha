@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "值"
         }
+      },
+      "reauth_confirm": {
+        "title": "更新 API 令牌",
+        "description": "{title} 的 API 令牌已失效。请输入新的令牌：您的回答保持不变，所有使用旧令牌的合同都会改用新令牌。\n\n还没有令牌？请在 {register_url} 获取。需要帮助？请联系 {support_email}。",
+        "data": {
+          "token": "API 令牌"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "与 Selectra API 通信时发生错误。",
       "no_questions": "未从 API 收到资格确认问题。",
       "reconfigure_successful": "配置已成功更新。",
-      "feed_in_not_available": "您所在的国家或您的令牌尚不支持上网电价，因此无需更改。您的设置保持不变。"
+      "feed_in_not_available": "您所在的国家或您的令牌尚不支持上网电价，因此无需更改。您的设置保持不变。",
+      "reauth_successful": "新的 API 令牌已保存。"
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "明日负电价时长"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} 需要重新回答",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "重新回答问题",
+            "description": "Selectra 已无法为 {title} 计算价格：{reason}\n\n接下来将打开重新配置：您只需回答有变化的部分。"
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "打开 设置 → 设备与服务 → Selectra，选择 {title} 旁的 ⋮，然后选择重新配置。"
+        }
       }
     }
   }

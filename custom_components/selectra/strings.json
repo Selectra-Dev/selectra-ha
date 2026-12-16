@@ -81,6 +81,13 @@
         "data": {
           "strategy_value": "Value"
         }
+      },
+      "reauth_confirm": {
+        "title": "Renew your API token",
+        "description": "The API token of {title} no longer works. Enter a new one: your answers stay as they are, and every contract that used the old token gets the new one.\n\nNo token? Get one at {register_url}. Need help? Contact {support_email}.",
+        "data": {
+          "token": "API Token"
+        }
       }
     },
     "error": {
@@ -99,7 +106,8 @@
       "no_questions": "No qualification questions received from the API.",
       "rate_limited": "Too many requests to the Selectra API. Please wait and try again later.",
       "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]",
-      "feed_in_not_available": "Feed-in tariffs aren't available for your country or your token yet, so there is nothing to change. Your setup stays as it was."
+      "feed_in_not_available": "Feed-in tariffs aren't available for your country or your token yet, so there is nothing to change. Your setup stays as it was.",
+      "reauth_successful": "Your new API token is saved."
     }
   },
   "options": {
@@ -213,6 +221,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Tomorrow Negative Hours"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} needs new answers",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Answer the questions again",
+            "description": "Selectra can no longer price {title}: {reason}\n\nNext, Reconfigure opens: you only answer what changed."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Open Settings → Devices & services → Selectra, choose ⋮ next to {title}, then Reconfigure."
+        }
       }
     }
   }

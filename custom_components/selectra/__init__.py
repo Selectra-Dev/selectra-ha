@@ -5,10 +5,11 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import issue_registry as ir
 
 from .cache import SelectraCache
 from .const import CONF_QUALIFICATION_INPUTS, DOMAIN
-from .coordinator import SelectraCoordinator
+from .coordinator import SelectraCoordinator, requalification_issue_id
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
@@ -46,5 +47,6 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Drop the cached API responses along with the entry."""
+    """Drop the cached API responses and any open Repairs entry with the entry."""
     await SelectraCache(hass, entry.entry_id).async_remove()
+    ir.async_delete_issue(hass, DOMAIN, requalification_issue_id(entry.entry_id))

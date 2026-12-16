@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Valoare"
         }
+      },
+      "reauth_confirm": {
+        "title": "Reînnoiți tokenul API",
+        "description": "Tokenul API pentru {title} nu mai funcționează. Introduceți unul nou: răspunsurile rămân aceleași, iar fiecare contract care folosea tokenul vechi îl primește pe cel nou.\n\nNu aveți token? Obțineți unul la {register_url}. Aveți nevoie de ajutor? Scrieți la {support_email}.",
+        "data": {
+          "token": "Token API"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "A apărut o eroare la comunicarea cu API-ul Selectra.",
       "no_questions": "Nu s-au primit întrebări de calificare de la API.",
       "reconfigure_successful": "Configurația a fost actualizată cu succes.",
-      "feed_in_not_available": "Tarifele pentru energia livrată în rețea nu sunt încă disponibile pentru țara sau tokenul dvs., deci nu este nimic de schimbat. Configurarea rămâne neschimbată."
+      "feed_in_not_available": "Tarifele pentru energia livrată în rețea nu sunt încă disponibile pentru țara sau tokenul dvs., deci nu este nimic de schimbat. Configurarea rămâne neschimbată.",
+      "reauth_successful": "Noul token API a fost salvat."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Ore cu preț negativ mâine"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} are nevoie de răspunsuri noi",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Răspundeți din nou la întrebări",
+            "description": "Selectra nu mai poate calcula prețurile pentru {title}: {reason}\n\nApoi se deschide Reconfigurare: răspundeți doar la ce s-a schimbat."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Deschideți Setări → Dispozitive și servicii → Selectra, alegeți ⋮ lângă {title}, apoi Reconfigurare."
+        }
       }
     }
   }

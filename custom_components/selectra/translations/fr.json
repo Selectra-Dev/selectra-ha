@@ -81,6 +81,13 @@
         "data": {
           "strategy_value": "Valeur"
         }
+      },
+      "reauth_confirm": {
+        "title": "Renouvelez votre clé API",
+        "description": "La clé API de {title} ne fonctionne plus. Saisissez-en une nouvelle : vos réponses restent les mêmes, et chaque contrat qui utilisait l'ancienne clé reçoit la nouvelle.\n\nPas de clé ? Obtenez-en une sur {register_url}. Besoin d'aide ? Écrivez à {support_email}.",
+        "data": {
+          "token": "Clé API"
+        }
       }
     },
     "error": {
@@ -99,7 +106,8 @@
       "no_questions": "Aucune question de qualification reçue de l'API.",
       "rate_limited": "Trop de requêtes vers l'API Selectra. Veuillez patienter et réessayer plus tard.",
       "reconfigure_successful": "Configuration mise à jour avec succès.",
-      "feed_in_not_available": "Les tarifs de rachat ne sont pas encore disponibles pour votre pays ou votre jeton : il n'y a rien à modifier. Votre configuration reste inchangée."
+      "feed_in_not_available": "Les tarifs de rachat ne sont pas encore disponibles pour votre pays ou votre jeton : il n'y a rien à modifier. Votre configuration reste inchangée.",
+      "reauth_successful": "Votre nouvelle clé API est enregistrée."
     }
   },
   "options": {
@@ -213,6 +221,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Heures à prix négatif demain"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} a besoin de nouvelles réponses",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Répondre à nouveau aux questions",
+            "description": "Selectra ne peut plus calculer les prix de {title} : {reason}\n\nEnsuite, Reconfigurer s'ouvre : vous ne répondez qu'à ce qui a changé."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Ouvrez Paramètres → Appareils et services → Selectra, choisissez ⋮ à côté de {title}, puis Reconfigurer."
+        }
       }
     }
   }

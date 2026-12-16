@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Değer"
         }
+      },
+      "reauth_confirm": {
+        "title": "API anahtarınızı yenileyin",
+        "description": "{title} için API anahtarı artık çalışmıyor. Yeni bir anahtar girin: yanıtlarınız aynı kalır ve eski anahtarı kullanan her sözleşme yenisini alır.\n\nAnahtarınız yok mu? {register_url} adresinden alın. Yardım mı gerekiyor? {support_email} adresine yazın.",
+        "data": {
+          "token": "API Anahtarı"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Selectra API ile iletişim sırasında bir hata oluştu.",
       "no_questions": "API'den yeterlilik sorusu alınamadı.",
       "reconfigure_successful": "Yapılandırma başarıyla güncellendi.",
-      "feed_in_not_available": "Şebekeye satış tarifeleri ülkeniz veya anahtarınız için henüz mevcut değil, bu yüzden değiştirilecek bir şey yok. Kurulumunuz olduğu gibi kalır."
+      "feed_in_not_available": "Şebekeye satış tarifeleri ülkeniz veya anahtarınız için henüz mevcut değil, bu yüzden değiştirilecek bir şey yok. Kurulumunuz olduğu gibi kalır.",
+      "reauth_successful": "Yeni API anahtarınız kaydedildi."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Yarın negatif fiyatlı saatler"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} için yeni yanıtlar gerekiyor",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Soruları yeniden yanıtlayın",
+            "description": "Selectra artık {title} için fiyat hesaplayamıyor: {reason}\n\nArdından Yeniden yapılandır açılır: yalnızca değişenleri yanıtlarsınız."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Ayarlar → Cihazlar ve hizmetler → Selectra'yı açın, {title} yanındaki ⋮ simgesini, ardından Yeniden yapılandır'ı seçin."
+        }
       }
     }
   }

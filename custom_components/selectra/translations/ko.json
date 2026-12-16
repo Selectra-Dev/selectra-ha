@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "값"
         }
+      },
+      "reauth_confirm": {
+        "title": "API 토큰 갱신",
+        "description": "{title}의 API 토큰이 더 이상 작동하지 않습니다. 새 토큰을 입력하세요. 답변은 그대로 유지되며, 이전 토큰을 사용하던 모든 계약에 새 토큰이 적용됩니다.\n\n토큰이 없으신가요? {register_url}에서 받으세요. 도움이 필요하면 {support_email}로 문의하세요.",
+        "data": {
+          "token": "API 토큰"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Selectra API와 통신 중 오류가 발생했습니다.",
       "no_questions": "API에서 자격 확인 질문을 받지 못했습니다.",
       "reconfigure_successful": "설정이 성공적으로 업데이트되었습니다.",
-      "feed_in_not_available": "해당 국가 또는 토큰에서는 아직 잉여 전력 판매 요금을 사용할 수 없어 바꿀 항목이 없습니다. 설정은 그대로 유지됩니다."
+      "feed_in_not_available": "해당 국가 또는 토큰에서는 아직 잉여 전력 판매 요금을 사용할 수 없어 바꿀 항목이 없습니다. 설정은 그대로 유지됩니다.",
+      "reauth_successful": "새 API 토큰이 저장되었습니다."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "내일 마이너스 가격 시간"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title}에 새 답변이 필요합니다",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "질문에 다시 답하기",
+            "description": "Selectra가 더 이상 {title}의 요금을 계산할 수 없습니다: {reason}\n\n다음으로 재구성이 열립니다. 바뀐 내용만 답하면 됩니다."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "설정 → 기기 및 서비스 → Selectra를 열고 {title} 옆의 ⋮에서 재구성을 선택하세요."
+        }
       }
     }
   }

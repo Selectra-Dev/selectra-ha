@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Valor"
         }
+      },
+      "reauth_confirm": {
+        "title": "Renueva tu token de API",
+        "description": "El token de API de {title} ya no funciona. Introduce uno nuevo: tus respuestas se mantienen y cada contrato que usaba el token antiguo recibe el nuevo.\n\n¿No tienes token? Consíguelo en {register_url}. ¿Necesitas ayuda? Escribe a {support_email}.",
+        "data": {
+          "token": "Token de API"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Se ha producido un error al comunicarse con la API de Selectra.",
       "no_questions": "No se han recibido preguntas de cualificación de la API.",
       "reconfigure_successful": "Configuración actualizada correctamente.",
-      "feed_in_not_available": "Las tarifas de compensación aún no están disponibles para su país o su token, así que no hay nada que cambiar. Su configuración queda igual."
+      "feed_in_not_available": "Las tarifas de compensación aún no están disponibles para su país o su token, así que no hay nada que cambiar. Su configuración queda igual.",
+      "reauth_successful": "Tu nuevo token de API se ha guardado."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Horas con precio negativo mañana"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} necesita nuevas respuestas",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Vuelve a responder las preguntas",
+            "description": "Selectra ya no puede calcular los precios de {title}: {reason}\n\nA continuación se abre Reconfigurar: solo respondes lo que ha cambiado."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Abre Ajustes → Dispositivos y servicios → Selectra, elige ⋮ junto a {title} y luego Reconfigurar."
+        }
       }
     }
   }

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import logging
 from typing import Any
 
 import voluptuous as vol
 
 from homeassistant.config_entries import (
+    SOURCE_REAUTH,
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
@@ -829,6 +831,71 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="reconfigure",
             menu_options=["change_offer", "change_feed_in", "start_over"],
         )
+
+    async def async_step_reauth(
+        self, entry_data: Mapping[str, Any]
+    ) -> ConfigFlowResult:
+        """The API token stopped working: ask for a new one, keep the rest."""
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Check the new token, then hand it to every contract that used the old one."""
+        entry = self._get_reauth_entry()
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            self._token = user_input[CONF_TOKEN]
+            try:
+                await self._get_client().qualify({}, lang=_get_ha_language(self.hass))
+            except SelectraAuthError:
+                errors["base"] = "invalid_auth"
+            except SelectraRateLimitError:
+                errors["base"] = "rate_limited"
+            except SelectraApiError:
+                errors["base"] = "cannot_connect"
+            else:
+                self._share_new_token(entry, self._token)
+                return self.async_update_reload_and_abort(
+                    entry, data_updates={CONF_TOKEN: self._token}
+                )
+
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=vol.Schema(
+                {vol.Required(CONF_TOKEN): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
+            ),
+            errors=errors,
+            description_placeholders={
+                "title": entry.title,
+                "register_url": "https://api.selectra.com/ha/register",
+                "support_email": "support.home-assistant@selectra.info",
+            },
+        )
+
+    def _share_new_token(self, entry: ConfigEntry, token: str) -> None:
+        """One token usually serves every contract: renew them all at once.
+
+        Their own re-authenticate requests are closed, so the user is not
+        asked again for each contract.
+        """
+        old_token = entry.data[CONF_TOKEN]
+        renewed: set[str] = set()
+        for other in self.hass.config_entries.async_entries(DOMAIN):
+            if other.entry_id == entry.entry_id or other.data.get(CONF_TOKEN) != old_token:
+                continue
+            self.hass.config_entries.async_update_entry(
+                other, data={**other.data, CONF_TOKEN: token}
+            )
+            self.hass.config_entries.async_schedule_reload(other.entry_id)
+            renewed.add(other.entry_id)
+
+        for flow in self.hass.config_entries.flow.async_progress_by_handler(
+            DOMAIN, match_context={"source": SOURCE_REAUTH}
+        ):
+            if flow["context"].get("entry_id") in renewed:
+                self.hass.config_entries.flow.async_abort(flow["flow_id"])
 
     async def async_step_change_offer(
         self, user_input: dict[str, Any] | None = None

@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Wert"
         }
+      },
+      "reauth_confirm": {
+        "title": "API-Token erneuern",
+        "description": "Das API-Token von {title} funktioniert nicht mehr. Gib ein neues ein: Deine Antworten bleiben erhalten, und jeder Vertrag mit dem alten Token bekommt das neue.\n\nKein Token? Hol dir eines auf {register_url}. Hilfe nötig? Schreib an {support_email}.",
+        "data": {
+          "token": "API-Token"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Bei der Kommunikation mit der Selectra API ist ein Fehler aufgetreten.",
       "no_questions": "Keine Qualifikationsfragen von der API erhalten.",
       "reconfigure_successful": "Konfiguration erfolgreich aktualisiert.",
-      "feed_in_not_available": "Einspeisetarife sind für Ihr Land oder Ihren Token noch nicht verfügbar, daher gibt es nichts zu ändern. Ihre Einrichtung bleibt unverändert."
+      "feed_in_not_available": "Einspeisetarife sind für Ihr Land oder Ihren Token noch nicht verfügbar, daher gibt es nichts zu ändern. Ihre Einrichtung bleibt unverändert.",
+      "reauth_successful": "Dein neues API-Token ist gespeichert."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Stunden mit negativem Preis morgen"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} braucht neue Antworten",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Fragen erneut beantworten",
+            "description": "Selectra kann für {title} keine Preise mehr berechnen: {reason}\n\nDanach öffnet sich Neu konfigurieren: Du beantwortest nur, was sich geändert hat."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Öffne Einstellungen → Geräte & Dienste → Selectra, wähle ⋮ neben {title} und dann Neu konfigurieren."
+        }
       }
     }
   }

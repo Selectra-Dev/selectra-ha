@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Wartość"
         }
+      },
+      "reauth_confirm": {
+        "title": "Odnów token API",
+        "description": "Token API dla {title} przestał działać. Wpisz nowy: Twoje odpowiedzi pozostaną bez zmian, a każda umowa korzystająca ze starego tokenu dostanie nowy.\n\nNie masz tokenu? Uzyskaj go na {register_url}. Potrzebujesz pomocy? Napisz na {support_email}.",
+        "data": {
+          "token": "Token API"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Wystąpił błąd podczas komunikacji z API Selectra.",
       "no_questions": "Nie otrzymano pytań kwalifikacyjnych z API.",
       "reconfigure_successful": "Konfiguracja została pomyślnie zaktualizowana.",
-      "feed_in_not_available": "Taryfy za oddawaną energię nie są jeszcze dostępne dla Twojego kraju lub tokenu, więc nie ma nic do zmiany. Konfiguracja pozostaje bez zmian."
+      "feed_in_not_available": "Taryfy za oddawaną energię nie są jeszcze dostępne dla Twojego kraju lub tokenu, więc nie ma nic do zmiany. Konfiguracja pozostaje bez zmian.",
+      "reauth_successful": "Nowy token API został zapisany."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Godziny z ujemną ceną jutro"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} wymaga nowych odpowiedzi",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Odpowiedz ponownie na pytania",
+            "description": "Selectra nie może już wyliczyć cen dla {title}: {reason}\n\nNastępnie otworzy się Ponowna konfiguracja: odpowiadasz tylko na to, co się zmieniło."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Otwórz Ustawienia → Urządzenia i usługi → Selectra, wybierz ⋮ obok {title}, a potem Ponowna konfiguracja."
+        }
       }
     }
   }

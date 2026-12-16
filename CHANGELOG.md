@@ -10,9 +10,12 @@
 - **Each contract is a device.** All of an entry's entities now sit on one device, named after the contract and shown as "<offer> by <provider>", so its values can be read on one page under Settings → Devices & Services → Selectra instead of opening each entity from the full list. Two contracts no longer mix their sensors, told apart by `_2`.
 - **Negative prices.** On dynamic plans: a **Negative Price** sensor that is on while the price is below zero, and **Today** / **Tomorrow Negative Hours**, how many hours of the day are below zero, with each stretch as an attribute. With a feed-in tariff, **Negative Feed-in Price** is on while exporting costs money. Planned Run is now also on in every negative hour, even outside the hours the strategy picked; a new option on the strategy screen (and under Configure) turns that off.
 - **Icons for every sensor**, so the device page and dashboards tell prices, lowest, highest, average and the next run apart at a glance.
+- **Re-authenticate.** When the API token stops working, **Re-authenticate** on the integration asks for a new one and keeps every answer. Every contract that used the old token gets the new one, and their own requests to re-authenticate are closed. Before, the button led nowhere and the only way out was to delete and add the contract again.
+- **Download diagnostics** in each contract's ⋮ menu: one file to attach to a GitHub issue, with the answers, settings, offer, prices and last error, and the API token and address fields left out.
 
 ### Changed
 
+- **A contract that can no longer be priced shows up under Settings → Repairs**, named after it, instead of in a notification shared by all contracts. **Submit** opens Reconfigure on Home Assistant 2026.3 and later. The entry goes away by itself once prices are back, and with the contract if it is deleted.
 - **New entity IDs start with the device name**, as is the rule for entities on a device: `sensor.edf_tempo_current_price` rather than `sensor.current_price`. Entities that already exist keep their IDs, so automations keep working; only entities created from now on, the day summary included, carry the device name. The README examples and the Entities card example use the new form.
 
 ---

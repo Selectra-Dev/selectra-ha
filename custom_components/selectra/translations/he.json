@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "ערך"
         }
+      },
+      "reauth_confirm": {
+        "title": "חדשו את אסימון ה-API",
+        "description": "אסימון ה-API של {title} כבר לא עובד. הזינו אסימון חדש: התשובות שלכם נשמרות, וכל חוזה שהשתמש באסימון הישן מקבל את החדש.\n\nאין לכם אסימון? קבלו אחד ב-{register_url}. צריכים עזרה? כתבו ל-{support_email}.",
+        "data": {
+          "token": "טוקן API"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "אירעה שגיאה בתקשורת עם ה-API של Selectra.",
       "no_questions": "לא התקבלו שאלות התאמה מה-API.",
       "reconfigure_successful": "ההגדרות עודכנו בהצלחה.",
-      "feed_in_not_available": "תעריפי הזנה לרשת עדיין אינם זמינים למדינה או לאסימון שלך, ולכן אין מה לשנות. ההגדרה נשארת כפי שהייתה."
+      "feed_in_not_available": "תעריפי הזנה לרשת עדיין אינם זמינים למדינה או לאסימון שלך, ולכן אין מה לשנות. ההגדרה נשארת כפי שהייתה.",
+      "reauth_successful": "אסימון ה-API החדש נשמר."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "שעות במחיר שלילי מחר"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} צריך תשובות חדשות",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "ענו שוב על השאלות",
+            "description": "Selectra כבר לא יכולה לתמחר את {title}: {reason}\n\nלאחר מכן תיפתח הגדרה מחדש: תענו רק על מה שהשתנה."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "פתחו הגדרות ← מכשירים ושירותים ← Selectra, בחרו ⋮ ליד {title} ואז הגדרה מחדש."
+        }
       }
     }
   }

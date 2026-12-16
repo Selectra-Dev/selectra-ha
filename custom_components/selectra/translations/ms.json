@@ -55,6 +55,13 @@
         "data": {
           "strategy_value": "Nilai"
         }
+      },
+      "reauth_confirm": {
+        "title": "Perbaharui token API anda",
+        "description": "Token API untuk {title} tidak lagi berfungsi. Masukkan token baharu: jawapan anda kekal, dan setiap kontrak yang menggunakan token lama mendapat token baharu.\n\nTiada token? Dapatkan di {register_url}. Perlukan bantuan? Hubungi {support_email}.",
+        "data": {
+          "token": "Token API"
+        }
       }
     },
     "error": {
@@ -70,7 +77,8 @@
       "api_error": "Ralat berlaku semasa berkomunikasi dengan API Selectra.",
       "no_questions": "Tiada soalan kelayakan diterima daripada API.",
       "reconfigure_successful": "Konfigurasi berjaya dikemas kini.",
-      "feed_in_not_available": "Tarif eksport elektrik belum tersedia untuk negara atau token anda, jadi tiada apa yang perlu diubah. Tetapan anda kekal seperti sebelum ini."
+      "feed_in_not_available": "Tarif eksport elektrik belum tersedia untuk negara atau token anda, jadi tiada apa yang perlu diubah. Tetapan anda kekal seperti sebelum ini.",
+      "reauth_successful": "Token API baharu anda telah disimpan."
     }
   },
   "options": {
@@ -181,6 +189,22 @@
       },
       "tomorrow_negative_hours": {
         "name": "Jam harga negatif esok"
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} memerlukan jawapan baharu",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Jawab soalan sekali lagi",
+            "description": "Selectra tidak lagi dapat mengira harga {title}: {reason}\n\nSeterusnya Konfigurasi semula dibuka: anda hanya menjawab apa yang berubah."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Buka Tetapan → Peranti & perkhidmatan → Selectra, pilih ⋮ di sebelah {title}, kemudian Konfigurasi semula."
+        }
       }
     }
   }
