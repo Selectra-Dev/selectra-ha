@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Отрицателна изкупна цена"
+      },
+      "critical_peak_now": {
+        "name": "Критичен пик сега"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Изкупна цена"
+      },
+      "peak_day_today": {
+        "name": "Пиков ден днес",
+        "state": {
+          "blue": "Син",
+          "bonus": "Bonus",
+          "critical": "Критично",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP ден",
+          "equilibre": "Équilibre",
+          "event": "Събитие",
+          "high": "Високо",
+          "low": "Ниско",
+          "no_event": "Без събитие",
+          "normal": "Нормален",
+          "not_ejp": "Обикновен ден",
+          "peak": "Пик",
+          "red": "Червен",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Стандартно",
+          "white": "Бял"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Пиков ден утре",
+        "state": {
+          "blue": "Син",
+          "bonus": "Bonus",
+          "critical": "Критично",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP ден",
+          "equilibre": "Équilibre",
+          "event": "Събитие",
+          "high": "Високо",
+          "low": "Ниско",
+          "no_event": "Без събитие",
+          "normal": "Нормален",
+          "not_ejp": "Обикновен ден",
+          "peak": "Пик",
+          "red": "Червен",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Стандартно",
+          "white": "Бял"
+        }
       }
     }
   },

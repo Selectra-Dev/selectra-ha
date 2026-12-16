@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Giá bán điện âm"
+      },
+      "critical_peak_now": {
+        "name": "Cao điểm tới hạn bây giờ"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Giá bán điện"
+      },
+      "peak_day_today": {
+        "name": "Ngày cao điểm hôm nay",
+        "state": {
+          "blue": "Xanh",
+          "bonus": "Bonus",
+          "critical": "Tới hạn",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Ngày EJP",
+          "equilibre": "Équilibre",
+          "event": "Sự kiện",
+          "high": "Cao",
+          "low": "Thấp",
+          "no_event": "Không có sự kiện",
+          "normal": "Bình thường",
+          "not_ejp": "Ngày thường",
+          "peak": "Cao điểm",
+          "red": "Đỏ",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Tiêu chuẩn",
+          "white": "Trắng"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Ngày cao điểm ngày mai",
+        "state": {
+          "blue": "Xanh",
+          "bonus": "Bonus",
+          "critical": "Tới hạn",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Ngày EJP",
+          "equilibre": "Équilibre",
+          "event": "Sự kiện",
+          "high": "Cao",
+          "low": "Thấp",
+          "no_event": "Không có sự kiện",
+          "normal": "Bình thường",
+          "not_ejp": "Ngày thường",
+          "peak": "Cao điểm",
+          "red": "Đỏ",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Tiêu chuẩn",
+          "white": "Trắng"
+        }
       }
     }
   },

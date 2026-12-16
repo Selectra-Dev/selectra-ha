@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Negatieve terugleverprijs"
+      },
+      "critical_peak_now": {
+        "name": "Kritieke piek nu"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Terugleverprijs"
+      },
+      "peak_day_today": {
+        "name": "Piekdag vandaag",
+        "state": {
+          "blue": "Blauw",
+          "bonus": "Bonus",
+          "critical": "Kritiek",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-dag",
+          "equilibre": "Équilibre",
+          "event": "Piekmoment",
+          "high": "Hoog",
+          "low": "Laag",
+          "no_event": "Geen piekmoment",
+          "normal": "Normaal",
+          "not_ejp": "Gewone dag",
+          "peak": "Piek",
+          "red": "Rood",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standaard",
+          "white": "Wit"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Piekdag morgen",
+        "state": {
+          "blue": "Blauw",
+          "bonus": "Bonus",
+          "critical": "Kritiek",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-dag",
+          "equilibre": "Équilibre",
+          "event": "Piekmoment",
+          "high": "Hoog",
+          "low": "Laag",
+          "no_event": "Geen piekmoment",
+          "normal": "Normaal",
+          "not_ejp": "Gewone dag",
+          "peak": "Piek",
+          "red": "Rood",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standaard",
+          "white": "Wit"
+        }
       }
     }
   },

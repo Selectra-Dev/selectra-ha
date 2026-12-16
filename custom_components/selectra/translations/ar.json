@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "سعر تغذية سالب"
+      },
+      "critical_peak_now": {
+        "name": "ذروة حرجة الآن"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "سعر التغذية"
+      },
+      "peak_day_today": {
+        "name": "يوم الذروة اليوم",
+        "state": {
+          "blue": "أزرق",
+          "bonus": "Bonus",
+          "critical": "حرج",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "يوم EJP",
+          "equilibre": "Équilibre",
+          "event": "حدث",
+          "high": "مرتفع",
+          "low": "منخفض",
+          "no_event": "لا حدث",
+          "normal": "عادي",
+          "not_ejp": "يوم عادي",
+          "peak": "ذروة",
+          "red": "أحمر",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "عادي",
+          "white": "أبيض"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "يوم الذروة غدًا",
+        "state": {
+          "blue": "أزرق",
+          "bonus": "Bonus",
+          "critical": "حرج",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "يوم EJP",
+          "equilibre": "Équilibre",
+          "event": "حدث",
+          "high": "مرتفع",
+          "low": "منخفض",
+          "no_event": "لا حدث",
+          "normal": "عادي",
+          "not_ejp": "يوم عادي",
+          "peak": "ذروة",
+          "red": "أحمر",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "عادي",
+          "white": "أبيض"
+        }
       }
     }
   },

@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Negative Einspeisevergütung"
+      },
+      "critical_peak_now": {
+        "name": "Kritische Spitze jetzt"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Einspeisevergütung"
+      },
+      "peak_day_today": {
+        "name": "Spitzentag heute",
+        "state": {
+          "blue": "Blau",
+          "bonus": "Bonus",
+          "critical": "Kritisch",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-Tag",
+          "equilibre": "Équilibre",
+          "event": "Ereignis",
+          "high": "Hoch",
+          "low": "Niedrig",
+          "no_event": "Kein Ereignis",
+          "normal": "Normal",
+          "not_ejp": "Normaler Tag",
+          "peak": "Spitze",
+          "red": "Rot",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Weiß"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Spitzentag morgen",
+        "state": {
+          "blue": "Blau",
+          "bonus": "Bonus",
+          "critical": "Kritisch",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-Tag",
+          "equilibre": "Équilibre",
+          "event": "Ereignis",
+          "high": "Hoch",
+          "low": "Niedrig",
+          "no_event": "Kein Ereignis",
+          "normal": "Normal",
+          "not_ejp": "Normaler Tag",
+          "peak": "Spitze",
+          "red": "Rot",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Weiß"
+        }
       }
     }
   },

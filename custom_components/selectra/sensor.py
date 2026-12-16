@@ -29,6 +29,7 @@ from .const import (
 )
 from .coordinator import DaySummary, SelectraCoordinator, SelectraData
 from .entity import selectra_device_info
+from .peak import OPTIONS, PeakDays
 
 
 async def async_setup_entry(
@@ -74,7 +75,57 @@ async def async_setup_entry(
             SelectraNegativeHoursSensor(coordinator, entry, day) for day in DAYS
         )
 
+    # Tempo colours, EJP days, a utility's critical peak events: only for an
+    # offer whose calendar is published.
+    if coordinator.peak_calendar:
+        peak_days = PeakDays.of(hass)
+        entities.extend(
+            SelectraPeakDaySensor(peak_days, coordinator, entry, offset) for offset in (0, 1)
+        )
+
     async_add_entities(entities)
+
+
+class SelectraPeakDaySensor(CoordinatorEntity[PeakDays], SensorEntity):
+    """Today's or tomorrow's day on the contract's peak-day calendar."""
+
+    _attr_has_entity_name = True
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = OPTIONS
+
+    def __init__(
+        self,
+        peak_days: PeakDays,
+        coordinator: SelectraCoordinator,
+        entry: ConfigEntry,
+        offset: int,
+    ) -> None:
+        super().__init__(peak_days)
+        self._calendar = coordinator.peak_calendar
+        self._offset = offset
+        key = "peak_day_today" if offset == 0 else "peak_day_tomorrow"
+        self._attr_translation_key = key
+        self._attr_unique_id = f"{entry.entry_id}_{key}"
+        self._attr_icon = "mdi:calendar-alert" if offset == 0 else "mdi:calendar-arrow-right"
+        self._attr_device_info = selectra_device_info(coordinator, entry)
+
+    @property
+    def native_value(self) -> str | None:
+        """Unknown until the day is announced."""
+        return self.coordinator.state(self._calendar, self._offset)
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        found = self.coordinator.day(self._calendar, self._offset)
+        attrs: dict = {"calendar": self._calendar}
+        if found:
+            attrs["date"] = found["date"]
+            if found["events"]:
+                attrs["events"] = [
+                    {"start": e.get("start"), "end": e.get("end"), "level": e.get("level")}
+                    for e in found["events"]
+                ]
+        return attrs
 
 
 def _entry_has_feed_in(

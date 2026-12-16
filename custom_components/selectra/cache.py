@@ -119,6 +119,11 @@ class SelectraCache:
         await self._store.async_save(self._data)
         _LOGGER.debug("Cached %s until %s", endpoint, deadline.isoformat())
 
+    async def async_forget(self, endpoint: str) -> None:
+        """Drop one cached response, so the next read calls the API."""
+        if self._data.pop(endpoint, None) is not None:
+            await self._store.async_save(self._data)
+
     async def async_remove(self) -> None:
         """Delete the store, for when the config entry goes away."""
         await self._store.async_remove()

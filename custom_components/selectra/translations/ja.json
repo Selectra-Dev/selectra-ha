@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "マイナス売電価格"
+      },
+      "critical_peak_now": {
+        "name": "現在クリティカルピーク"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "tomorrow_negative_hours": {
         "name": "明日のマイナス価格の時間"
+      },
+      "peak_day_today": {
+        "name": "今日のピーク日",
+        "state": {
+          "blue": "青",
+          "bonus": "Bonus",
+          "critical": "クリティカル",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP日",
+          "equilibre": "Équilibre",
+          "event": "イベント",
+          "high": "高",
+          "low": "低",
+          "no_event": "イベントなし",
+          "normal": "通常",
+          "not_ejp": "通常日",
+          "peak": "ピーク",
+          "red": "赤",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "標準",
+          "white": "白"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "明日のピーク日",
+        "state": {
+          "blue": "青",
+          "bonus": "Bonus",
+          "critical": "クリティカル",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP日",
+          "equilibre": "Équilibre",
+          "event": "イベント",
+          "high": "高",
+          "low": "低",
+          "no_event": "イベントなし",
+          "normal": "通常",
+          "not_ejp": "通常日",
+          "peak": "ピーク",
+          "red": "赤",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "標準",
+          "white": "白"
+        }
       }
     }
   },

@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Negativ afregningspris"
+      },
+      "critical_peak_now": {
+        "name": "Kritisk spids nu"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Afregningspris"
+      },
+      "peak_day_today": {
+        "name": "Spidsdag i dag",
+        "state": {
+          "blue": "Blå",
+          "bonus": "Bonus",
+          "critical": "Kritisk",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-dag",
+          "equilibre": "Équilibre",
+          "event": "Hændelse",
+          "high": "Høj",
+          "low": "Lav",
+          "no_event": "Ingen hændelse",
+          "normal": "Normal",
+          "not_ejp": "Normal dag",
+          "peak": "Spids",
+          "red": "Rød",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Hvid"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Spidsdag i morgen",
+        "state": {
+          "blue": "Blå",
+          "bonus": "Bonus",
+          "critical": "Kritisk",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-dag",
+          "equilibre": "Équilibre",
+          "event": "Hændelse",
+          "high": "Høj",
+          "low": "Lav",
+          "no_event": "Ingen hændelse",
+          "normal": "Normal",
+          "not_ejp": "Normal dag",
+          "peak": "Spids",
+          "red": "Rød",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Hvid"
+        }
       }
     }
   },

@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "ঋণাত্মক ফিড-ইন মূল্য"
+      },
+      "critical_peak_now": {
+        "name": "এখন সংকটপূর্ণ পিক"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "ফিড-ইন মূল্য"
+      },
+      "peak_day_today": {
+        "name": "আজ পিক দিন",
+        "state": {
+          "blue": "নীল",
+          "bonus": "Bonus",
+          "critical": "সংকটপূর্ণ",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP দিন",
+          "equilibre": "Équilibre",
+          "event": "ইভেন্ট",
+          "high": "উচ্চ",
+          "low": "নিম্ন",
+          "no_event": "কোনো ইভেন্ট নেই",
+          "normal": "স্বাভাবিক",
+          "not_ejp": "সাধারণ দিন",
+          "peak": "পিক",
+          "red": "লাল",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "সাধারণ",
+          "white": "সাদা"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "আগামীকাল পিক দিন",
+        "state": {
+          "blue": "নীল",
+          "bonus": "Bonus",
+          "critical": "সংকটপূর্ণ",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP দিন",
+          "equilibre": "Équilibre",
+          "event": "ইভেন্ট",
+          "high": "উচ্চ",
+          "low": "নিম্ন",
+          "no_event": "কোনো ইভেন্ট নেই",
+          "normal": "স্বাভাবিক",
+          "not_ejp": "সাধারণ দিন",
+          "peak": "পিক",
+          "red": "লাল",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "সাধারণ",
+          "white": "সাদা"
+        }
       }
     }
   },

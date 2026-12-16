@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Harga eksport negatif"
+      },
+      "critical_peak_now": {
+        "name": "Puncak kritikal sekarang"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Harga eksport"
+      },
+      "peak_day_today": {
+        "name": "Hari puncak hari ini",
+        "state": {
+          "blue": "Biru",
+          "bonus": "Bonus",
+          "critical": "Kritikal",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Hari EJP",
+          "equilibre": "Équilibre",
+          "event": "Peristiwa",
+          "high": "Tinggi",
+          "low": "Rendah",
+          "no_event": "Tiada peristiwa",
+          "normal": "Normal",
+          "not_ejp": "Hari biasa",
+          "peak": "Puncak",
+          "red": "Merah",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Putih"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Hari puncak esok",
+        "state": {
+          "blue": "Biru",
+          "bonus": "Bonus",
+          "critical": "Kritikal",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Hari EJP",
+          "equilibre": "Équilibre",
+          "event": "Peristiwa",
+          "high": "Tinggi",
+          "low": "Rendah",
+          "no_event": "Tiada peristiwa",
+          "normal": "Normal",
+          "not_ejp": "Hari biasa",
+          "peak": "Puncak",
+          "red": "Merah",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Putih"
+        }
       }
     }
   },

@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Preț negativ pentru energia livrată"
+      },
+      "critical_peak_now": {
+        "name": "Vârf critic acum"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Preț pentru energia livrată"
+      },
+      "peak_day_today": {
+        "name": "Zi de vârf azi",
+        "state": {
+          "blue": "Albastră",
+          "bonus": "Bonus",
+          "critical": "Critic",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Zi EJP",
+          "equilibre": "Équilibre",
+          "event": "Eveniment",
+          "high": "Ridicat",
+          "low": "Scăzut",
+          "no_event": "Fără eveniment",
+          "normal": "Normal",
+          "not_ejp": "Zi obișnuită",
+          "peak": "Vârf",
+          "red": "Roșie",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Albă"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Zi de vârf mâine",
+        "state": {
+          "blue": "Albastră",
+          "bonus": "Bonus",
+          "critical": "Critic",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Zi EJP",
+          "equilibre": "Équilibre",
+          "event": "Eveniment",
+          "high": "Ridicat",
+          "low": "Scăzut",
+          "no_event": "Fără eveniment",
+          "normal": "Normal",
+          "not_ejp": "Zi obișnuită",
+          "peak": "Vârf",
+          "red": "Roșie",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Albă"
+        }
       }
     }
   },

@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Çmim negativ i shitjes në rrjet"
+      },
+      "critical_peak_now": {
+        "name": "Pik kritik tani"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Çmimi i shitjes"
+      },
+      "peak_day_today": {
+        "name": "Ditë pik sot",
+        "state": {
+          "blue": "Blu",
+          "bonus": "Bonus",
+          "critical": "Kritik",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Ditë EJP",
+          "equilibre": "Équilibre",
+          "event": "Ngjarje",
+          "high": "I lartë",
+          "low": "I ulët",
+          "no_event": "Pa ngjarje",
+          "normal": "Normal",
+          "not_ejp": "Ditë e zakonshme",
+          "peak": "Pik",
+          "red": "E kuqe",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "E bardhë"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Ditë pik nesër",
+        "state": {
+          "blue": "Blu",
+          "bonus": "Bonus",
+          "critical": "Kritik",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Ditë EJP",
+          "equilibre": "Équilibre",
+          "event": "Ngjarje",
+          "high": "I lartë",
+          "low": "I ulët",
+          "no_event": "Pa ngjarje",
+          "normal": "Normal",
+          "not_ejp": "Ditë e zakonshme",
+          "peak": "Pik",
+          "red": "E kuqe",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "E bardhë"
+        }
       }
     }
   },

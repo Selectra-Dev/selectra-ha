@@ -137,6 +137,8 @@ Each contract you add becomes a **device**, named after it (for example *EDF - T
 | **Negative Price** | `binary_sensor` *(dynamic plans)* | `on` while the price is below zero. |
 | **Negative Feed-in Price** | `binary_sensor` *(with a feed-in tariff)* | `on` while exporting costs money: a signal to stop exporting or charge a battery instead. |
 | **Next Planned Run** | `sensor` *(time-of-use and dynamic plans)* | When Planned Run next turns `on`. |
+| **Peak Day Today / Tomorrow** | `sensor` *(offers with a published peak-day calendar)* | The day on your offer's calendar: Tempo `blue` / `white` / `red`, `ejp` or `not_ejp`, a US or Canadian utility's `event` or `no_event` (OG&E: `low` / `standard` / `high` / `critical`), and the other French day types. `unknown` until the day is announced. |
+| **Critical Peak Now** | `binary_sensor` *(US and Canadian critical peak calendars)* | `on` during a critical peak event: a signal to switch heavy devices off. |
 | **Provider** | `sensor` *(diagnostic)* | Your electricity provider. |
 | **Offer** | `sensor` *(diagnostic)* | Your offer/plan. Carries rich attributes (category, distributor, off-peak hours, features…). |
 | **Option** | `sensor` *(diagnostic)* | Your pricing option. |
@@ -160,6 +162,8 @@ Each contract you add becomes a **device**, named after it (for example *EDF - T
 **`Cheapest Hours`** and **`Most Expensive Hours`** expose `windows`: each stretch as a `start` and `end` timestamp, for templates and automations.
 
 The day sensors and **`Next Planned Run`** are worked out from the prices the integration already holds: they make no API calls. They move on at midnight.
+
+**`Peak Day Today / Tomorrow`** expose `calendar`, `date` and, for an event, `events` (each with `start`, `end` and `level`). **`Critical Peak Now`** exposes `start` and `end` of the event going on, else the next one announced. Only offers whose calendar is published get them: a utility that tells enrolled customers only has nothing to read. All contracts share one API call, made only when a day can have been announced (tomorrow's day from the afternoon until it is out, or at the published time in France), so about one a day.
 
 **`Feed-in Price`** exposes `period_name` plus whatever extras your market defines — grid fees (`feed_in_monthly_fee`, `feed_in_yearly_fee`, `feed_in_yearly_fee_per_kw`), the scheme or band you fall under, and any free-form conditions (`feed_in_extra_text`).
 

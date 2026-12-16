@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Negativna otkupna cijena"
+      },
+      "critical_peak_now": {
+        "name": "Kritični vrh sada"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Otkupna cijena"
+      },
+      "peak_day_today": {
+        "name": "Vršni dan danas",
+        "state": {
+          "blue": "Plavi",
+          "bonus": "Bonus",
+          "critical": "Kritično",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP dan",
+          "equilibre": "Équilibre",
+          "event": "Događaj",
+          "high": "Visoko",
+          "low": "Nisko",
+          "no_event": "Bez događaja",
+          "normal": "Normalno",
+          "not_ejp": "Običan dan",
+          "peak": "Vrh",
+          "red": "Crveni",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standardno",
+          "white": "Bijeli"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Vršni dan sutra",
+        "state": {
+          "blue": "Plavi",
+          "bonus": "Bonus",
+          "critical": "Kritično",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP dan",
+          "equilibre": "Équilibre",
+          "event": "Događaj",
+          "high": "Visoko",
+          "low": "Nisko",
+          "no_event": "Bez događaja",
+          "normal": "Normalno",
+          "not_ejp": "Običan dan",
+          "peak": "Vrh",
+          "red": "Crveni",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standardno",
+          "white": "Bijeli"
+        }
       }
     }
   },

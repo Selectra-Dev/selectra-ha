@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "负上网电价"
+      },
+      "critical_peak_now": {
+        "name": "当前关键高峰"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "上网电价"
+      },
+      "peak_day_today": {
+        "name": "今日高峰日",
+        "state": {
+          "blue": "蓝",
+          "bonus": "Bonus",
+          "critical": "关键",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP 日",
+          "equilibre": "Équilibre",
+          "event": "事件",
+          "high": "高",
+          "low": "低",
+          "no_event": "无事件",
+          "normal": "正常",
+          "not_ejp": "普通日",
+          "peak": "高峰",
+          "red": "红",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "标准",
+          "white": "白"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "明日高峰日",
+        "state": {
+          "blue": "蓝",
+          "bonus": "Bonus",
+          "critical": "关键",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP 日",
+          "equilibre": "Équilibre",
+          "event": "事件",
+          "high": "高",
+          "low": "低",
+          "no_event": "无事件",
+          "normal": "正常",
+          "not_ejp": "普通日",
+          "peak": "高峰",
+          "red": "红",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "标准",
+          "white": "白"
+        }
       }
     }
   },

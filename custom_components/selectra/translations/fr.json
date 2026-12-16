@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Tarif de rachat négatif"
+      },
+      "critical_peak_now": {
+        "name": "Pointe critique en cours"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "tomorrow_negative_hours": {
         "name": "Heures à prix négatif demain"
+      },
+      "peak_day_today": {
+        "name": "Jour de pointe aujourd'hui",
+        "state": {
+          "blue": "Bleu",
+          "bonus": "Bonus",
+          "critical": "Critique",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Jour EJP",
+          "equilibre": "Équilibre",
+          "event": "Événement",
+          "high": "Élevé",
+          "low": "Bas",
+          "no_event": "Pas d'événement",
+          "normal": "Normal",
+          "not_ejp": "Jour normal",
+          "peak": "Pointe",
+          "red": "Rouge",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Blanc"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Jour de pointe demain",
+        "state": {
+          "blue": "Bleu",
+          "bonus": "Bonus",
+          "critical": "Critique",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Jour EJP",
+          "equilibre": "Équilibre",
+          "event": "Événement",
+          "high": "Élevé",
+          "low": "Bas",
+          "no_event": "Pas d'événement",
+          "normal": "Normal",
+          "not_ejp": "Jour normal",
+          "peak": "Pointe",
+          "red": "Rouge",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Blanc"
+        }
       }
     }
   },

@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Αρνητική τιμή έγχυσης"
+      },
+      "critical_peak_now": {
+        "name": "Κρίσιμη αιχμή τώρα"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Τιμή έγχυσης"
+      },
+      "peak_day_today": {
+        "name": "Ημέρα αιχμής σήμερα",
+        "state": {
+          "blue": "Μπλε",
+          "bonus": "Bonus",
+          "critical": "Κρίσιμη",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Ημέρα EJP",
+          "equilibre": "Équilibre",
+          "event": "Συμβάν",
+          "high": "Υψηλή",
+          "low": "Χαμηλή",
+          "no_event": "Χωρίς συμβάν",
+          "normal": "Κανονική",
+          "not_ejp": "Κανονική ημέρα",
+          "peak": "Αιχμή",
+          "red": "Κόκκινη",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Κανονική",
+          "white": "Λευκή"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Ημέρα αιχμής αύριο",
+        "state": {
+          "blue": "Μπλε",
+          "bonus": "Bonus",
+          "critical": "Κρίσιμη",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Ημέρα EJP",
+          "equilibre": "Équilibre",
+          "event": "Συμβάν",
+          "high": "Υψηλή",
+          "low": "Χαμηλή",
+          "no_event": "Χωρίς συμβάν",
+          "normal": "Κανονική",
+          "not_ejp": "Κανονική ημέρα",
+          "peak": "Αιχμή",
+          "red": "Κόκκινη",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Κανονική",
+          "white": "Λευκή"
+        }
       }
     }
   },
