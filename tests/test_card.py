@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -85,3 +86,16 @@ async def test_entries_loading_together_register_the_card_once(
         await asyncio.gather(*(async_register_card(hass) for _ in range(3)))
 
     hass.http.async_register_static_paths.assert_awaited_once()
+
+
+def test_every_card_text_is_in_every_language() -> None:
+    """A text added in English only would show English to everyone else."""
+    card = CARD_FILE.read_text(encoding="utf-8")
+    for table in ("TEXT", "EXTRA"):
+        block = card[card.index(f"const {table} = {{") : card.index("};", card.index(f"const {table} = {{"))]
+        rows = re.findall(r"^  ([a-z]{2}): \{(.*)\},?$", block, re.MULTILINE)
+        keys = {lang: set(re.findall(r'(\w+): "', body)) for lang, body in rows}
+        assert len(keys) == 27, table
+        for lang, found in keys.items():
+            assert found == keys["en"], f"{table}.{lang}: {sorted(found ^ keys['en'])}"
+    assert "negative_feed_in" in card
