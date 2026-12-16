@@ -8,6 +8,15 @@
           "token": "Token de API"
         }
       },
+      "reconfigure": {
+        "title": "¿Qué ha cambiado?",
+        "description": "Se conserva su token de API. Cada pantalla de preguntas usa una de sus llamadas mensuales a la API, así que solo se vuelve a preguntar lo que ha cambiado.",
+        "menu_options": {
+          "change_offer": "Mi oferta (misma vivienda: se conservan el país y la dirección)",
+          "change_feed_in": "Solo mis paneles solares (se conserva el contrato)",
+          "start_over": "Todo (empezar de nuevo desde el país)"
+        }
+      },
       "qualification": {
         "title": "Cualificación de la oferta",
         "description": "Introduce los datos de tu contrato de electricidad.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Se ha producido un error al comunicarse con la API de Selectra.",
       "no_questions": "No se han recibido preguntas de cualificación de la API.",
-      "reconfigure_successful": "Configuración actualizada correctamente."
+      "reconfigure_successful": "Configuración actualizada correctamente.",
+      "feed_in_not_available": "Las tarifas de compensación aún no están disponibles para su país o su token, así que no hay nada que cambiar. Su configuración queda igual."
     }
   },
   "options": {

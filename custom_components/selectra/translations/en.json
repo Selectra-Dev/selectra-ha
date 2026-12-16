@@ -8,6 +8,15 @@
           "token": "API Token"
         }
       },
+      "reconfigure": {
+        "title": "What has changed?",
+        "description": "Your API token is kept. Each screen of questions uses one of your monthly API calls, so only what changed is asked again.",
+        "menu_options": {
+          "change_offer": "My offer (same home: country and address are kept)",
+          "change_feed_in": "My solar panels only (the contract is kept)",
+          "start_over": "Everything (start again from the country)"
+        }
+      },
       "qualification": {
         "title": "Offer Qualification",
         "description": "Enter your electricity contract details.\n\n{question_labels}",
@@ -85,7 +94,8 @@
       "api_error": "An error occurred while communicating with the Selectra API.",
       "no_questions": "No qualification questions received from the API.",
       "rate_limited": "Too many requests to the Selectra API. Please wait and try again later.",
-      "reconfigure_successful": "Configuration updated successfully."
+      "reconfigure_successful": "Configuration updated successfully.",
+      "feed_in_not_available": "Feed-in tariffs aren't available for your country or your token yet, so there is nothing to change. Your setup stays as it was."
     }
   },
   "options": {

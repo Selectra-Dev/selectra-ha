@@ -8,6 +8,15 @@
           "token": "Tokeni API"
         }
       },
+      "reconfigure": {
+        "title": "Çfarë ka ndryshuar?",
+        "description": "Tokeni juaj API ruhet. Çdo ekran pyetjesh përdor një nga thirrjet tuaja mujore API, ndaj pyetet sërish vetëm ajo që ka ndryshuar.",
+        "menu_options": {
+          "change_offer": "Oferta ime (e njëjta shtëpi: vendi dhe adresa ruhen)",
+          "change_feed_in": "Vetëm panelet e mia diellore (kontrata ruhet)",
+          "start_over": "Gjithçka (nga fillimi, nga vendi)"
+        }
+      },
       "qualification": {
         "title": "Kualifikimi i ofertës",
         "description": "Vendosni detajet e kontratës suaj të energjisë elektrike.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Ndodhi një gabim gjatë komunikimit me API-në e Selectra.",
       "no_questions": "Nuk u morën pyetje kualifikimi nga API.",
-      "reconfigure_successful": "Konfigurimi u përditësua me sukses."
+      "reconfigure_successful": "Konfigurimi u përditësua me sukses.",
+      "feed_in_not_available": "Tarifat për energjinë e dhënë në rrjet nuk janë ende të disponueshme për vendin ose tokenin tuaj, ndaj nuk ka asgjë për të ndryshuar. Konfigurimi mbetet siç ishte."
     }
   },
   "options": {

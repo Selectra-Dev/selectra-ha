@@ -8,6 +8,15 @@
           "token": "APIトークン"
         }
       },
+      "reconfigure": {
+        "title": "何が変わりましたか？",
+        "description": "APIトークンはそのまま使われます。質問の画面ごとに月間API呼び出しを1回使うため、変わった内容だけを聞き直します。",
+        "menu_options": {
+          "change_offer": "プラン（同じ住まい：国と住所はそのまま）",
+          "change_feed_in": "太陽光パネルのみ（契約はそのまま）",
+          "start_over": "すべて（国から最初からやり直す）"
+        }
+      },
       "qualification": {
         "title": "プラン資格確認",
         "description": "電力契約の情報を入力してください。\n\n{question_labels}",
@@ -85,7 +94,8 @@
       "api_error": "Selectra APIとの通信中にエラーが発生しました。",
       "no_questions": "APIから資格確認の質問が受信されませんでした。",
       "reconfigure_successful": "設定が正常に更新されました。",
-      "rate_limited": "Selectra APIへのリクエストが多すぎます。しばらく待ってから、もう一度お試しください。"
+      "rate_limited": "Selectra APIへのリクエストが多すぎます。しばらく待ってから、もう一度お試しください。",
+      "feed_in_not_available": "お住まいの国またはトークンでは売電価格にまだ対応していないため、変更する項目はありません。設定はそのままです。"
     }
   },
   "options": {

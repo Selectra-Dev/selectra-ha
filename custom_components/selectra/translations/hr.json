@@ -8,6 +8,15 @@
           "token": "API token"
         }
       },
+      "reconfigure": {
+        "title": "Što se promijenilo?",
+        "description": "Vaš API token se zadržava. Svaki zaslon s pitanjima troši jedan od vaših mjesečnih API poziva, pa se ponovno pita samo ono što se promijenilo.",
+        "menu_options": {
+          "change_offer": "Moja ponuda (isti dom: država i adresa ostaju)",
+          "change_feed_in": "Samo moji solarni paneli (ugovor ostaje)",
+          "start_over": "Sve (ispočetka, od države)"
+        }
+      },
       "qualification": {
         "title": "Kvalifikacija ponude",
         "description": "Unesite podatke o svom ugovoru za električnu energiju.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Došlo je do pogreške pri komunikaciji sa Selectra API-jem.",
       "no_questions": "Nisu primljena pitanja za kvalifikaciju od API-ja.",
-      "reconfigure_successful": "Konfiguracija je uspješno ažurirana."
+      "reconfigure_successful": "Konfiguracija je uspješno ažurirana.",
+      "feed_in_not_available": "Tarife za predanu energiju još nisu dostupne za vašu državu ili token, pa nema što promijeniti. Postavke ostaju kakve su bile."
     }
   },
   "options": {

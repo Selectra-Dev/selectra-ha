@@ -44,6 +44,7 @@ from .const import (
     CONF_TOKEN,
     DOMAIN,
     FEED_IN_FIELD,
+    FEED_IN_RATE_ID_FIELD,
     MODE_CLASSIC,
     MODE_DYNAMIC,
     MODE_FLAT,
@@ -91,6 +92,62 @@ TRANSLATED_FIELDS = frozenset(
         "feed_in_grid_id",
     }
 )
+
+
+# The contract answers: everything a change of offer asks again. Whatever is
+# not listed here (country, postcode, area, distributor, province, city...)
+# describes where the home is, and is kept.
+CONTRACT_FIELDS = frozenset(
+    {
+        "provider_id",
+        "offer_id",
+        "offer_name",
+        "option_id",
+        "option_name",
+        "power_id",
+        "tier_id",
+        "off_peak_hours_id",
+        "off_peak_hours",
+        CUSTOM_OFF_PEAK_FIELD,
+        "chosen_day",
+        "free_hours",
+        "metering_system",
+        "custom_prices",
+    }
+)
+
+
+def _is_feed_in_field(key: str) -> bool:
+    """A solar answer: feed_in_*, a country's own (fr_feed_in_tariff_id), DE's rate."""
+    return FEED_IN_FIELD in key or key == FEED_IN_RATE_ID_FIELD
+
+
+def _is_feed_in_rate_choice(key: str) -> bool:
+    """A solar answer that names a rate, which belongs to the old offer.
+
+    The installation's own facts (year, peak power, kind of plant...) stay
+    true whatever the offer; a chosen tariff, period or price does not.
+    """
+    return _is_feed_in_field(key) and (
+        key == FEED_IN_RATE_ID_FIELD
+        or key.endswith(("_tariff_id", "_grid_id", "_price"))
+    )
+
+
+def _inputs_for_offer_change(inputs: dict[str, Any]) -> dict[str, Any]:
+    """Keep where the home is and its solar facts; drop the contract."""
+    return {
+        k: v
+        for k, v in inputs.items()
+        if k != "lang" and k not in CONTRACT_FIELDS and not _is_feed_in_rate_choice(k)
+    }
+
+
+def _inputs_for_feed_in_change(inputs: dict[str, Any]) -> dict[str, Any]:
+    """Keep the whole contract; drop every solar answer."""
+    return {
+        k: v for k, v in inputs.items() if k != "lang" and not _is_feed_in_field(k)
+    }
 
 
 def _get_ha_language(hass: HomeAssistant) -> str:
@@ -639,7 +696,10 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="select_periods",
-            data_schema=_periods_schema(self._consumption_features),
+            data_schema=_periods_schema(
+                self._consumption_features,
+                self._reconfigure_setting(CONF_SELECTED_PERIODS),
+            ),
         )
 
     async def async_step_strategy(
@@ -651,7 +711,8 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
             return await self.async_step_strategy_value()
 
         return self.async_show_form(
-            step_id="strategy", data_schema=_strategy_schema()
+            step_id="strategy",
+            data_schema=_strategy_schema(self._reconfigure_setting(CONF_STRATEGY)),
         )
 
     async def async_step_strategy_value(
@@ -669,8 +730,13 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
                 return await self._create_entry(strategy_value=value)
             errors["base"] = error
 
+        default = (
+            self._reconfigure_setting(CONF_STRATEGY_VALUE)
+            if self._strategy == self._reconfigure_setting(CONF_STRATEGY)
+            else None
+        )
         schema, placeholders = _strategy_value_form(
-            self._strategy, _get_ha_language(self.hass)
+            self._strategy, _get_ha_language(self.hass), default
         )
         return self.async_show_form(
             step_id="strategy_value",
@@ -734,15 +800,51 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Handle reconfiguration (re-launches qualification)."""
+        """Ask what changed, so only those questions are asked again.
+
+        Every screen of questions is an API call against the user's monthly
+        allowance: a new offer at the same address skips the address, new
+        solar answers skip the whole contract.
+        """
         self._is_reconfigure = True
         self._token = self._get_reconfigure_entry().data[CONF_TOKEN]
+        return self.async_show_menu(
+            step_id="reconfigure",
+            menu_options=["change_offer", "change_feed_in", "start_over"],
+        )
 
-        # Kick off qualification
+    async def async_step_change_offer(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """New offer, same home: keep the address and the solar facts."""
+        stored = self._get_reconfigure_entry().data.get(CONF_QUALIFICATION_INPUTS, {})
+        if stored.get(FEED_IN_FIELD) is not None:
+            self._feed_in_answer = stored[FEED_IN_FIELD]
+        return await self._async_restart_qualification(_inputs_for_offer_change(stored))
+
+    async def async_step_change_feed_in(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Same contract, new solar answers: only the feed-in questions."""
+        stored = self._get_reconfigure_entry().data.get(CONF_QUALIFICATION_INPUTS, {})
+        return await self._async_restart_qualification(
+            _inputs_for_feed_in_change(stored), expect_feed_in=True
+        )
+
+    async def async_step_start_over(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Everything again, from the country."""
+        return await self._async_restart_qualification({})
+
+    async def _async_restart_qualification(
+        self, inputs: dict[str, Any], expect_feed_in: bool = False
+    ) -> ConfigFlowResult:
+        """Send the answers kept and carry on from the first question left."""
         client = self._get_client()
         lang = _get_ha_language(self.hass)
         try:
-            result = await client.qualify({}, lang=lang)
+            result = await client.qualify(inputs, lang=lang)
         except SelectraRateLimitError:
             return self.async_abort(reason="rate_limited")
         except SelectraApiError:
@@ -751,10 +853,25 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         self._qualification_inputs = result.get("inputs", {})
         self._questions = result.get("questions", [])
 
+        # The API asks the solar question only where the country and the
+        # token's plan have feed-in tariffs; without it there is nothing to
+        # change, and the contract stays as it was.
+        if expect_feed_in and not any(
+            q.get("field") == FEED_IN_FIELD for q in self._questions
+        ):
+            return self.async_abort(reason="feed_in_not_available")
+
         if result.get("done"):
             return await self._async_step_detect_mode()
 
         return await self.async_step_qualification()
+
+    def _reconfigure_setting(self, key: str) -> Any:
+        """On a reconfigure, the entry's current choice, to start the form from."""
+        if not self._is_reconfigure:
+            return None
+        entry = self._get_reconfigure_entry()
+        return entry.options.get(key, entry.data.get(key))
 
 
 class SelectraOptionsFlow(OptionsFlowWithReload):
