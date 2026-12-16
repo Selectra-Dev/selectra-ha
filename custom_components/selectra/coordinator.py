@@ -54,6 +54,21 @@ from .const import (
 _LOGGER = logging.getLogger(__name__)
 
 
+def _failed(key: str, retry_after: float | None = None, **placeholders: str) -> UpdateFailed:
+    """An update failure the integration page shows in the user's language."""
+    return UpdateFailed(
+        translation_domain=DOMAIN,
+        translation_key=key,
+        translation_placeholders=placeholders or None,
+        retry_after=retry_after,
+    )
+
+
+def _auth_failed() -> ConfigEntryAuthFailed:
+    """The token stopped working: Home Assistant offers Re-authenticate."""
+    return ConfigEntryAuthFailed(translation_domain=DOMAIN, translation_key="auth_failed")
+
+
 def requalification_issue_id(entry_id: str) -> str:
     """One Repairs entry per contract, so two never overwrite each other."""
     return f"requalification_{entry_id}"
@@ -159,15 +174,13 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         try:
             self._details = await self._client.get_details(inputs)
         except SelectraRateLimitError as err:
-            raise UpdateFailed(
-                "Rate limited by the Selectra API", retry_after=err.retry_after
-            ) from err
+            raise _failed("rate_limited", retry_after=err.retry_after) from err
         except SelectraServerError as err:
-            raise UpdateFailed(f"Server error {err.status}") from err
+            raise _failed("server_error", status=str(err.status)) from err
         except SelectraAuthError as err:
-            raise ConfigEntryAuthFailed from err
+            raise _auth_failed() from err
         except SelectraApiError as err:
-            raise UpdateFailed(str(err)) from err
+            raise _failed("api_error", error=str(err)) from err
 
         await self._cache.async_store(
             CACHE_DETAILS, inputs, self._details, dt_util.utcnow() + DETAILS_CACHE_TTL
@@ -209,20 +222,18 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         except SelectraAuthError as err:
             _LOGGER.debug("Authentication error: %s", err)
             self._cancel_next_change_timer()
-            raise ConfigEntryAuthFailed from err
+            raise _auth_failed() from err
         except SelectraRateLimitError as err:
             retry_after = err.retry_after if err.retry_after is not None else 86400
             _LOGGER.debug(
                 "Rate limited by Selectra API, retry_after=%s", retry_after
             )
-            raise UpdateFailed(
-                "Rate limited by Selectra API", retry_after=retry_after
-            ) from err
+            raise _failed("rate_limited", retry_after=retry_after) from err
         except SelectraServerError as err:
             _LOGGER.debug("Selectra server error %s", err.status)
-            raise UpdateFailed(f"Server error {err.status}", retry_after=1800) from err
+            raise _failed("server_error", retry_after=1800, status=str(err.status)) from err
         except SelectraApiError as err:
-            raise UpdateFailed(f"Error fetching Selectra data: {err}") from err
+            raise _failed("api_error", error=str(err)) from err
 
         # Prices again: whatever needed fixing is fixed.
         ir.async_delete_issue(
@@ -308,7 +319,7 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
             self._schedule_next_change_timer(next_boundary)
 
         except Exception as err:
-            raise UpdateFailed(f"Error processing Selectra data: {err}") from err
+            raise _failed("processing_error", error=str(err)) from err
 
         return data
 

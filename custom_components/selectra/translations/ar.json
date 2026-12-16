@@ -28,7 +28,21 @@
           "option_id": "خيار التعريفة",
           "province_id": "المحافظة / المنطقة",
           "off_peak_hours_id": "ساعات خارج الذروة",
-          "power_id": "القدرة المتعاقد عليها"
+          "power_id": "القدرة المتعاقد عليها",
+          "custom_off_peak_hours": "ساعات خارج الذروة مخصصة",
+          "feed_in": "تعرفة التغذية الشمسية",
+          "feed_in_year": "سنة التشغيل",
+          "feed_in_month": "شهر التشغيل",
+          "feed_in_kwp": "القدرة القصوى (kWp)",
+          "feed_in_plant_type": "نوع التركيب",
+          "feed_in_value_type": "نموذج التعويض",
+          "feed_in_mode": "وضع التغذية",
+          "feed_in_basis": "أساس التعويض",
+          "feed_in_production": "الإنتاج السنوي (kWh)",
+          "feed_in_price": "سعر التغذية",
+          "feed_in_tariff_id": "تعرفة التغذية",
+          "feed_in_grid_id": "فترة تعرفة التغذية",
+          "zipcode": "الرمز البريدي"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "رمز API"
         }
+      },
+      "custom_off_peak": {
+        "title": "ساعات خارج الذروة المخصصة",
+        "description": "أدخل فترات خارج الذروة. الفترة 1 مطلوبة، والفترتان 2 و3 اختياريتان.",
+        "data": {
+          "off_peak_start_1": "الفترة 1 — البداية",
+          "off_peak_end_1": "الفترة 1 — النهاية",
+          "off_peak_start_2": "الفترة 2 — البداية (اختياري)",
+          "off_peak_end_2": "الفترة 2 — النهاية (اختياري)",
+          "off_peak_start_3": "الفترة 3 — البداية (اختياري)",
+          "off_peak_end_3": "الفترة 3 — النهاية (اختياري)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "يرجى إدخال قيمة بين 1 و 24.",
       "qualification_error": "الخيار المحدد غير متاح. يرجى تجربة خيار آخر.",
       "question_error": "{question_error}",
-      "invalid_answer": "لم يتم قبول هذه الإجابة. يرجى التحقق منها والمحاولة مرة أخرى."
+      "invalid_answer": "لم يتم قبول هذه الإجابة. يرجى التحقق منها والمحاولة مرة أخرى.",
+      "incomplete_off_peak_range": "يجب إدخال وقتي البداية والنهاية لكل فترة خارج الذروة.",
+      "rate_limited": "طلبات كثيرة جدًا إلى Selectra API. انتظر بضع دقائق ثم حاول مرة أخرى."
     },
     "abort": {
       "api_error": "حدث خطأ أثناء الاتصال بواجهة Selectra API.",
       "no_questions": "لم يتم استلام أسئلة التأهيل من واجهة API.",
       "reconfigure_successful": "تم تحديث الإعدادات بنجاح.",
       "feed_in_not_available": "تعريفات التغذية غير متاحة بعد لبلدك أو لرمزك، لذا لا يوجد ما يمكن تغييره. يبقى الإعداد كما كان.",
-      "reauth_successful": "تم حفظ رمز API الجديد."
+      "reauth_successful": "تم حفظ رمز API الجديد.",
+      "rate_limited": "طلبات كثيرة جدًا إلى Selectra API. انتظر وحاول لاحقًا."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "ساعات السعر السالب غدًا"
+      },
+      "feed_in_price": {
+        "name": "سعر التغذية"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "افتح الإعدادات ← الأجهزة والخدمات ← Selectra، واختر ⋮ بجانب {title}، ثم إعادة التهيئة."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "لم يعد رمز API يعمل. أدخل رمزًا جديدًا في صفحة تكامل Selectra."
+    },
+    "rate_limited": {
+      "message": "طلبات كثيرة جدًا إلى Selectra API. سيُعاد المحاولة تلقائيًا."
+    },
+    "server_error": {
+      "message": "Selectra API غير متاح حاليًا (الخطأ {status}). سيُعاد المحاولة تلقائيًا."
+    },
+    "api_error": {
+      "message": "تعذّر على Selectra API الرد: {error}"
+    },
+    "processing_error": {
+      "message": "تعذّرت قراءة رد Selectra API: {error}"
     }
   }
 }

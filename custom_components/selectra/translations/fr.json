@@ -239,5 +239,22 @@
         }
       }
     }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Votre clé API ne fonctionne plus. Saisissez-en une nouvelle sur la page de l'intégration Selectra."
+    },
+    "rate_limited": {
+      "message": "Trop de requêtes vers l'API Selectra. Une nouvelle tentative aura lieu automatiquement."
+    },
+    "server_error": {
+      "message": "L'API Selectra est momentanément indisponible (erreur {status}). Une nouvelle tentative aura lieu automatiquement."
+    },
+    "api_error": {
+      "message": "L'API Selectra n'a pas pu répondre : {error}"
+    },
+    "processing_error": {
+      "message": "La réponse de l'API Selectra n'a pas pu être lue : {error}"
+    }
   }
 }

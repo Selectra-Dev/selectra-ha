@@ -28,7 +28,21 @@
           "option_id": "Opção tarifária",
           "province_id": "Distrito / Região",
           "off_peak_hours_id": "Horas de vazio",
-          "power_id": "Potência contratada"
+          "power_id": "Potência contratada",
+          "custom_off_peak_hours": "Horas de vazio personalizadas",
+          "feed_in": "Tarifa de injeção solar",
+          "feed_in_year": "Ano de entrada em funcionamento",
+          "feed_in_month": "Mês de entrada em funcionamento",
+          "feed_in_kwp": "Potência de pico (kWp)",
+          "feed_in_plant_type": "Tipo de instalação",
+          "feed_in_value_type": "Modelo de remuneração",
+          "feed_in_mode": "Modo de injeção",
+          "feed_in_basis": "Base da remuneração",
+          "feed_in_production": "Produção anual (kWh)",
+          "feed_in_price": "Preço de injeção",
+          "feed_in_tariff_id": "Tarifa de injeção",
+          "feed_in_grid_id": "Período da tarifa de injeção",
+          "zipcode": "Código postal"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "Token API"
         }
+      },
+      "custom_off_peak": {
+        "title": "Horas de vazio personalizadas",
+        "description": "Introduza os seus períodos de vazio. O período 1 é obrigatório; os períodos 2 e 3 são opcionais.",
+        "data": {
+          "off_peak_start_1": "Período 1 — início",
+          "off_peak_end_1": "Período 1 — fim",
+          "off_peak_start_2": "Período 2 — início (opcional)",
+          "off_peak_end_2": "Período 2 — fim (opcional)",
+          "off_peak_start_3": "Período 3 — início (opcional)",
+          "off_peak_end_3": "Período 3 — fim (opcional)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Introduza um valor entre 1 e 24.",
       "qualification_error": "A opção selecionada não está disponível. Por favor, tente outra seleção.",
       "question_error": "{question_error}",
-      "invalid_answer": "Esta resposta não foi aceite. Verifique-a e tente novamente."
+      "invalid_answer": "Esta resposta não foi aceite. Verifique-a e tente novamente.",
+      "incomplete_off_peak_range": "Cada período de vazio precisa de uma hora de início e de fim.",
+      "rate_limited": "Demasiados pedidos à API da Selectra. Aguarde alguns minutos e tente novamente."
     },
     "abort": {
       "api_error": "Ocorreu um erro ao comunicar com a API Selectra.",
       "no_questions": "Nenhuma questão de qualificação recebida da API.",
       "reconfigure_successful": "Configuração atualizada com sucesso.",
       "feed_in_not_available": "As tarifas de injeção ainda não estão disponíveis para o seu país ou token, por isso não há nada a alterar. A configuração fica como estava.",
-      "reauth_successful": "O seu novo token de API foi guardado."
+      "reauth_successful": "O seu novo token de API foi guardado.",
+      "rate_limited": "Demasiados pedidos à API da Selectra. Aguarde e tente mais tarde."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Horas com preço negativo amanhã"
+      },
+      "feed_in_price": {
+        "name": "Preço de injeção"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Abra Definições → Dispositivos e serviços → Selectra, escolha ⋮ ao lado de {title} e depois Reconfigurar."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "O seu token de API deixou de funcionar. Introduza um novo na página da integração Selectra."
+    },
+    "rate_limited": {
+      "message": "Demasiados pedidos à API da Selectra. Vai tentar novamente sozinho."
+    },
+    "server_error": {
+      "message": "A API da Selectra está indisponível de momento (erro {status}). Vai tentar novamente sozinho."
+    },
+    "api_error": {
+      "message": "A API da Selectra não conseguiu responder: {error}"
+    },
+    "processing_error": {
+      "message": "Não foi possível ler a resposta da API da Selectra: {error}"
     }
   }
 }

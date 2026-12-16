@@ -28,7 +28,21 @@
           "option_id": "Opzione tariffaria",
           "province_id": "Provincia / Zona",
           "off_peak_hours_id": "Ore fuori punta",
-          "power_id": "Potenza sottoscritta"
+          "power_id": "Potenza sottoscritta",
+          "custom_off_peak_hours": "Fasce fuori punta personalizzate",
+          "feed_in": "Tariffa di immissione fotovoltaica",
+          "feed_in_year": "Anno di entrata in esercizio",
+          "feed_in_month": "Mese di entrata in esercizio",
+          "feed_in_kwp": "Potenza di picco (kWp)",
+          "feed_in_plant_type": "Tipo di impianto",
+          "feed_in_value_type": "Modello di remunerazione",
+          "feed_in_mode": "Modalità di immissione",
+          "feed_in_basis": "Base della remunerazione",
+          "feed_in_production": "Produzione annua (kWh)",
+          "feed_in_price": "Prezzo di immissione",
+          "feed_in_tariff_id": "Tariffa di immissione",
+          "feed_in_grid_id": "Periodo della tariffa di immissione",
+          "zipcode": "CAP"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "Token API"
         }
+      },
+      "custom_off_peak": {
+        "title": "Fasce fuori punta personalizzate",
+        "description": "Inserisci le tue fasce fuori punta. La fascia 1 è obbligatoria, le fasce 2 e 3 sono facoltative.",
+        "data": {
+          "off_peak_start_1": "Fascia 1 — inizio",
+          "off_peak_end_1": "Fascia 1 — fine",
+          "off_peak_start_2": "Fascia 2 — inizio (facoltativo)",
+          "off_peak_end_2": "Fascia 2 — fine (facoltativo)",
+          "off_peak_start_3": "Fascia 3 — inizio (facoltativo)",
+          "off_peak_end_3": "Fascia 3 — fine (facoltativo)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Inserisci un valore compreso tra 1 e 24.",
       "qualification_error": "L'opzione selezionata non è disponibile. Prova con un'altra selezione.",
       "question_error": "{question_error}",
-      "invalid_answer": "Questa risposta non è stata accettata. Controllala e riprova."
+      "invalid_answer": "Questa risposta non è stata accettata. Controllala e riprova.",
+      "incomplete_off_peak_range": "Ogni fascia fuori punta richiede un orario di inizio e uno di fine.",
+      "rate_limited": "Troppe richieste all'API Selectra. Attendi qualche minuto e riprova."
     },
     "abort": {
       "api_error": "Si è verificato un errore durante la comunicazione con l'API Selectra.",
       "no_questions": "Nessuna domanda di qualificazione ricevuta dall'API.",
       "reconfigure_successful": "Configurazione aggiornata con successo.",
       "feed_in_not_available": "Le tariffe di immissione non sono ancora disponibili per il tuo paese o il tuo token, quindi non c'è nulla da cambiare. La configurazione resta invariata.",
-      "reauth_successful": "Il nuovo token API è stato salvato."
+      "reauth_successful": "Il nuovo token API è stato salvato.",
+      "rate_limited": "Troppe richieste all'API Selectra. Attendi e riprova più tardi."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Ore a prezzo negativo domani"
+      },
+      "feed_in_price": {
+        "name": "Prezzo di immissione"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Apri Impostazioni → Dispositivi e servizi → Selectra, scegli ⋮ accanto a {title}, poi Riconfigura."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Il token API non funziona più. Inseriscine uno nuovo nella pagina dell'integrazione Selectra."
+    },
+    "rate_limited": {
+      "message": "Troppe richieste all'API Selectra. Riproverà automaticamente."
+    },
+    "server_error": {
+      "message": "L'API Selectra non è disponibile al momento (errore {status}). Riproverà automaticamente."
+    },
+    "api_error": {
+      "message": "L'API Selectra non ha potuto rispondere: {error}"
+    },
+    "processing_error": {
+      "message": "Impossibile leggere la risposta dell'API Selectra: {error}"
     }
   }
 }

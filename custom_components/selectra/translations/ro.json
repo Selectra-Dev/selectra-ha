@@ -28,7 +28,21 @@
           "option_id": "Opțiune tarifară",
           "province_id": "Județ / Regiune",
           "off_peak_hours_id": "Ore de vârf redus",
-          "power_id": "Putere contractată"
+          "power_id": "Putere contractată",
+          "custom_off_peak_hours": "Ore de gol personalizate",
+          "feed_in": "Tarif pentru energia solară livrată",
+          "feed_in_year": "Anul punerii în funcțiune",
+          "feed_in_month": "Luna punerii în funcțiune",
+          "feed_in_kwp": "Putere de vârf (kWp)",
+          "feed_in_plant_type": "Tipul instalației",
+          "feed_in_value_type": "Model de compensare",
+          "feed_in_mode": "Mod de livrare",
+          "feed_in_basis": "Baza compensării",
+          "feed_in_production": "Producție anuală (kWh)",
+          "feed_in_price": "Preț pentru energia livrată",
+          "feed_in_tariff_id": "Tarif pentru energia livrată",
+          "feed_in_grid_id": "Perioada tarifului pentru energia livrată",
+          "zipcode": "Cod poștal"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "Token API"
         }
+      },
+      "custom_off_peak": {
+        "title": "Ore de gol personalizate",
+        "description": "Introduceți intervalele de gol. Intervalul 1 este obligatoriu, intervalele 2 și 3 sunt opționale.",
+        "data": {
+          "off_peak_start_1": "Interval 1 — început",
+          "off_peak_end_1": "Interval 1 — sfârșit",
+          "off_peak_start_2": "Interval 2 — început (opțional)",
+          "off_peak_end_2": "Interval 2 — sfârșit (opțional)",
+          "off_peak_start_3": "Interval 3 — început (opțional)",
+          "off_peak_end_3": "Interval 3 — sfârșit (opțional)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Introduceți o valoare între 1 și 24.",
       "qualification_error": "Opțiunea selectată nu este disponibilă. Vă rugăm să încercați altă selecție.",
       "question_error": "{question_error}",
-      "invalid_answer": "Acest răspuns nu a fost acceptat. Verificați-l și încercați din nou."
+      "invalid_answer": "Acest răspuns nu a fost acceptat. Verificați-l și încercați din nou.",
+      "incomplete_off_peak_range": "Fiecare interval de gol trebuie să aibă oră de început și de sfârșit.",
+      "rate_limited": "Prea multe cereri către Selectra API. Așteptați câteva minute și încercați din nou."
     },
     "abort": {
       "api_error": "A apărut o eroare la comunicarea cu API-ul Selectra.",
       "no_questions": "Nu s-au primit întrebări de calificare de la API.",
       "reconfigure_successful": "Configurația a fost actualizată cu succes.",
       "feed_in_not_available": "Tarifele pentru energia livrată în rețea nu sunt încă disponibile pentru țara sau tokenul dvs., deci nu este nimic de schimbat. Configurarea rămâne neschimbată.",
-      "reauth_successful": "Noul token API a fost salvat."
+      "reauth_successful": "Noul token API a fost salvat.",
+      "rate_limited": "Prea multe cereri către Selectra API. Așteptați și încercați mai târziu."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Ore cu preț negativ mâine"
+      },
+      "feed_in_price": {
+        "name": "Preț pentru energia livrată"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Deschideți Setări → Dispozitive și servicii → Selectra, alegeți ⋮ lângă {title}, apoi Reconfigurare."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Tokenul API nu mai funcționează. Introduceți unul nou pe pagina integrării Selectra."
+    },
+    "rate_limited": {
+      "message": "Prea multe cereri către Selectra API. Se va reîncerca automat."
+    },
+    "server_error": {
+      "message": "Selectra API nu este disponibil momentan (eroarea {status}). Se va reîncerca automat."
+    },
+    "api_error": {
+      "message": "Selectra API nu a putut răspunde: {error}"
+    },
+    "processing_error": {
+      "message": "Răspunsul Selectra API nu a putut fi citit: {error}"
     }
   }
 }

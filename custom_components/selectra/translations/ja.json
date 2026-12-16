@@ -239,5 +239,22 @@
         }
       }
     }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "API トークンが使えなくなりました。Selectra 統合のページで新しいトークンを入力してください。"
+    },
+    "rate_limited": {
+      "message": "Selectra API へのリクエストが多すぎます。自動的に再試行します。"
+    },
+    "server_error": {
+      "message": "Selectra API は現在利用できません (エラー {status})。自動的に再試行します。"
+    },
+    "api_error": {
+      "message": "Selectra API が応答できませんでした: {error}"
+    },
+    "processing_error": {
+      "message": "Selectra API の応答を読み取れませんでした: {error}"
+    }
   }
 }

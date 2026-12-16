@@ -28,7 +28,21 @@
           "option_id": "요금 옵션",
           "province_id": "시/도 / 지역",
           "off_peak_hours_id": "비첨두 시간대",
-          "power_id": "계약 전력"
+          "power_id": "계약 전력",
+          "custom_off_peak_hours": "사용자 지정 경부하 시간",
+          "feed_in": "태양광 판매 요금",
+          "feed_in_year": "가동 연도",
+          "feed_in_month": "가동 월",
+          "feed_in_kwp": "최대 출력 (kWp)",
+          "feed_in_plant_type": "설비 유형",
+          "feed_in_value_type": "보상 방식",
+          "feed_in_mode": "판매 방식",
+          "feed_in_basis": "보상 기준",
+          "feed_in_production": "연간 발전량 (kWh)",
+          "feed_in_price": "판매 단가",
+          "feed_in_tariff_id": "판매 요금제",
+          "feed_in_grid_id": "판매 요금 기간",
+          "zipcode": "우편번호"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "API 토큰"
         }
+      },
+      "custom_off_peak": {
+        "title": "사용자 지정 경부하 시간",
+        "description": "경부하 시간대를 입력하세요. 시간대 1은 필수이며 2와 3은 선택입니다.",
+        "data": {
+          "off_peak_start_1": "시간대 1 — 시작",
+          "off_peak_end_1": "시간대 1 — 종료",
+          "off_peak_start_2": "시간대 2 — 시작 (선택)",
+          "off_peak_end_2": "시간대 2 — 종료 (선택)",
+          "off_peak_start_3": "시간대 3 — 시작 (선택)",
+          "off_peak_end_3": "시간대 3 — 종료 (선택)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "1에서 24 사이의 값을 입력하세요.",
       "qualification_error": "선택한 옵션을 사용할 수 없습니다. 다른 선택을 시도해 주세요.",
       "question_error": "{question_error}",
-      "invalid_answer": "이 답변은 수락되지 않았습니다. 확인한 후 다시 시도해 주세요."
+      "invalid_answer": "이 답변은 수락되지 않았습니다. 확인한 후 다시 시도해 주세요.",
+      "incomplete_off_peak_range": "각 경부하 시간대에는 시작 시간과 종료 시간이 모두 필요합니다.",
+      "rate_limited": "Selectra API 요청이 너무 많습니다. 몇 분 후 다시 시도하세요."
     },
     "abort": {
       "api_error": "Selectra API와 통신 중 오류가 발생했습니다.",
       "no_questions": "API에서 자격 확인 질문을 받지 못했습니다.",
       "reconfigure_successful": "설정이 성공적으로 업데이트되었습니다.",
       "feed_in_not_available": "해당 국가 또는 토큰에서는 아직 잉여 전력 판매 요금을 사용할 수 없어 바꿀 항목이 없습니다. 설정은 그대로 유지됩니다.",
-      "reauth_successful": "새 API 토큰이 저장되었습니다."
+      "reauth_successful": "새 API 토큰이 저장되었습니다.",
+      "rate_limited": "Selectra API 요청이 너무 많습니다. 잠시 후 다시 시도하세요."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "내일 마이너스 가격 시간"
+      },
+      "feed_in_price": {
+        "name": "판매 단가"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "설정 → 기기 및 서비스 → Selectra를 열고 {title} 옆의 ⋮에서 재구성을 선택하세요."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "API 토큰이 더 이상 작동하지 않습니다. Selectra 통합 페이지에서 새 토큰을 입력하세요."
+    },
+    "rate_limited": {
+      "message": "Selectra API 요청이 너무 많습니다. 자동으로 다시 시도합니다."
+    },
+    "server_error": {
+      "message": "Selectra API를 지금 사용할 수 없습니다 (오류 {status}). 자동으로 다시 시도합니다."
+    },
+    "api_error": {
+      "message": "Selectra API가 응답하지 못했습니다: {error}"
+    },
+    "processing_error": {
+      "message": "Selectra API 응답을 읽을 수 없습니다: {error}"
     }
   }
 }

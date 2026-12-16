@@ -28,7 +28,21 @@
           "option_id": "Tarifna opcija",
           "province_id": "Županija / Regija",
           "off_peak_hours_id": "Izvanvršni sati",
-          "power_id": "Ugovorena snaga"
+          "power_id": "Ugovorena snaga",
+          "custom_off_peak_hours": "Vlastiti sati niže tarife",
+          "feed_in": "Otkupna tarifa za solarnu energiju",
+          "feed_in_year": "Godina puštanja u rad",
+          "feed_in_month": "Mjesec puštanja u rad",
+          "feed_in_kwp": "Vršna snaga (kWp)",
+          "feed_in_plant_type": "Vrsta postrojenja",
+          "feed_in_value_type": "Model naknade",
+          "feed_in_mode": "Način predaje",
+          "feed_in_basis": "Osnova naknade",
+          "feed_in_production": "Godišnja proizvodnja (kWh)",
+          "feed_in_price": "Otkupna cijena",
+          "feed_in_tariff_id": "Otkupna tarifa",
+          "feed_in_grid_id": "Razdoblje otkupne tarife",
+          "zipcode": "Poštanski broj"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "API token"
         }
+      },
+      "custom_off_peak": {
+        "title": "Vlastiti sati niže tarife",
+        "description": "Unesite razdoblja niže tarife. Razdoblje 1 je obavezno, razdoblja 2 i 3 su neobavezna.",
+        "data": {
+          "off_peak_start_1": "Razdoblje 1 — početak",
+          "off_peak_end_1": "Razdoblje 1 — kraj",
+          "off_peak_start_2": "Razdoblje 2 — početak (neobavezno)",
+          "off_peak_end_2": "Razdoblje 2 — kraj (neobavezno)",
+          "off_peak_start_3": "Razdoblje 3 — početak (neobavezno)",
+          "off_peak_end_3": "Razdoblje 3 — kraj (neobavezno)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Unesite vrijednost između 1 i 24.",
       "qualification_error": "Odabrana opcija nije dostupna. Molimo pokušajte s drugim odabirom.",
       "question_error": "{question_error}",
-      "invalid_answer": "Ovaj odgovor nije prihvaćen. Provjerite ga i pokušajte ponovno."
+      "invalid_answer": "Ovaj odgovor nije prihvaćen. Provjerite ga i pokušajte ponovno.",
+      "incomplete_off_peak_range": "Svako razdoblje niže tarife mora imati vrijeme početka i kraja.",
+      "rate_limited": "Previše zahtjeva prema Selectra API-ju. Pričekajte nekoliko minuta i pokušajte ponovno."
     },
     "abort": {
       "api_error": "Došlo je do pogreške pri komunikaciji sa Selectra API-jem.",
       "no_questions": "Nisu primljena pitanja za kvalifikaciju od API-ja.",
       "reconfigure_successful": "Konfiguracija je uspješno ažurirana.",
       "feed_in_not_available": "Tarife za predanu energiju još nisu dostupne za vašu državu ili token, pa nema što promijeniti. Postavke ostaju kakve su bile.",
-      "reauth_successful": "Vaš novi API token je spremljen."
+      "reauth_successful": "Vaš novi API token je spremljen.",
+      "rate_limited": "Previše zahtjeva prema Selectra API-ju. Pričekajte i pokušajte kasnije."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Sati s negativnom cijenom sutra"
+      },
+      "feed_in_price": {
+        "name": "Otkupna cijena"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Otvorite Postavke → Uređaji i usluge → Selectra, odaberite ⋮ pored {title}, zatim Ponovna konfiguracija."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Vaš API token više ne radi. Unesite novi na stranici integracije Selectra."
+    },
+    "rate_limited": {
+      "message": "Previše zahtjeva prema Selectra API-ju. Ponovni pokušaj slijedi automatski."
+    },
+    "server_error": {
+      "message": "Selectra API trenutačno nije dostupan (pogreška {status}). Ponovni pokušaj slijedi automatski."
+    },
+    "api_error": {
+      "message": "Selectra API nije mogao odgovoriti: {error}"
+    },
+    "processing_error": {
+      "message": "Odgovor Selectra API-ja nije moguće pročitati: {error}"
     }
   }
 }

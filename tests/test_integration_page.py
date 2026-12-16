@@ -6,10 +6,14 @@ something goes wrong, and what they attach to a GitHub issue.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+import re
 from typing import Any
 from unittest.mock import AsyncMock, patch
 
 from homeassistant.components.repairs import repairs_flow_manager
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
@@ -19,7 +23,9 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.selectra import repairs
 from custom_components.selectra.api import (
     SelectraAuthError,
+    SelectraRateLimitError,
     SelectraRequalificationError,
+    SelectraServerError,
 )
 from custom_components.selectra.const import (
     CONF_CATEGORY,
@@ -219,3 +225,61 @@ async def test_diagnostics_leave_out_the_token_and_the_address(
     assert result["coordinator"]["last_update_success"] is True
     assert result["data"]["prices"][0]["price"] == 0.2516
     assert "secret-token" not in repr(result)
+
+
+# --- Errors in the user's language -------------------------------------------
+
+
+async def test_a_token_that_stops_working_shows_a_translated_reason(
+    hass: HomeAssistant, flat_details, prices_without_feed_in
+) -> None:
+    """The integration page tells why in the user's language, not in raw English."""
+    entry = _entry(hass, "EDF - Tempo", "token")
+    client = _client(flat_details, prices_without_feed_in)
+    client.get_prices = AsyncMock(side_effect=SelectraAuthError("401", status=401))
+    await _setup_all(hass, client)
+
+    assert entry.state is ConfigEntryState.SETUP_ERROR
+    assert entry.error_reason_translation_key == "auth_failed"
+    # And Home Assistant asks for the new token.
+    assert [
+        flow
+        for flow in hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+        if flow["context"]["source"] == "reauth"
+    ]
+
+
+async def test_update_failures_carry_a_translated_reason(
+    hass: HomeAssistant, flat_details, prices_without_feed_in
+) -> None:
+    """Too many requests and an API outage are told in the user's language.
+
+    Home Assistant 2026.3 and later show this reason on the integration page
+    while it retries; earlier versions show a generic "retrying".
+    """
+    entry = _entry(hass, "EDF - Tempo", "token")
+    client = _client(flat_details, prices_without_feed_in)
+    await _setup_all(hass, client)
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+
+    cases = [
+        (SelectraRateLimitError("429", status=429, retry_after=60), "rate_limited", None),
+        (SelectraServerError("503", status=503), "server_error", {"status": "503"}),
+    ]
+    for error, key, placeholders in cases:
+        client.get_prices = AsyncMock(side_effect=error)
+        with patch.object(coordinator, "_cached_prices", return_value=None):
+            await coordinator.async_refresh()
+        assert coordinator.last_exception.translation_domain == DOMAIN
+        assert coordinator.last_exception.translation_key == key
+        assert coordinator.last_exception.translation_placeholders == placeholders
+
+
+def test_every_error_has_a_message_in_every_language() -> None:
+    """A key raised without a text would show nothing at all."""
+    root = Path(__file__).parent.parent / "custom_components" / "selectra"
+    raised = set(re.findall(r'_failed\("(\w+)"', (root / "coordinator.py").read_text(encoding="utf-8")))
+    raised.add("auth_failed")
+    for path in [root / "strings.json", *sorted((root / "translations").glob("*.json"))]:
+        messages = json.loads(path.read_text(encoding="utf-8"))["exceptions"]
+        assert raised <= set(messages), path.name

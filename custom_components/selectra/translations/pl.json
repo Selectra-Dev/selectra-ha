@@ -28,7 +28,21 @@
           "option_id": "Opcja taryfowa",
           "province_id": "Województwo / Region",
           "off_peak_hours_id": "Godziny pozaszczytowe",
-          "power_id": "Moc umowna"
+          "power_id": "Moc umowna",
+          "custom_off_peak_hours": "Własne godziny pozaszczytowe",
+          "feed_in": "Taryfa za oddawanie energii z fotowoltaiki",
+          "feed_in_year": "Rok uruchomienia",
+          "feed_in_month": "Miesiąc uruchomienia",
+          "feed_in_kwp": "Moc szczytowa (kWp)",
+          "feed_in_plant_type": "Rodzaj instalacji",
+          "feed_in_value_type": "Model rozliczenia",
+          "feed_in_mode": "Tryb oddawania",
+          "feed_in_basis": "Podstawa rozliczenia",
+          "feed_in_production": "Roczna produkcja (kWh)",
+          "feed_in_price": "Cena oddawanej energii",
+          "feed_in_tariff_id": "Taryfa za oddawanie energii",
+          "feed_in_grid_id": "Okres taryfy za oddawanie energii",
+          "zipcode": "Kod pocztowy"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "Token API"
         }
+      },
+      "custom_off_peak": {
+        "title": "Własne godziny pozaszczytowe",
+        "description": "Wpisz swoje przedziały pozaszczytowe. Przedział 1 jest wymagany, przedziały 2 i 3 są opcjonalne.",
+        "data": {
+          "off_peak_start_1": "Przedział 1 — początek",
+          "off_peak_end_1": "Przedział 1 — koniec",
+          "off_peak_start_2": "Przedział 2 — początek (opcjonalnie)",
+          "off_peak_end_2": "Przedział 2 — koniec (opcjonalnie)",
+          "off_peak_start_3": "Przedział 3 — początek (opcjonalnie)",
+          "off_peak_end_3": "Przedział 3 — koniec (opcjonalnie)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Wprowadź wartość od 1 do 24.",
       "qualification_error": "Wybrana opcja nie jest dostępna. Spróbuj innego wyboru.",
       "question_error": "{question_error}",
-      "invalid_answer": "Ta odpowiedź nie została zaakceptowana. Sprawdź ją i spróbuj ponownie."
+      "invalid_answer": "Ta odpowiedź nie została zaakceptowana. Sprawdź ją i spróbuj ponownie.",
+      "incomplete_off_peak_range": "Każdy przedział pozaszczytowy musi mieć godzinę początku i końca.",
+      "rate_limited": "Zbyt wiele zapytań do Selectra API. Poczekaj kilka minut i spróbuj ponownie."
     },
     "abort": {
       "api_error": "Wystąpił błąd podczas komunikacji z API Selectra.",
       "no_questions": "Nie otrzymano pytań kwalifikacyjnych z API.",
       "reconfigure_successful": "Konfiguracja została pomyślnie zaktualizowana.",
       "feed_in_not_available": "Taryfy za oddawaną energię nie są jeszcze dostępne dla Twojego kraju lub tokenu, więc nie ma nic do zmiany. Konfiguracja pozostaje bez zmian.",
-      "reauth_successful": "Nowy token API został zapisany."
+      "reauth_successful": "Nowy token API został zapisany.",
+      "rate_limited": "Zbyt wiele zapytań do Selectra API. Poczekaj i spróbuj później."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Godziny z ujemną ceną jutro"
+      },
+      "feed_in_price": {
+        "name": "Cena oddawanej energii"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Otwórz Ustawienia → Urządzenia i usługi → Selectra, wybierz ⋮ obok {title}, a potem Ponowna konfiguracja."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Twój token API przestał działać. Wpisz nowy na stronie integracji Selectra."
+    },
+    "rate_limited": {
+      "message": "Zbyt wiele zapytań do Selectra API. Nastąpi automatyczna ponowna próba."
+    },
+    "server_error": {
+      "message": "Selectra API jest chwilowo niedostępne (błąd {status}). Nastąpi automatyczna ponowna próba."
+    },
+    "api_error": {
+      "message": "Selectra API nie mogło odpowiedzieć: {error}"
+    },
+    "processing_error": {
+      "message": "Nie udało się odczytać odpowiedzi Selectra API: {error}"
     }
   }
 }

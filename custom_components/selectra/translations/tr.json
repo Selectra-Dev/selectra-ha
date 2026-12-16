@@ -28,7 +28,21 @@
           "option_id": "Tarife seçeneği",
           "province_id": "İl / Bölge",
           "off_peak_hours_id": "Gece saatleri",
-          "power_id": "Sözleşme gücü"
+          "power_id": "Sözleşme gücü",
+          "custom_off_peak_hours": "Özel düşük tarife saatleri",
+          "feed_in": "Güneş enerjisi satış tarifesi",
+          "feed_in_year": "Devreye alma yılı",
+          "feed_in_month": "Devreye alma ayı",
+          "feed_in_kwp": "Tepe gücü (kWp)",
+          "feed_in_plant_type": "Tesis türü",
+          "feed_in_value_type": "Bedel modeli",
+          "feed_in_mode": "Satış şekli",
+          "feed_in_basis": "Bedel esası",
+          "feed_in_production": "Yıllık üretim (kWh)",
+          "feed_in_price": "Satış fiyatı",
+          "feed_in_tariff_id": "Satış tarifesi",
+          "feed_in_grid_id": "Satış tarifesi dönemi",
+          "zipcode": "Posta kodu"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "API Anahtarı"
         }
+      },
+      "custom_off_peak": {
+        "title": "Özel düşük tarife saatleri",
+        "description": "Düşük tarife saat aralıklarınızı girin. 1. aralık zorunlu, 2. ve 3. aralıklar isteğe bağlıdır.",
+        "data": {
+          "off_peak_start_1": "Aralık 1 — başlangıç",
+          "off_peak_end_1": "Aralık 1 — bitiş",
+          "off_peak_start_2": "Aralık 2 — başlangıç (isteğe bağlı)",
+          "off_peak_end_2": "Aralık 2 — bitiş (isteğe bağlı)",
+          "off_peak_start_3": "Aralık 3 — başlangıç (isteğe bağlı)",
+          "off_peak_end_3": "Aralık 3 — bitiş (isteğe bağlı)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Lütfen 1 ile 24 arasında bir değer girin.",
       "qualification_error": "Seçilen seçenek mevcut değil. Lütfen farklı bir seçim deneyin.",
       "question_error": "{question_error}",
-      "invalid_answer": "Bu yanıt kabul edilmedi. Lütfen kontrol edip tekrar deneyin."
+      "invalid_answer": "Bu yanıt kabul edilmedi. Lütfen kontrol edip tekrar deneyin.",
+      "incomplete_off_peak_range": "Her düşük tarife aralığı için başlangıç ve bitiş saati girilmelidir.",
+      "rate_limited": "Selectra API'ye çok fazla istek gönderildi. Birkaç dakika bekleyip yeniden deneyin."
     },
     "abort": {
       "api_error": "Selectra API ile iletişim sırasında bir hata oluştu.",
       "no_questions": "API'den yeterlilik sorusu alınamadı.",
       "reconfigure_successful": "Yapılandırma başarıyla güncellendi.",
       "feed_in_not_available": "Şebekeye satış tarifeleri ülkeniz veya anahtarınız için henüz mevcut değil, bu yüzden değiştirilecek bir şey yok. Kurulumunuz olduğu gibi kalır.",
-      "reauth_successful": "Yeni API anahtarınız kaydedildi."
+      "reauth_successful": "Yeni API anahtarınız kaydedildi.",
+      "rate_limited": "Selectra API'ye çok fazla istek gönderildi. Bekleyip daha sonra yeniden deneyin."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Yarın negatif fiyatlı saatler"
+      },
+      "feed_in_price": {
+        "name": "Satış fiyatı"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Ayarlar → Cihazlar ve hizmetler → Selectra'yı açın, {title} yanındaki ⋮ simgesini, ardından Yeniden yapılandır'ı seçin."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "API anahtarınız artık çalışmıyor. Selectra entegrasyon sayfasında yenisini girin."
+    },
+    "rate_limited": {
+      "message": "Selectra API'ye çok fazla istek gönderildi. Kendiliğinden yeniden denenecek."
+    },
+    "server_error": {
+      "message": "Selectra API şu anda kullanılamıyor (hata {status}). Kendiliğinden yeniden denenecek."
+    },
+    "api_error": {
+      "message": "Selectra API yanıt veremedi: {error}"
+    },
+    "processing_error": {
+      "message": "Selectra API'nin yanıtı okunamadı: {error}"
     }
   }
 }

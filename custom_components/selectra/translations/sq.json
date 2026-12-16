@@ -28,7 +28,21 @@
           "option_id": "Opsioni i tarifës",
           "province_id": "Rajoni / Zona",
           "off_peak_hours_id": "Orët jashtë pikut",
-          "power_id": "Fuqia e kontraktuar"
+          "power_id": "Fuqia e kontraktuar",
+          "custom_off_peak_hours": "Orë jashtë pikut të personalizuara",
+          "feed_in": "Tarifa e shitjes së energjisë diellore",
+          "feed_in_year": "Viti i vënies në punë",
+          "feed_in_month": "Muaji i vënies në punë",
+          "feed_in_kwp": "Fuqia maksimale (kWp)",
+          "feed_in_plant_type": "Lloji i instalimit",
+          "feed_in_value_type": "Modeli i kompensimit",
+          "feed_in_mode": "Mënyra e shitjes",
+          "feed_in_basis": "Baza e kompensimit",
+          "feed_in_production": "Prodhimi vjetor (kWh)",
+          "feed_in_price": "Çmimi i shitjes",
+          "feed_in_tariff_id": "Tarifa e shitjes",
+          "feed_in_grid_id": "Periudha e tarifës së shitjes",
+          "zipcode": "Kodi postar"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "Tokeni API"
         }
+      },
+      "custom_off_peak": {
+        "title": "Orë jashtë pikut të personalizuara",
+        "description": "Vendosni intervalet jashtë pikut. Intervali 1 është i detyrueshëm, intervalet 2 dhe 3 janë opsionale.",
+        "data": {
+          "off_peak_start_1": "Intervali 1 — fillimi",
+          "off_peak_end_1": "Intervali 1 — mbarimi",
+          "off_peak_start_2": "Intervali 2 — fillimi (opsionale)",
+          "off_peak_end_2": "Intervali 2 — mbarimi (opsionale)",
+          "off_peak_start_3": "Intervali 3 — fillimi (opsionale)",
+          "off_peak_end_3": "Intervali 3 — mbarimi (opsionale)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Vendosni një vlerë midis 1 dhe 24.",
       "qualification_error": "Opsioni i zgjedhur nuk është i disponueshëm. Ju lutem provoni një zgjedhje tjetër.",
       "question_error": "{question_error}",
-      "invalid_answer": "Kjo përgjigje nuk u pranua. Ju lutemi kontrollojeni dhe provoni përsëri."
+      "invalid_answer": "Kjo përgjigje nuk u pranua. Ju lutemi kontrollojeni dhe provoni përsëri.",
+      "incomplete_off_peak_range": "Çdo interval jashtë pikut duhet të ketë orë fillimi dhe mbarimi.",
+      "rate_limited": "Shumë kërkesa te Selectra API. Prisni disa minuta dhe provoni sërish."
     },
     "abort": {
       "api_error": "Ndodhi një gabim gjatë komunikimit me API-në e Selectra.",
       "no_questions": "Nuk u morën pyetje kualifikimi nga API.",
       "reconfigure_successful": "Konfigurimi u përditësua me sukses.",
       "feed_in_not_available": "Tarifat për energjinë e dhënë në rrjet nuk janë ende të disponueshme për vendin ose tokenin tuaj, ndaj nuk ka asgjë për të ndryshuar. Konfigurimi mbetet siç ishte.",
-      "reauth_successful": "Tokeni i ri API u ruajt."
+      "reauth_successful": "Tokeni i ri API u ruajt.",
+      "rate_limited": "Shumë kërkesa te Selectra API. Prisni dhe provoni më vonë."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Orë me çmim negativ nesër"
+      },
+      "feed_in_price": {
+        "name": "Çmimi i shitjes"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Hapni Cilësimet → Pajisjet dhe shërbimet → Selectra, zgjidhni ⋮ pranë {title}, pastaj Rikonfiguro."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Tokeni API nuk funksionon më. Vendosni një të ri në faqen e integrimit Selectra."
+    },
+    "rate_limited": {
+      "message": "Shumë kërkesa te Selectra API. Do të provojë sërish vetë."
+    },
+    "server_error": {
+      "message": "Selectra API nuk është i disponueshëm tani (gabimi {status}). Do të provojë sërish vetë."
+    },
+    "api_error": {
+      "message": "Selectra API nuk mundi të përgjigjej: {error}"
+    },
+    "processing_error": {
+      "message": "Përgjigja e Selectra API nuk mund të lexohej: {error}"
     }
   }
 }

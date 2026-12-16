@@ -28,7 +28,21 @@
           "option_id": "Tarifoption",
           "province_id": "Bundesland / Gebiet",
           "off_peak_hours_id": "Schwachlastzeiten",
-          "power_id": "Vertragsleistung"
+          "power_id": "Vertragsleistung",
+          "custom_off_peak_hours": "Eigene Nebenzeiten",
+          "feed_in": "Einspeisevergütung für Solarstrom",
+          "feed_in_year": "Jahr der Inbetriebnahme",
+          "feed_in_month": "Monat der Inbetriebnahme",
+          "feed_in_kwp": "Spitzenleistung (kWp)",
+          "feed_in_plant_type": "Anlagentyp",
+          "feed_in_value_type": "Vergütungsmodell",
+          "feed_in_mode": "Einspeiseart",
+          "feed_in_basis": "Vergütungsgrundlage",
+          "feed_in_production": "Jahresproduktion (kWh)",
+          "feed_in_price": "Einspeisevergütung",
+          "feed_in_tariff_id": "Einspeisetarif",
+          "feed_in_grid_id": "Zeitraum des Einspeisetarifs",
+          "zipcode": "Postleitzahl"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "API-Token"
         }
+      },
+      "custom_off_peak": {
+        "title": "Eigene Nebenzeiten",
+        "description": "Gib deine Nebenzeiten ein. Zeitraum 1 ist Pflicht, Zeiträume 2 und 3 sind optional.",
+        "data": {
+          "off_peak_start_1": "Zeitraum 1 — Beginn",
+          "off_peak_end_1": "Zeitraum 1 — Ende",
+          "off_peak_start_2": "Zeitraum 2 — Beginn (optional)",
+          "off_peak_end_2": "Zeitraum 2 — Ende (optional)",
+          "off_peak_start_3": "Zeitraum 3 — Beginn (optional)",
+          "off_peak_end_3": "Zeitraum 3 — Ende (optional)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Bitte geben Sie einen Wert zwischen 1 und 24 ein.",
       "qualification_error": "Die gewählte Option ist nicht verfügbar. Bitte versuchen Sie eine andere Auswahl.",
       "question_error": "{question_error}",
-      "invalid_answer": "Diese Antwort wurde nicht akzeptiert. Bitte überprüfen Sie sie und versuchen Sie es erneut."
+      "invalid_answer": "Diese Antwort wurde nicht akzeptiert. Bitte überprüfen Sie sie und versuchen Sie es erneut.",
+      "incomplete_off_peak_range": "Für jeden Nebenzeit-Zeitraum müssen Beginn und Ende angegeben werden.",
+      "rate_limited": "Zu viele Anfragen an die Selectra API. Warte ein paar Minuten und versuche es erneut."
     },
     "abort": {
       "api_error": "Bei der Kommunikation mit der Selectra API ist ein Fehler aufgetreten.",
       "no_questions": "Keine Qualifikationsfragen von der API erhalten.",
       "reconfigure_successful": "Konfiguration erfolgreich aktualisiert.",
       "feed_in_not_available": "Einspeisetarife sind für Ihr Land oder Ihren Token noch nicht verfügbar, daher gibt es nichts zu ändern. Ihre Einrichtung bleibt unverändert.",
-      "reauth_successful": "Dein neues API-Token ist gespeichert."
+      "reauth_successful": "Dein neues API-Token ist gespeichert.",
+      "rate_limited": "Zu viele Anfragen an die Selectra API. Warte und versuche es später erneut."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Stunden mit negativem Preis morgen"
+      },
+      "feed_in_price": {
+        "name": "Einspeisevergütung"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Öffne Einstellungen → Geräte & Dienste → Selectra, wähle ⋮ neben {title} und dann Neu konfigurieren."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Dein API-Token funktioniert nicht mehr. Gib auf der Seite der Selectra-Integration ein neues ein."
+    },
+    "rate_limited": {
+      "message": "Zu viele Anfragen an die Selectra API. Es wird automatisch erneut versucht."
+    },
+    "server_error": {
+      "message": "Die Selectra API ist gerade nicht erreichbar (Fehler {status}). Es wird automatisch erneut versucht."
+    },
+    "api_error": {
+      "message": "Die Selectra API konnte nicht antworten: {error}"
+    },
+    "processing_error": {
+      "message": "Die Antwort der Selectra API konnte nicht gelesen werden: {error}"
     }
   }
 }

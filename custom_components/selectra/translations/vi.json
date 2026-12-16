@@ -28,7 +28,21 @@
           "option_id": "Tùy chọn giá",
           "province_id": "Tỉnh / Khu vực",
           "off_peak_hours_id": "Giờ thấp điểm",
-          "power_id": "Công suất đăng ký"
+          "power_id": "Công suất đăng ký",
+          "custom_off_peak_hours": "Giờ thấp điểm tùy chỉnh",
+          "feed_in": "Giá bán điện mặt trời",
+          "feed_in_year": "Năm đưa vào vận hành",
+          "feed_in_month": "Tháng đưa vào vận hành",
+          "feed_in_kwp": "Công suất đỉnh (kWp)",
+          "feed_in_plant_type": "Loại hệ thống",
+          "feed_in_value_type": "Mô hình bù trừ",
+          "feed_in_mode": "Hình thức bán điện",
+          "feed_in_basis": "Cơ sở bù trừ",
+          "feed_in_production": "Sản lượng hằng năm (kWh)",
+          "feed_in_price": "Giá bán điện",
+          "feed_in_tariff_id": "Biểu giá bán điện",
+          "feed_in_grid_id": "Kỳ áp dụng biểu giá bán điện",
+          "zipcode": "Mã bưu chính"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "Mã API"
         }
+      },
+      "custom_off_peak": {
+        "title": "Giờ thấp điểm tùy chỉnh",
+        "description": "Nhập các khung giờ thấp điểm. Khung 1 là bắt buộc, khung 2 và 3 là tùy chọn.",
+        "data": {
+          "off_peak_start_1": "Khung 1 — bắt đầu",
+          "off_peak_end_1": "Khung 1 — kết thúc",
+          "off_peak_start_2": "Khung 2 — bắt đầu (tùy chọn)",
+          "off_peak_end_2": "Khung 2 — kết thúc (tùy chọn)",
+          "off_peak_start_3": "Khung 3 — bắt đầu (tùy chọn)",
+          "off_peak_end_3": "Khung 3 — kết thúc (tùy chọn)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Vui lòng nhập giá trị từ 1 đến 24.",
       "qualification_error": "Tùy chọn đã chọn không khả dụng. Vui lòng thử lựa chọn khác.",
       "question_error": "{question_error}",
-      "invalid_answer": "Câu trả lời này không được chấp nhận. Vui lòng kiểm tra và thử lại."
+      "invalid_answer": "Câu trả lời này không được chấp nhận. Vui lòng kiểm tra và thử lại.",
+      "incomplete_off_peak_range": "Mỗi khung giờ thấp điểm cần có giờ bắt đầu và giờ kết thúc.",
+      "rate_limited": "Quá nhiều yêu cầu tới Selectra API. Hãy đợi vài phút rồi thử lại."
     },
     "abort": {
       "api_error": "Đã xảy ra lỗi khi giao tiếp với API Selectra.",
       "no_questions": "Không nhận được câu hỏi xác nhận từ API.",
       "reconfigure_successful": "Cấu hình đã được cập nhật thành công.",
       "feed_in_not_available": "Giá bán điện lên lưới chưa có cho quốc gia hoặc mã của bạn, nên không có gì để thay đổi. Cài đặt của bạn vẫn giữ nguyên.",
-      "reauth_successful": "Đã lưu mã API mới."
+      "reauth_successful": "Đã lưu mã API mới.",
+      "rate_limited": "Quá nhiều yêu cầu tới Selectra API. Hãy đợi rồi thử lại sau."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Số giờ giá âm ngày mai"
+      },
+      "feed_in_price": {
+        "name": "Giá bán điện"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Mở Cài đặt → Thiết bị & dịch vụ → Selectra, chọn ⋮ cạnh {title}, rồi Cấu hình lại."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Mã API của bạn không còn hoạt động. Hãy nhập mã mới trên trang tích hợp Selectra."
+    },
+    "rate_limited": {
+      "message": "Quá nhiều yêu cầu tới Selectra API. Hệ thống sẽ tự thử lại."
+    },
+    "server_error": {
+      "message": "Selectra API hiện không khả dụng (lỗi {status}). Hệ thống sẽ tự thử lại."
+    },
+    "api_error": {
+      "message": "Selectra API không thể trả lời: {error}"
+    },
+    "processing_error": {
+      "message": "Không đọc được câu trả lời của Selectra API: {error}"
     }
   }
 }

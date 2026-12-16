@@ -305,8 +305,8 @@ Need help? Contact us at **support.home-assistant@selectra.info**.
 **"<contract> needs new answers" under Settings → Repairs / entities show as `unavailable`.**
 Selectra can no longer price that contract, for example because the offer ended or the provider changed it. Open the entry under **Settings → Repairs**: it says why, and **Submit** takes you to **Reconfigure**, where you only answer what changed. (On Home Assistant before 2026.3 it tells you where to find Reconfigure instead.) The entry disappears by itself once prices come back.
 
-**"Re-authenticate" appears on the Selectra integration.**
-Your API token no longer works. Select **Re-authenticate** and enter a new token: your answers stay as they are, and every contract that used the old token gets the new one in one go. No token? Register at the [API page](https://api.selectra.com/ha/register).
+**The Selectra integration asks for attention: "Your API token no longer works".**
+Select the button next to the contract and enter a new token: your answers stay as they are, and every contract that used the old token gets the new one in one go. No token? Register at the [API page](https://api.selectra.com/ha/register).
 
 **"Invalid or missing API key" during setup.**
 Double-check the token, or register for a free one at the [API page](https://api.selectra.com/ha/register). Still stuck? Email **support.home-assistant@selectra.info**.

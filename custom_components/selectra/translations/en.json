@@ -239,5 +239,22 @@
         }
       }
     }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Your API token no longer works. Enter a new one on the Selectra integration page."
+    },
+    "rate_limited": {
+      "message": "Too many requests to the Selectra API. It tries again by itself."
+    },
+    "server_error": {
+      "message": "The Selectra API is unavailable for now (error {status}). It tries again by itself."
+    },
+    "api_error": {
+      "message": "The Selectra API could not answer: {error}"
+    },
+    "processing_error": {
+      "message": "The Selectra API's answer could not be read: {error}"
+    }
   }
 }

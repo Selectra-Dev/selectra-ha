@@ -28,7 +28,21 @@
           "option_id": "Tariefoptie",
           "province_id": "Provincie / Gebied",
           "off_peak_hours_id": "Daluren",
-          "power_id": "Gecontracteerd vermogen"
+          "power_id": "Gecontracteerd vermogen",
+          "custom_off_peak_hours": "Eigen daluren",
+          "feed_in": "Terugleververgoeding zonnepanelen",
+          "feed_in_year": "Jaar van ingebruikname",
+          "feed_in_month": "Maand van ingebruikname",
+          "feed_in_kwp": "Piekvermogen (kWp)",
+          "feed_in_plant_type": "Type installatie",
+          "feed_in_value_type": "Vergoedingsmodel",
+          "feed_in_mode": "Teruglevervorm",
+          "feed_in_basis": "Grondslag van de vergoeding",
+          "feed_in_production": "Jaarlijkse opwek (kWh)",
+          "feed_in_price": "Terugleverprijs",
+          "feed_in_tariff_id": "Terugleveringstarief",
+          "feed_in_grid_id": "Periode van het terugleveringstarief",
+          "zipcode": "Postcode"
         }
       },
       "select_periods": {
@@ -62,6 +76,18 @@
         "data": {
           "token": "API-token"
         }
+      },
+      "custom_off_peak": {
+        "title": "Eigen daluren",
+        "description": "Vul je dalperiodes in. Periode 1 is verplicht, periode 2 en 3 zijn optioneel.",
+        "data": {
+          "off_peak_start_1": "Periode 1 — begin",
+          "off_peak_end_1": "Periode 1 — einde",
+          "off_peak_start_2": "Periode 2 — begin (optioneel)",
+          "off_peak_end_2": "Periode 2 — einde (optioneel)",
+          "off_peak_start_3": "Periode 3 — begin (optioneel)",
+          "off_peak_end_3": "Periode 3 — einde (optioneel)"
+        }
       }
     },
     "error": {
@@ -71,14 +97,17 @@
       "invalid_hours": "Voer een waarde in tussen 1 en 24.",
       "qualification_error": "De geselecteerde optie is niet beschikbaar. Probeer een andere keuze.",
       "question_error": "{question_error}",
-      "invalid_answer": "Dit antwoord is niet geaccepteerd. Controleer het en probeer het opnieuw."
+      "invalid_answer": "Dit antwoord is niet geaccepteerd. Controleer het en probeer het opnieuw.",
+      "incomplete_off_peak_range": "Elke dalperiode heeft een begin- en een eindtijd nodig.",
+      "rate_limited": "Te veel verzoeken aan de Selectra API. Wacht een paar minuten en probeer het opnieuw."
     },
     "abort": {
       "api_error": "Er is een fout opgetreden bij de communicatie met de Selectra API.",
       "no_questions": "Geen kwalificatievragen ontvangen van de API.",
       "reconfigure_successful": "Configuratie succesvol bijgewerkt.",
       "feed_in_not_available": "Terugleververgoedingen zijn nog niet beschikbaar voor uw land of uw token, dus er valt niets te wijzigen. Uw instelling blijft zoals ze was.",
-      "reauth_successful": "Je nieuwe API-token is opgeslagen."
+      "reauth_successful": "Je nieuwe API-token is opgeslagen.",
+      "rate_limited": "Te veel verzoeken aan de Selectra API. Wacht en probeer het later opnieuw."
     }
   },
   "options": {
@@ -189,6 +218,9 @@
       },
       "tomorrow_negative_hours": {
         "name": "Uren met negatieve prijs morgen"
+      },
+      "feed_in_price": {
+        "name": "Terugleverprijs"
       }
     }
   },
@@ -206,6 +238,23 @@
           "reconfigure_by_hand": "Open Instellingen → Apparaten & diensten → Selectra, kies ⋮ naast {title} en dan Herconfigureren."
         }
       }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Je API-token werkt niet meer. Vul een nieuwe in op de pagina van de Selectra-integratie."
+    },
+    "rate_limited": {
+      "message": "Te veel verzoeken aan de Selectra API. Het wordt vanzelf opnieuw geprobeerd."
+    },
+    "server_error": {
+      "message": "De Selectra API is even niet bereikbaar (fout {status}). Het wordt vanzelf opnieuw geprobeerd."
+    },
+    "api_error": {
+      "message": "De Selectra API kon niet antwoorden: {error}"
+    },
+    "processing_error": {
+      "message": "Het antwoord van de Selectra API kon niet worden gelezen: {error}"
     }
   }
 }
