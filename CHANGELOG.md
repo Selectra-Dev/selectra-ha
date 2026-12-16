@@ -15,7 +15,7 @@
 - **Icons for every sensor**, so the device page and dashboards tell prices, lowest, highest, average and the next run apart at a glance.
 - **Re-authenticate.** When the API token stops working, the integration page asks for attention, and its button opens a screen for a new token that keeps every answer. Every contract that used the old token gets the new one, and their own requests to re-authenticate are closed. Before, the button led nowhere and the only way out was to delete and add the contract again.
 - **Errors in your language.** Why a contract failed (token no longer valid, too many requests, API unavailable) shows on the integration page in Home Assistant's language instead of in English.
-- **Every setup screen in every language.** The solar (feed-in) questions, the custom off-peak hours screen, the "too many requests" message and the Feed-in Price sensor were only in English, French and Japanese; they are now in all 28 languages.
+- **Every setup screen in every language.** The solar (feed-in) questions, the custom off-peak hours screen, the "too many requests" message and the Feed-in Price sensor were only in English, French and Japanese; they are now in all 27 languages.
 - **Download diagnostics** in each contract's ⋮ menu: one file to attach to a GitHub issue, with the answers, settings, offer, prices and last error, and the API token and address fields left out.
 
 ### Changed
