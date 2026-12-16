@@ -39,6 +39,7 @@ from .const import (
     CONF_MODE,
     CONF_QUALIFICATION_INPUTS,
     CONF_SELECTED_PERIODS,
+    CONF_RUN_WHEN_NEGATIVE,
     CONF_STRATEGY,
     CONF_STRATEGY_VALUE,
     CONF_TOKEN,
@@ -375,8 +376,15 @@ def _periods_schema(
     )
 
 
-def _strategy_schema(default: str | None = None) -> vol.Schema:
-    """The choice between the two dynamic strategies."""
+def _strategy_schema(
+    default: str | None = None, run_when_negative: bool | None = None
+) -> vol.Schema:
+    """The choice between the two dynamic strategies.
+
+    With it, whether Planned Run also runs in every negative-price hour: a
+    strategy of the 3 cheapest hours in a row would otherwise leave out the
+    rest of a 6-hour stretch in which using power earns money.
+    """
     marker = (
         vol.Required("strategy", default=default)
         if default
@@ -392,7 +400,11 @@ def _strategy_schema(default: str | None = None) -> vol.Schema:
                     ],
                     translation_key="strategy",
                 )
-            )
+            ),
+            vol.Required(
+                CONF_RUN_WHEN_NEGATIVE,
+                default=True if run_when_negative is None else run_when_negative,
+            ): BooleanSelector(),
         }
     )
 
@@ -708,11 +720,15 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         """Dynamic mode step A: choose strategy."""
         if user_input is not None:
             self._strategy = user_input["strategy"]
+            self._run_when_negative = user_input.get(CONF_RUN_WHEN_NEGATIVE, True)
             return await self.async_step_strategy_value()
 
         return self.async_show_form(
             step_id="strategy",
-            data_schema=_strategy_schema(self._reconfigure_setting(CONF_STRATEGY)),
+            data_schema=_strategy_schema(
+                self._reconfigure_setting(CONF_STRATEGY),
+                self._reconfigure_setting(CONF_RUN_WHEN_NEGATIVE),
+            ),
         )
 
     async def async_step_strategy_value(
@@ -763,6 +779,7 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         elif self._mode == MODE_DYNAMIC:
             data[CONF_STRATEGY] = self._strategy
             data[CONF_STRATEGY_VALUE] = strategy_value or 0
+            data[CONF_RUN_WHEN_NEGATIVE] = getattr(self, "_run_when_negative", True)
         # MODE_FLAT: no additional config needed
 
         # Build title from offer details
@@ -939,12 +956,14 @@ class SelectraOptionsFlow(OptionsFlowWithReload):
         """Dynamic: which strategy picks the cheap hours."""
         if user_input is not None:
             self._strategy = user_input["strategy"]
+            self._run_when_negative = user_input.get(CONF_RUN_WHEN_NEGATIVE, True)
             return await self.async_step_strategy_value()
 
         return self.async_show_form(
             step_id="strategy",
             data_schema=_strategy_schema(
-                self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
+                self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT),
+                self._setting(CONF_RUN_WHEN_NEGATIVE, True),
             ),
         )
 
@@ -965,6 +984,7 @@ class SelectraOptionsFlow(OptionsFlowWithReload):
                         **self.config_entry.options,
                         CONF_STRATEGY: self._strategy,
                         CONF_STRATEGY_VALUE: value,
+                        CONF_RUN_WHEN_NEGATIVE: self._run_when_negative,
                     }
                 )
             errors["base"] = error

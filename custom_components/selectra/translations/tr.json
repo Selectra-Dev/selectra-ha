@@ -42,7 +42,11 @@
         "title": "Optimizasyon Stratejisi",
         "description": "Cihazlarınızı çalıştırmak için en iyi zamanın nasıl belirleneceğini seçin.",
         "data": {
-          "strategy": "Strateji"
+          "strategy": "Strateji",
+          "run_when_negative": "Fiyat negatifken de çalış"
+        },
+        "data_description": {
+          "run_when_negative": "Planlı çalışma, stratejinin seçtiği saatlerin dışında da fiyatın negatif olduğu her saatte açıktır."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Optimizasyon Stratejisi",
         "description": "Cihazlarınızı çalıştırmak için en iyi zamanın nasıl belirleneceğini seçin.",
         "data": {
-          "strategy": "Strateji"
+          "strategy": "Strateji",
+          "run_when_negative": "Fiyat negatifken de çalış"
+        },
+        "data_description": {
+          "run_when_negative": "Planlı çalışma, stratejinin seçtiği saatlerin dışında da fiyatın negatif olduğu her saatte açıktır."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Planlı çalışma"
+      },
+      "negative_price": {
+        "name": "Negatif fiyat"
+      },
+      "negative_feed_in_price": {
+        "name": "Negatif satış fiyatı"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Seçenek"
+      },
+      "today_lowest_price": {
+        "name": "Bugünkü en düşük fiyat"
+      },
+      "today_highest_price": {
+        "name": "Bugünkü en yüksek fiyat"
+      },
+      "today_average_price": {
+        "name": "Bugünkü ortalama fiyat"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Yarınki en düşük fiyat"
+      },
+      "tomorrow_highest_price": {
+        "name": "Yarınki en yüksek fiyat"
+      },
+      "tomorrow_average_price": {
+        "name": "Yarınki ortalama fiyat"
+      },
+      "next_planned_run": {
+        "name": "Sonraki planlı çalışma"
+      },
+      "today_cheapest_hours": {
+        "name": "Bugünün en ucuz saatleri"
+      },
+      "today_most_expensive_hours": {
+        "name": "Bugünün en pahalı saatleri"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Yarının en ucuz saatleri"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Yarının en pahalı saatleri"
+      },
+      "today_negative_hours": {
+        "name": "Bugün negatif fiyatlı saatler"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Yarın negatif fiyatlı saatler"
       }
     }
   }

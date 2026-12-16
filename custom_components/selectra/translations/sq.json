@@ -42,7 +42,11 @@
         "title": "Strategjia e optimizimit",
         "description": "Zgjidhni si të përcaktohet koha më e mirë për funksionimin e pajisjeve tuaja.",
         "data": {
-          "strategy": "Strategjia"
+          "strategy": "Strategjia",
+          "run_when_negative": "Funksiono edhe kur çmimi është negativ"
+        },
+        "data_description": {
+          "run_when_negative": "Funksionimi i planifikuar është aktiv edhe në çdo orë me çmim negativ, edhe jashtë orëve që zgjedh strategjia."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Strategjia e optimizimit",
         "description": "Zgjidhni si të përcaktohet koha më e mirë për funksionimin e pajisjeve tuaja.",
         "data": {
-          "strategy": "Strategjia"
+          "strategy": "Strategjia",
+          "run_when_negative": "Funksiono edhe kur çmimi është negativ"
+        },
+        "data_description": {
+          "run_when_negative": "Funksionimi i planifikuar është aktiv edhe në çdo orë me çmim negativ, edhe jashtë orëve që zgjedh strategjia."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Funksionimi i planifikuar"
+      },
+      "negative_price": {
+        "name": "Çmim negativ"
+      },
+      "negative_feed_in_price": {
+        "name": "Çmim negativ i shitjes në rrjet"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Opsioni"
+      },
+      "today_lowest_price": {
+        "name": "Çmimi më i ulët sot"
+      },
+      "today_highest_price": {
+        "name": "Çmimi më i lartë sot"
+      },
+      "today_average_price": {
+        "name": "Çmimi mesatar sot"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Çmimi më i ulët nesër"
+      },
+      "tomorrow_highest_price": {
+        "name": "Çmimi më i lartë nesër"
+      },
+      "tomorrow_average_price": {
+        "name": "Çmimi mesatar nesër"
+      },
+      "next_planned_run": {
+        "name": "Funksionimi i ardhshëm i planifikuar"
+      },
+      "today_cheapest_hours": {
+        "name": "Orët më të lira sot"
+      },
+      "today_most_expensive_hours": {
+        "name": "Orët më të shtrenjta sot"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Orët më të lira nesër"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Orët më të shtrenjta nesër"
+      },
+      "today_negative_hours": {
+        "name": "Orë me çmim negativ sot"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Orë me çmim negativ nesër"
       }
     }
   }

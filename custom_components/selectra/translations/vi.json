@@ -42,7 +42,11 @@
         "title": "Chiến lược tối ưu hóa",
         "description": "Chọn cách xác định thời điểm tốt nhất để vận hành thiết bị của bạn.",
         "data": {
-          "strategy": "Chiến lược"
+          "strategy": "Chiến lược",
+          "run_when_negative": "Vẫn vận hành khi giá âm"
+        },
+        "data_description": {
+          "run_when_negative": "Vận hành theo kế hoạch cũng bật trong mọi giờ có giá âm, kể cả ngoài các giờ mà chiến lược chọn."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Chiến lược tối ưu hóa",
         "description": "Chọn cách xác định thời điểm tốt nhất để vận hành thiết bị của bạn.",
         "data": {
-          "strategy": "Chiến lược"
+          "strategy": "Chiến lược",
+          "run_when_negative": "Vẫn vận hành khi giá âm"
+        },
+        "data_description": {
+          "run_when_negative": "Vận hành theo kế hoạch cũng bật trong mọi giờ có giá âm, kể cả ngoài các giờ mà chiến lược chọn."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Vận hành theo kế hoạch"
+      },
+      "negative_price": {
+        "name": "Giá âm"
+      },
+      "negative_feed_in_price": {
+        "name": "Giá bán điện âm"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Tùy chọn"
+      },
+      "today_lowest_price": {
+        "name": "Giá thấp nhất hôm nay"
+      },
+      "today_highest_price": {
+        "name": "Giá cao nhất hôm nay"
+      },
+      "today_average_price": {
+        "name": "Giá trung bình hôm nay"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Giá thấp nhất ngày mai"
+      },
+      "tomorrow_highest_price": {
+        "name": "Giá cao nhất ngày mai"
+      },
+      "tomorrow_average_price": {
+        "name": "Giá trung bình ngày mai"
+      },
+      "next_planned_run": {
+        "name": "Lần vận hành theo kế hoạch tiếp theo"
+      },
+      "today_cheapest_hours": {
+        "name": "Giờ rẻ nhất hôm nay"
+      },
+      "today_most_expensive_hours": {
+        "name": "Giờ đắt nhất hôm nay"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Giờ rẻ nhất ngày mai"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Giờ đắt nhất ngày mai"
+      },
+      "today_negative_hours": {
+        "name": "Số giờ giá âm hôm nay"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Số giờ giá âm ngày mai"
       }
     }
   }

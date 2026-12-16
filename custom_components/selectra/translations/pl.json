@@ -42,7 +42,11 @@
         "title": "Strategia optymalizacji",
         "description": "Wybierz sposób określania najlepszego czasu pracy urządzeń.",
         "data": {
-          "strategy": "Strategia"
+          "strategy": "Strategia",
+          "run_when_negative": "Uruchamiaj też przy ujemnej cenie"
+        },
+        "data_description": {
+          "run_when_negative": "Zaplanowane uruchomienie jest włączone także w każdej godzinie z ujemną ceną, nawet poza godzinami wybranymi przez strategię."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Strategia optymalizacji",
         "description": "Wybierz sposób określania najlepszego czasu pracy urządzeń.",
         "data": {
-          "strategy": "Strategia"
+          "strategy": "Strategia",
+          "run_when_negative": "Uruchamiaj też przy ujemnej cenie"
+        },
+        "data_description": {
+          "run_when_negative": "Zaplanowane uruchomienie jest włączone także w każdej godzinie z ujemną ceną, nawet poza godzinami wybranymi przez strategię."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Zaplanowane uruchomienie"
+      },
+      "negative_price": {
+        "name": "Ujemna cena"
+      },
+      "negative_feed_in_price": {
+        "name": "Ujemna cena oddawania energii"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Opcja"
+      },
+      "today_lowest_price": {
+        "name": "Najniższa cena dziś"
+      },
+      "today_highest_price": {
+        "name": "Najwyższa cena dziś"
+      },
+      "today_average_price": {
+        "name": "Średnia cena dziś"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Najniższa cena jutro"
+      },
+      "tomorrow_highest_price": {
+        "name": "Najwyższa cena jutro"
+      },
+      "tomorrow_average_price": {
+        "name": "Średnia cena jutro"
+      },
+      "next_planned_run": {
+        "name": "Następne zaplanowane uruchomienie"
+      },
+      "today_cheapest_hours": {
+        "name": "Najtańsze godziny dziś"
+      },
+      "today_most_expensive_hours": {
+        "name": "Najdroższe godziny dziś"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Najtańsze godziny jutro"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Najdroższe godziny jutro"
+      },
+      "today_negative_hours": {
+        "name": "Godziny z ujemną ceną dziś"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Godziny z ujemną ceną jutro"
       }
     }
   }

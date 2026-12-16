@@ -42,7 +42,11 @@
         "title": "Strategie de optimizare",
         "description": "Alegeți cum să se determine cel mai bun moment pentru funcționarea dispozitivelor dvs.",
         "data": {
-          "strategy": "Strategie"
+          "strategy": "Strategie",
+          "run_when_negative": "Funcționează și când prețul e negativ"
+        },
+        "data_description": {
+          "run_when_negative": "Funcționarea planificată este pornită și în fiecare oră cu preț negativ, chiar și în afara orelor alese de strategie."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Strategie de optimizare",
         "description": "Alegeți cum să se determine cel mai bun moment pentru funcționarea dispozitivelor dvs.",
         "data": {
-          "strategy": "Strategie"
+          "strategy": "Strategie",
+          "run_when_negative": "Funcționează și când prețul e negativ"
+        },
+        "data_description": {
+          "run_when_negative": "Funcționarea planificată este pornită și în fiecare oră cu preț negativ, chiar și în afara orelor alese de strategie."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Funcționare planificată"
+      },
+      "negative_price": {
+        "name": "Preț negativ"
+      },
+      "negative_feed_in_price": {
+        "name": "Preț negativ pentru energia livrată"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Opțiune"
+      },
+      "today_lowest_price": {
+        "name": "Cel mai mic preț azi"
+      },
+      "today_highest_price": {
+        "name": "Cel mai mare preț azi"
+      },
+      "today_average_price": {
+        "name": "Preț mediu azi"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Cel mai mic preț mâine"
+      },
+      "tomorrow_highest_price": {
+        "name": "Cel mai mare preț mâine"
+      },
+      "tomorrow_average_price": {
+        "name": "Preț mediu mâine"
+      },
+      "next_planned_run": {
+        "name": "Următoarea funcționare planificată"
+      },
+      "today_cheapest_hours": {
+        "name": "Cele mai ieftine ore azi"
+      },
+      "today_most_expensive_hours": {
+        "name": "Cele mai scumpe ore azi"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Cele mai ieftine ore mâine"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Cele mai scumpe ore mâine"
+      },
+      "today_negative_hours": {
+        "name": "Ore cu preț negativ azi"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Ore cu preț negativ mâine"
       }
     }
   }

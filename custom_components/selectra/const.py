@@ -35,6 +35,9 @@ CONF_MODE = "mode"
 CONF_SELECTED_PERIODS = "selected_periods"
 CONF_STRATEGY = "strategy"
 CONF_STRATEGY_VALUE = "strategy_value"
+# Dynamic plans: Planned Run is on in every hour with a negative price,
+# whatever the strategy picked. On unless the user turns it off.
+CONF_RUN_WHEN_NEGATIVE = "run_when_negative"
 
 # Feed-in (injection) tariffs. The API asks the opt-in question only when the
 # token's team carries the feature; every field it then collects, and every key

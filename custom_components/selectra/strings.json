@@ -68,7 +68,11 @@
         "title": "Optimization Strategy",
         "description": "Choose how to determine the best time to run your devices.",
         "data": {
-          "strategy": "Strategy"
+          "strategy": "Strategy",
+          "run_when_negative": "Also run when the price is negative"
+        },
+        "data_description": {
+          "run_when_negative": "Planned Run is also on in every hour with a negative price, even outside the hours the strategy picks."
         }
       },
       "strategy_value": {
@@ -111,7 +115,11 @@
         "title": "Optimization Strategy",
         "description": "Choose how to determine the best time to run your devices.",
         "data": {
-          "strategy": "Strategy"
+          "strategy": "Strategy",
+          "run_when_negative": "Also run when the price is negative"
+        },
+        "data_description": {
+          "run_when_negative": "Planned Run is also on in every hour with a negative price, even outside the hours the strategy picks."
         }
       },
       "strategy_value": {
@@ -143,6 +151,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Planned Run"
+      },
+      "negative_price": {
+        "name": "Negative Price"
+      },
+      "negative_feed_in_price": {
+        "name": "Negative Feed-in Price"
       }
     },
     "sensor": {
@@ -160,6 +174,45 @@
       },
       "feed_in_price": {
         "name": "Feed-in Price"
+      },
+      "today_lowest_price": {
+        "name": "Today Lowest Price"
+      },
+      "today_highest_price": {
+        "name": "Today Highest Price"
+      },
+      "today_average_price": {
+        "name": "Today Average Price"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Tomorrow Lowest Price"
+      },
+      "tomorrow_highest_price": {
+        "name": "Tomorrow Highest Price"
+      },
+      "tomorrow_average_price": {
+        "name": "Tomorrow Average Price"
+      },
+      "next_planned_run": {
+        "name": "Next Planned Run"
+      },
+      "today_cheapest_hours": {
+        "name": "Today Cheapest Hours"
+      },
+      "today_most_expensive_hours": {
+        "name": "Today Most Expensive Hours"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Tomorrow Cheapest Hours"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Tomorrow Most Expensive Hours"
+      },
+      "today_negative_hours": {
+        "name": "Today Negative Hours"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Tomorrow Negative Hours"
       }
     }
   }

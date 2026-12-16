@@ -56,7 +56,11 @@
         "title": "最適化戦略",
         "description": "デバイスを稼働させる最適な時間帯の決定方法を選択してください。",
         "data": {
-          "strategy": "戦略"
+          "strategy": "戦略",
+          "run_when_negative": "価格がマイナスのときも稼働"
+        },
+        "data_description": {
+          "run_when_negative": "価格がマイナスの時間帯は、戦略が選んだ時間帯以外でも計画稼働をオンにします。"
         }
       },
       "strategy_value": {
@@ -111,7 +115,11 @@
         "title": "最適化戦略",
         "description": "デバイスを稼働させる最適な時間帯の決定方法を選択してください。",
         "data": {
-          "strategy": "戦略"
+          "strategy": "戦略",
+          "run_when_negative": "価格がマイナスのときも稼働"
+        },
+        "data_description": {
+          "run_when_negative": "価格がマイナスの時間帯は、戦略が選んだ時間帯以外でも計画稼働をオンにします。"
         }
       },
       "strategy_value": {
@@ -143,6 +151,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "計画稼働"
+      },
+      "negative_price": {
+        "name": "マイナス価格"
+      },
+      "negative_feed_in_price": {
+        "name": "マイナス売電価格"
       }
     },
     "sensor": {
@@ -160,6 +174,45 @@
       },
       "feed_in_price": {
         "name": "売電単価"
+      },
+      "today_lowest_price": {
+        "name": "今日の最安価格"
+      },
+      "today_highest_price": {
+        "name": "今日の最高価格"
+      },
+      "today_average_price": {
+        "name": "今日の平均価格"
+      },
+      "tomorrow_lowest_price": {
+        "name": "明日の最安価格"
+      },
+      "tomorrow_highest_price": {
+        "name": "明日の最高価格"
+      },
+      "tomorrow_average_price": {
+        "name": "明日の平均価格"
+      },
+      "next_planned_run": {
+        "name": "次の計画稼働"
+      },
+      "today_cheapest_hours": {
+        "name": "今日の最安時間帯"
+      },
+      "today_most_expensive_hours": {
+        "name": "今日の最高値時間帯"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "明日の最安時間帯"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "明日の最高値時間帯"
+      },
+      "today_negative_hours": {
+        "name": "今日のマイナス価格の時間"
+      },
+      "tomorrow_negative_hours": {
+        "name": "明日のマイナス価格の時間"
       }
     }
   }

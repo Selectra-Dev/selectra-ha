@@ -1,0 +1,74 @@
+{
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "default": "mdi:cash"
+      },
+      "feed_in_price": {
+        "default": "mdi:solar-power-variant"
+      },
+      "today_lowest_price": {
+        "default": "mdi:arrow-down-bold-circle-outline"
+      },
+      "today_highest_price": {
+        "default": "mdi:arrow-up-bold-circle-outline"
+      },
+      "today_average_price": {
+        "default": "mdi:approximately-equal"
+      },
+      "tomorrow_lowest_price": {
+        "default": "mdi:arrow-down-bold-circle-outline"
+      },
+      "tomorrow_highest_price": {
+        "default": "mdi:arrow-up-bold-circle-outline"
+      },
+      "tomorrow_average_price": {
+        "default": "mdi:approximately-equal"
+      },
+      "next_planned_run": {
+        "default": "mdi:calendar-clock"
+      },
+      "provider": {
+        "default": "mdi:domain"
+      },
+      "offer": {
+        "default": "mdi:file-document-outline"
+      },
+      "option": {
+        "default": "mdi:tune-variant"
+      },
+      "today_cheapest_hours": {
+        "default": "mdi:clock-check-outline"
+      },
+      "today_most_expensive_hours": {
+        "default": "mdi:clock-alert-outline"
+      },
+      "tomorrow_cheapest_hours": {
+        "default": "mdi:clock-check-outline"
+      },
+      "tomorrow_most_expensive_hours": {
+        "default": "mdi:clock-alert-outline"
+      },
+      "today_negative_hours": {
+        "default": "mdi:cash-plus"
+      },
+      "tomorrow_negative_hours": {
+        "default": "mdi:cash-plus"
+      }
+    },
+    "binary_sensor": {
+      "negative_price": {
+        "default": "mdi:cash-remove",
+        "state": {
+          "on": "mdi:cash-plus"
+        }
+      },
+      "negative_feed_in_price": {
+        "default": "mdi:transmission-tower-export",
+        "state": {
+          "on": "mdi:transmission-tower-off"
+        }
+      }
+    }
+  }
+}

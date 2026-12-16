@@ -42,7 +42,11 @@
         "title": "Strategi Pengoptimuman",
         "description": "Pilih cara menentukan masa terbaik untuk menjalankan peranti anda.",
         "data": {
-          "strategy": "Strategi"
+          "strategy": "Strategi",
+          "run_when_negative": "Tetap beroperasi apabila harga negatif"
+        },
+        "data_description": {
+          "run_when_negative": "Operasi berjadual juga aktif pada setiap jam berharga negatif, walaupun di luar jam yang dipilih oleh strategi."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Strategi Pengoptimuman",
         "description": "Pilih cara menentukan masa terbaik untuk menjalankan peranti anda.",
         "data": {
-          "strategy": "Strategi"
+          "strategy": "Strategi",
+          "run_when_negative": "Tetap beroperasi apabila harga negatif"
+        },
+        "data_description": {
+          "run_when_negative": "Operasi berjadual juga aktif pada setiap jam berharga negatif, walaupun di luar jam yang dipilih oleh strategi."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Operasi berjadual"
+      },
+      "negative_price": {
+        "name": "Harga negatif"
+      },
+      "negative_feed_in_price": {
+        "name": "Harga eksport negatif"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Pilihan"
+      },
+      "today_lowest_price": {
+        "name": "Harga terendah hari ini"
+      },
+      "today_highest_price": {
+        "name": "Harga tertinggi hari ini"
+      },
+      "today_average_price": {
+        "name": "Harga purata hari ini"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Harga terendah esok"
+      },
+      "tomorrow_highest_price": {
+        "name": "Harga tertinggi esok"
+      },
+      "tomorrow_average_price": {
+        "name": "Harga purata esok"
+      },
+      "next_planned_run": {
+        "name": "Operasi berjadual seterusnya"
+      },
+      "today_cheapest_hours": {
+        "name": "Jam termurah hari ini"
+      },
+      "today_most_expensive_hours": {
+        "name": "Jam termahal hari ini"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Jam termurah esok"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Jam termahal esok"
+      },
+      "today_negative_hours": {
+        "name": "Jam harga negatif hari ini"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Jam harga negatif esok"
       }
     }
   }

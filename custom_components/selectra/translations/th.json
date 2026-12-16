@@ -42,7 +42,11 @@
         "title": "กลยุทธ์การเพิ่มประสิทธิภาพ",
         "description": "เลือกวิธีกำหนดเวลาที่ดีที่สุดสำหรับการทำงานของอุปกรณ์",
         "data": {
-          "strategy": "กลยุทธ์"
+          "strategy": "กลยุทธ์",
+          "run_when_negative": "ทำงานด้วยเมื่อราคาติดลบ"
+        },
+        "data_description": {
+          "run_when_negative": "การทำงานตามแผนจะเปิดในทุกชั่วโมงที่ราคาติดลบด้วย แม้อยู่นอกชั่วโมงที่กลยุทธ์เลือก"
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "กลยุทธ์การเพิ่มประสิทธิภาพ",
         "description": "เลือกวิธีกำหนดเวลาที่ดีที่สุดสำหรับการทำงานของอุปกรณ์",
         "data": {
-          "strategy": "กลยุทธ์"
+          "strategy": "กลยุทธ์",
+          "run_when_negative": "ทำงานด้วยเมื่อราคาติดลบ"
+        },
+        "data_description": {
+          "run_when_negative": "การทำงานตามแผนจะเปิดในทุกชั่วโมงที่ราคาติดลบด้วย แม้อยู่นอกชั่วโมงที่กลยุทธ์เลือก"
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "การทำงานตามแผน"
+      },
+      "negative_price": {
+        "name": "ราคาติดลบ"
+      },
+      "negative_feed_in_price": {
+        "name": "ราคาขายไฟคืนติดลบ"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "ตัวเลือก"
+      },
+      "today_lowest_price": {
+        "name": "ราคาต่ำสุดวันนี้"
+      },
+      "today_highest_price": {
+        "name": "ราคาสูงสุดวันนี้"
+      },
+      "today_average_price": {
+        "name": "ราคาเฉลี่ยวันนี้"
+      },
+      "tomorrow_lowest_price": {
+        "name": "ราคาต่ำสุดพรุ่งนี้"
+      },
+      "tomorrow_highest_price": {
+        "name": "ราคาสูงสุดพรุ่งนี้"
+      },
+      "tomorrow_average_price": {
+        "name": "ราคาเฉลี่ยพรุ่งนี้"
+      },
+      "next_planned_run": {
+        "name": "การทำงานตามแผนครั้งถัดไป"
+      },
+      "today_cheapest_hours": {
+        "name": "ช่วงเวลาที่ถูกที่สุดวันนี้"
+      },
+      "today_most_expensive_hours": {
+        "name": "ช่วงเวลาที่แพงที่สุดวันนี้"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "ช่วงเวลาที่ถูกที่สุดพรุ่งนี้"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "ช่วงเวลาที่แพงที่สุดพรุ่งนี้"
+      },
+      "today_negative_hours": {
+        "name": "ชั่วโมงราคาติดลบวันนี้"
+      },
+      "tomorrow_negative_hours": {
+        "name": "ชั่วโมงราคาติดลบพรุ่งนี้"
       }
     }
   }

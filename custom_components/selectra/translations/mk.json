@@ -42,7 +42,11 @@
         "title": "Стратегија за оптимизација",
         "description": "Изберете како да се одреди најдоброто време за работа на вашите уреди.",
         "data": {
-          "strategy": "Стратегија"
+          "strategy": "Стратегија",
+          "run_when_negative": "Работи и кога цената е негативна"
+        },
+        "data_description": {
+          "run_when_negative": "Планираната работа е вклучена и во секој час со негативна цена, дури и надвор од часовите што ги избира стратегијата."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Стратегија за оптимизација",
         "description": "Изберете како да се одреди најдоброто време за работа на вашите уреди.",
         "data": {
-          "strategy": "Стратегија"
+          "strategy": "Стратегија",
+          "run_when_negative": "Работи и кога цената е негативна"
+        },
+        "data_description": {
+          "run_when_negative": "Планираната работа е вклучена и во секој час со негативна цена, дури и надвор од часовите што ги избира стратегијата."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Планирана работа"
+      },
+      "negative_price": {
+        "name": "Негативна цена"
+      },
+      "negative_feed_in_price": {
+        "name": "Негативна откупна цена"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Опција"
+      },
+      "today_lowest_price": {
+        "name": "Најниска цена денес"
+      },
+      "today_highest_price": {
+        "name": "Највисока цена денес"
+      },
+      "today_average_price": {
+        "name": "Просечна цена денес"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Најниска цена утре"
+      },
+      "tomorrow_highest_price": {
+        "name": "Највисока цена утре"
+      },
+      "tomorrow_average_price": {
+        "name": "Просечна цена утре"
+      },
+      "next_planned_run": {
+        "name": "Следна планирана работа"
+      },
+      "today_cheapest_hours": {
+        "name": "Најевтини часови денес"
+      },
+      "today_most_expensive_hours": {
+        "name": "Најскапи часови денес"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Најевтини часови утре"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Најскапи часови утре"
+      },
+      "today_negative_hours": {
+        "name": "Часови со негативна цена денес"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Часови со негативна цена утре"
       }
     }
   }

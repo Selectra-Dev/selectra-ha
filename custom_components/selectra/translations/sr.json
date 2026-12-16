@@ -42,7 +42,11 @@
         "title": "Стратегија оптимизације",
         "description": "Изаберите како да се одреди најбоље време за рад ваших уређаја.",
         "data": {
-          "strategy": "Стратегија"
+          "strategy": "Стратегија",
+          "run_when_negative": "Ради и када је цена негативна"
+        },
+        "data_description": {
+          "run_when_negative": "Планирани рад је укључен и у сваком сату са негативном ценом, чак и ван сати које стратегија изабере."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Стратегија оптимизације",
         "description": "Изаберите како да се одреди најбоље време за рад ваших уређаја.",
         "data": {
-          "strategy": "Стратегија"
+          "strategy": "Стратегија",
+          "run_when_negative": "Ради и када је цена негативна"
+        },
+        "data_description": {
+          "run_when_negative": "Планирани рад је укључен и у сваком сату са негативном ценом, чак и ван сати које стратегија изабере."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Планирани рад"
+      },
+      "negative_price": {
+        "name": "Негативна цена"
+      },
+      "negative_feed_in_price": {
+        "name": "Негативна откупна цена"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Опција"
+      },
+      "today_lowest_price": {
+        "name": "Најнижа цена данас"
+      },
+      "today_highest_price": {
+        "name": "Највиша цена данас"
+      },
+      "today_average_price": {
+        "name": "Просечна цена данас"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Најнижа цена сутра"
+      },
+      "tomorrow_highest_price": {
+        "name": "Највиша цена сутра"
+      },
+      "tomorrow_average_price": {
+        "name": "Просечна цена сутра"
+      },
+      "next_planned_run": {
+        "name": "Следећи планирани рад"
+      },
+      "today_cheapest_hours": {
+        "name": "Најјефтинији сати данас"
+      },
+      "today_most_expensive_hours": {
+        "name": "Најскупљи сати данас"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Најјефтинији сати сутра"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Најскупљи сати сутра"
+      },
+      "today_negative_hours": {
+        "name": "Сати са негативном ценом данас"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Сати са негативном ценом сутра"
       }
     }
   }

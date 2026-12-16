@@ -14,11 +14,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from tests.helpers import selectra_state
 from custom_components.selectra.const import (
     CONF_CATEGORY,
     CONF_MODE,
     CONF_QUALIFICATION_INPUTS,
     CONF_SELECTED_PERIODS,
+    CONF_RUN_WHEN_NEGATIVE,
     CONF_STRATEGY,
     CONF_STRATEGY_VALUE,
     CONF_TOKEN,
@@ -30,7 +32,7 @@ from custom_components.selectra.const import (
     STRATEGY_CHEAPEST_PERCENT,
 )
 
-PLANNED_RUN = "binary_sensor.planned_run"
+PLANNED_RUN = "planned_run"
 INPUTS = {"country_code": "fr", "power_id": 3}
 
 TOU_DETAILS = {
@@ -126,7 +128,7 @@ async def test_periods_can_be_changed_and_planned_run_follows(
         {CONF_MODE: MODE_CLASSIC, CONF_CATEGORY: "time_of_use", CONF_SELECTED_PERIODS: ["hp"]},
         client,
     )
-    assert hass.states.get(PLANNED_RUN).state == "off"
+    assert selectra_state(hass, PLANNED_RUN).state == "off"
 
     first = await _options(hass, entry, client)
     assert first["type"] is FlowResultType.FORM
@@ -137,7 +139,7 @@ async def test_periods_can_be_changed_and_planned_run_follows(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options[CONF_SELECTED_PERIODS] == ["hc"]
     assert entry.data[CONF_SELECTED_PERIODS] == ["hp"]
-    assert hass.states.get(PLANNED_RUN).state == "on"
+    assert selectra_state(hass, PLANNED_RUN).state == "on"
     client.qualify.assert_not_called()
 
 
@@ -209,7 +211,34 @@ async def test_dynamic_strategy_can_be_changed(hass: HomeAssistant) -> None:
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options[CONF_STRATEGY] == STRATEGY_CHEAPEST_CONSECUTIVE
     assert entry.options[CONF_STRATEGY_VALUE] == 3
+    # Not asked about: running in negative hours stays on.
+    assert entry.options[CONF_RUN_WHEN_NEGATIVE] is True
     client.qualify.assert_not_called()
+
+
+async def test_running_in_negative_hours_can_be_turned_off(hass: HomeAssistant) -> None:
+    client = _client(DYNAMIC_DETAILS, _off_peak_now())
+    entry = await _setup(
+        hass,
+        {
+            CONF_MODE: MODE_DYNAMIC,
+            CONF_CATEGORY: "dynamic",
+            CONF_STRATEGY: STRATEGY_CHEAPEST_PERCENT,
+            CONF_STRATEGY_VALUE: 30,
+        },
+        client,
+    )
+
+    result = await _options(
+        hass,
+        entry,
+        client,
+        {"strategy": STRATEGY_CHEAPEST_PERCENT, CONF_RUN_WHEN_NEGATIVE: False},
+        {"strategy_value": 30},
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.options[CONF_RUN_WHEN_NEGATIVE] is False
 
 
 async def test_reconfigure_drops_what_configure_saved(hass: HomeAssistant) -> None:
@@ -249,4 +278,4 @@ async def test_reconfigure_drops_what_configure_saved(hass: HomeAssistant) -> No
     assert result["reason"] == "reconfigure_successful"
     assert entry.options == {}
     assert entry.data[CONF_SELECTED_PERIODS] == ["hp"]
-    assert hass.states.get(PLANNED_RUN).state == "off"
+    assert selectra_state(hass, PLANNED_RUN).state == "off"

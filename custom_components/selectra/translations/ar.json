@@ -42,7 +42,11 @@
         "title": "استراتيجية التحسين",
         "description": "اختر كيفية تحديد أفضل وقت لتشغيل أجهزتك.",
         "data": {
-          "strategy": "الاستراتيجية"
+          "strategy": "الاستراتيجية",
+          "run_when_negative": "التشغيل أيضًا عندما يكون السعر سالبًا"
+        },
+        "data_description": {
+          "run_when_negative": "يكون التشغيل المخطط مفعّلًا أيضًا في كل ساعة بسعر سالب، حتى خارج الساعات التي تختارها الاستراتيجية."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "استراتيجية التحسين",
         "description": "اختر كيفية تحديد أفضل وقت لتشغيل أجهزتك.",
         "data": {
-          "strategy": "الاستراتيجية"
+          "strategy": "الاستراتيجية",
+          "run_when_negative": "التشغيل أيضًا عندما يكون السعر سالبًا"
+        },
+        "data_description": {
+          "run_when_negative": "يكون التشغيل المخطط مفعّلًا أيضًا في كل ساعة بسعر سالب، حتى خارج الساعات التي تختارها الاستراتيجية."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "تشغيل مخطط"
+      },
+      "negative_price": {
+        "name": "سعر سالب"
+      },
+      "negative_feed_in_price": {
+        "name": "سعر تغذية سالب"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "الخيار"
+      },
+      "today_lowest_price": {
+        "name": "أدنى سعر اليوم"
+      },
+      "today_highest_price": {
+        "name": "أعلى سعر اليوم"
+      },
+      "today_average_price": {
+        "name": "متوسط سعر اليوم"
+      },
+      "tomorrow_lowest_price": {
+        "name": "أدنى سعر غدًا"
+      },
+      "tomorrow_highest_price": {
+        "name": "أعلى سعر غدًا"
+      },
+      "tomorrow_average_price": {
+        "name": "متوسط سعر غدًا"
+      },
+      "next_planned_run": {
+        "name": "التشغيل المخطط التالي"
+      },
+      "today_cheapest_hours": {
+        "name": "أرخص ساعات اليوم"
+      },
+      "today_most_expensive_hours": {
+        "name": "أغلى ساعات اليوم"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "أرخص ساعات الغد"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "أغلى ساعات الغد"
+      },
+      "today_negative_hours": {
+        "name": "ساعات السعر السالب اليوم"
+      },
+      "tomorrow_negative_hours": {
+        "name": "ساعات السعر السالب غدًا"
       }
     }
   }

@@ -42,7 +42,11 @@
         "title": "최적화 전략",
         "description": "기기를 작동시킬 최적의 시간을 결정하는 방법을 선택하세요.",
         "data": {
-          "strategy": "전략"
+          "strategy": "전략",
+          "run_when_negative": "가격이 마이너스일 때도 가동"
+        },
+        "data_description": {
+          "run_when_negative": "가격이 마이너스인 모든 시간에는 전략이 고른 시간 외에도 계획된 가동이 켜집니다."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "최적화 전략",
         "description": "기기를 작동시킬 최적의 시간을 결정하는 방법을 선택하세요.",
         "data": {
-          "strategy": "전략"
+          "strategy": "전략",
+          "run_when_negative": "가격이 마이너스일 때도 가동"
+        },
+        "data_description": {
+          "run_when_negative": "가격이 마이너스인 모든 시간에는 전략이 고른 시간 외에도 계획된 가동이 켜집니다."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "계획된 가동"
+      },
+      "negative_price": {
+        "name": "마이너스 가격"
+      },
+      "negative_feed_in_price": {
+        "name": "마이너스 판매 단가"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "옵션"
+      },
+      "today_lowest_price": {
+        "name": "오늘 최저 가격"
+      },
+      "today_highest_price": {
+        "name": "오늘 최고 가격"
+      },
+      "today_average_price": {
+        "name": "오늘 평균 가격"
+      },
+      "tomorrow_lowest_price": {
+        "name": "내일 최저 가격"
+      },
+      "tomorrow_highest_price": {
+        "name": "내일 최고 가격"
+      },
+      "tomorrow_average_price": {
+        "name": "내일 평균 가격"
+      },
+      "next_planned_run": {
+        "name": "다음 계획된 가동"
+      },
+      "today_cheapest_hours": {
+        "name": "오늘 가장 저렴한 시간"
+      },
+      "today_most_expensive_hours": {
+        "name": "오늘 가장 비싼 시간"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "내일 가장 저렴한 시간"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "내일 가장 비싼 시간"
+      },
+      "today_negative_hours": {
+        "name": "오늘 마이너스 가격 시간"
+      },
+      "tomorrow_negative_hours": {
+        "name": "내일 마이너스 가격 시간"
       }
     }
   }

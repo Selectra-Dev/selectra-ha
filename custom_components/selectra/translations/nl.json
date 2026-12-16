@@ -42,7 +42,11 @@
         "title": "Optimalisatiestrategie",
         "description": "Kies hoe het beste moment voor je apparaten wordt bepaald.",
         "data": {
-          "strategy": "Strategie"
+          "strategy": "Strategie",
+          "run_when_negative": "Ook aan bij een negatieve prijs"
+        },
+        "data_description": {
+          "run_when_negative": "Gepland gebruik staat ook aan in elk uur met een negatieve prijs, ook buiten de uren die de strategie kiest."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Optimalisatiestrategie",
         "description": "Kies hoe het beste moment voor je apparaten wordt bepaald.",
         "data": {
-          "strategy": "Strategie"
+          "strategy": "Strategie",
+          "run_when_negative": "Ook aan bij een negatieve prijs"
+        },
+        "data_description": {
+          "run_when_negative": "Gepland gebruik staat ook aan in elk uur met een negatieve prijs, ook buiten de uren die de strategie kiest."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Gepland gebruik"
+      },
+      "negative_price": {
+        "name": "Negatieve prijs"
+      },
+      "negative_feed_in_price": {
+        "name": "Negatieve terugleverprijs"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Optie"
+      },
+      "today_lowest_price": {
+        "name": "Laagste prijs vandaag"
+      },
+      "today_highest_price": {
+        "name": "Hoogste prijs vandaag"
+      },
+      "today_average_price": {
+        "name": "Gemiddelde prijs vandaag"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Laagste prijs morgen"
+      },
+      "tomorrow_highest_price": {
+        "name": "Hoogste prijs morgen"
+      },
+      "tomorrow_average_price": {
+        "name": "Gemiddelde prijs morgen"
+      },
+      "next_planned_run": {
+        "name": "Volgend gepland gebruik"
+      },
+      "today_cheapest_hours": {
+        "name": "Goedkoopste uren vandaag"
+      },
+      "today_most_expensive_hours": {
+        "name": "Duurste uren vandaag"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Goedkoopste uren morgen"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Duurste uren morgen"
+      },
+      "today_negative_hours": {
+        "name": "Uren met negatieve prijs vandaag"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Uren met negatieve prijs morgen"
       }
     }
   }

@@ -42,7 +42,11 @@
         "title": "אסטרטגיית אופטימיזציה",
         "description": "בחר כיצד לקבוע את הזמן הטוב ביותר להפעלת המכשירים שלך.",
         "data": {
-          "strategy": "אסטרטגיה"
+          "strategy": "אסטרטגיה",
+          "run_when_negative": "להפעיל גם כשהמחיר שלילי"
+        },
+        "data_description": {
+          "run_when_negative": "ההפעלה המתוכננת פועלת גם בכל שעה שבה המחיר שלילי, גם מחוץ לשעות שהאסטרטגיה בוחרת."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "אסטרטגיית אופטימיזציה",
         "description": "בחר כיצד לקבוע את הזמן הטוב ביותר להפעלת המכשירים שלך.",
         "data": {
-          "strategy": "אסטרטגיה"
+          "strategy": "אסטרטגיה",
+          "run_when_negative": "להפעיל גם כשהמחיר שלילי"
+        },
+        "data_description": {
+          "run_when_negative": "ההפעלה המתוכננת פועלת גם בכל שעה שבה המחיר שלילי, גם מחוץ לשעות שהאסטרטגיה בוחרת."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "הפעלה מתוכננת"
+      },
+      "negative_price": {
+        "name": "מחיר שלילי"
+      },
+      "negative_feed_in_price": {
+        "name": "תעריף הזנה שלילי"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "אפשרות"
+      },
+      "today_lowest_price": {
+        "name": "המחיר הנמוך היום"
+      },
+      "today_highest_price": {
+        "name": "המחיר הגבוה היום"
+      },
+      "today_average_price": {
+        "name": "המחיר הממוצע היום"
+      },
+      "tomorrow_lowest_price": {
+        "name": "המחיר הנמוך מחר"
+      },
+      "tomorrow_highest_price": {
+        "name": "המחיר הגבוה מחר"
+      },
+      "tomorrow_average_price": {
+        "name": "המחיר הממוצע מחר"
+      },
+      "next_planned_run": {
+        "name": "ההפעלה המתוכננת הבאה"
+      },
+      "today_cheapest_hours": {
+        "name": "השעות הזולות היום"
+      },
+      "today_most_expensive_hours": {
+        "name": "השעות היקרות היום"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "השעות הזולות מחר"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "השעות היקרות מחר"
+      },
+      "today_negative_hours": {
+        "name": "שעות במחיר שלילי היום"
+      },
+      "tomorrow_negative_hours": {
+        "name": "שעות במחיר שלילי מחר"
       }
     }
   }

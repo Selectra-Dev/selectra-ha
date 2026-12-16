@@ -13,6 +13,7 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from tests.helpers import selectra_state
 from custom_components.selectra.const import (
     CONF_CATEGORY,
     CONF_MODE,
@@ -142,7 +143,7 @@ async def test_prices_are_reused_until_next_update(
     assert second.get_prices.await_count == 0
 
     # The cached payload drives the entities exactly like a fresh one.
-    state = hass.states.get("sensor.current_price")
+    state = selectra_state(hass, "current_price")
     assert state is not None
     assert float(state.state) == 0.2516
 

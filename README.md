@@ -22,6 +22,7 @@ Turn your devices on and off based on the real-time price of electricity. Perfec
 - **Real-time electricity pricing** — Access current and upcoming electricity prices for your plan directly in Home Assistant.
 - **A ready-to-automate "Planned Run" signal** — A single binary sensor that turns `on` when it's a good time to run your devices, whatever your tariff type.
 - **Smart automations** — Trigger automations based on price thresholds, off-peak windows, or the cheapest upcoming hours.
+- **Your day at a glance** — Today's and tomorrow's lowest, highest and average price, the hours they apply, and when Planned Run next turns on, on time-of-use and dynamic plans.
 - **Feed-in tariffs** — If you have solar panels, track what your exported kWh earn you, right next to what you pay.
 - **Light on the API** — Responses are cached for as long as they stay valid, so restarting Home Assistant costs you nothing against your rate limit.
 - **Massive coverage** — 209 countries and territories, 4,500+ energy providers, and 25,000+ electricity plans supported today.
@@ -117,22 +118,34 @@ For **dynamic** plans, two strategies are available:
 - **Cheapest X% of the day** — the sensor is `on` during the cheapest `X%` of today's hours (e.g. the cheapest 30%).
 - **Cheapest X consecutive hours** — the sensor is `on` during the single cheapest uninterrupted window of `X` hours (great for EV charging or a dishwasher run).
 
+On a dynamic plan, Planned Run is also `on` in **every hour with a negative price**, even outside the hours the strategy picked: using power then earns money. Turn this off under **Configure** if a device should keep to the strategy alone.
+
 ## 📟 Entities
 
-Once configured, the integration creates the following entities:
+Each contract you add becomes a **device**, named after it (for example *EDF - Tempo*). Open it under **Settings → Devices & Services → Selectra** to see all its values on one page, or to add them to a dashboard in one go. It holds the following entities:
 
 | Entity | Type | Description |
 |---|---|---|
 | **Planned Run** | `binary_sensor` | The core entity. `on` = good time to run your devices (see modes above). |
 | **Current Price** | `sensor` | The current electricity price per kWh, in your currency. |
 | **Feed-in Price** | `sensor` *(optional)* | What you are paid per kWh exported. Only created if you qualified with a feed-in tariff. |
+| **Today Lowest / Highest / Average Price** | `sensor` *(time-of-use and dynamic plans)* | Today's prices summed up, per kWh. The average is weighted by time: a one-hour peak counts for one hour. |
+| **Tomorrow Lowest / Highest / Average Price** | `sensor` *(time-of-use and dynamic plans)* | The same for tomorrow. On a dynamic plan they stay `unknown` until the day-ahead prices are out (around 13:00 in Europe). |
+| **Today / Tomorrow Cheapest Hours** | `sensor` *(time-of-use and dynamic plans)* | When the lowest price applies, as text such as `00:00–08:00, 22:00–24:00`. |
+| **Today / Tomorrow Most Expensive Hours** | `sensor` *(time-of-use and dynamic plans)* | When the highest price applies. |
+| **Today / Tomorrow Negative Hours** | `sensor` *(dynamic plans)* | How many hours of the day have a price below zero; `0` on a day without any. The stretches are in the `windows` attribute. |
+| **Negative Price** | `binary_sensor` *(dynamic plans)* | `on` while the price is below zero. |
+| **Negative Feed-in Price** | `binary_sensor` *(with a feed-in tariff)* | `on` while exporting costs money: a signal to stop exporting or charge a battery instead. |
+| **Next Planned Run** | `sensor` *(time-of-use and dynamic plans)* | When Planned Run next turns `on`. |
 | **Provider** | `sensor` *(diagnostic)* | Your electricity provider. |
 | **Offer** | `sensor` *(diagnostic)* | Your offer/plan. Carries rich attributes (category, distributor, off-peak hours, features…). |
 | **Option** | `sensor` *(diagnostic)* | Your pricing option. |
 
-> **⚠️ Entity IDs are built from the entity name in your Home Assistant language, with no `selectra` prefix.** On an English instance you get `binary_sensor.planned_run` and `sensor.current_price`; on a French one, `binary_sensor.marche_planifiee` and `sensor.prix_actuel`.
+> **⚠️ Entity IDs are built from the device name and the entity name in your Home Assistant language.** For a contract called *EDF - Tempo*, an English instance gets `binary_sensor.edf_tempo_planned_run` and `sensor.edf_tempo_current_price`; a French one, `binary_sensor.edf_tempo_marche_planifiee` and `sensor.edf_tempo_prix_actuel`.
 >
-> The examples below use the English IDs. **Check your own** under **Settings → Devices & Services → Selectra → entities**, and adapt them — an automation pointing at an entity that doesn't exist fails silently.
+> Set up before version 1.3.0? Your entities keep the IDs they had, without the device name (`binary_sensor.planned_run`), so your automations keep working. Entities added since, such as the day summary, do carry it.
+>
+> The examples below use the English IDs of *EDF - Tempo*. **Check your own** on the device page, and adapt them — an automation pointing at an entity that doesn't exist fails silently.
 
 ### Useful attributes
 
@@ -143,6 +156,10 @@ Once configured, the integration creates the following entities:
 - `prices` — the full list of upcoming price periods, each with `name`, `price`, `start`, `end`, and `is_active`. Ideal for building charts (see [Visualization](#-visualization)). Periods also carry `feed_in_price` when you have a feed-in tariff.
 
 **`Current Price`** exposes `period_name`, `period_start`, `period_end`, and `next_update`.
+
+**`Cheapest Hours`** and **`Most Expensive Hours`** expose `windows`: each stretch as a `start` and `end` timestamp, for templates and automations.
+
+The day sensors and **`Next Planned Run`** are worked out from the prices the integration already holds: they make no API calls. They move on at midnight.
 
 **`Feed-in Price`** exposes `period_name` plus whatever extras your market defines — grid fees (`feed_in_monthly_fee`, `feed_in_yearly_fee`, `feed_in_yearly_fee_per_kw`), the scheme or band you fall under, and any free-form conditions (`feed_in_extra_text`).
 
@@ -165,12 +182,12 @@ automation:
   - alias: "Battery — charge while import beats export"
     trigger:
       - platform: state
-        entity_id: sensor.current_price
+        entity_id: sensor.edf_tempo_current_price
     condition:
       - condition: template
         value_template: >
-          {{ states('sensor.current_price') | float
-             < states('sensor.feed_in_price') | float }}
+          {{ states('sensor.edf_tempo_current_price') | float
+             < states('sensor.edf_tempo_feed_in_price') | float }}
     action:
       - action: switch.turn_on
         target:
@@ -179,7 +196,7 @@ automation:
 
 ## 🤖 Automation examples
 
-> **Your entity IDs may differ from the examples below.** Check the real IDs under **Settings → Devices & Services → Selectra** and adjust the automations and chart config accordingly.
+> **Your entity IDs differ from the examples below.** Check the real IDs on your Selectra device under **Settings → Devices & Services → Selectra** and adjust the automations and chart config accordingly.
 
 **Run your water heater during the planned (cheap) periods:**
 
@@ -188,7 +205,7 @@ automation:
   - alias: "Water heater — cheap hours only"
     trigger:
       - platform: state
-        entity_id: binary_sensor.planned_run
+        entity_id: binary_sensor.edf_tempo_planned_run
         to: "on"
     action:
       - action: switch.turn_on
@@ -197,7 +214,7 @@ automation:
   - alias: "Water heater — off outside cheap hours"
     trigger:
       - platform: state
-        entity_id: binary_sensor.planned_run
+        entity_id: binary_sensor.edf_tempo_planned_run
         to: "off"
     action:
       - action: switch.turn_off
@@ -212,7 +229,7 @@ automation:
   - alias: "EV charging — below 0.15 /kWh"
     trigger:
       - platform: numeric_state
-        entity_id: sensor.current_price
+        entity_id: sensor.edf_tempo_current_price
         below: 0.15
     action:
       - action: switch.turn_on
@@ -222,14 +239,37 @@ automation:
 
 ## 📊 Visualization
 
-You can plot today's prices using the `prices` attribute of the **Planned Run** sensor — for example with the popular [ApexCharts card](https://github.com/RomRider/apexcharts-card):
+### Your own cards
+
+The sensors work in any card. **An Entities card** with the day summary:
+
+```yaml
+type: entities
+title: Electricity today
+entities:
+  - entity: sensor.edf_tempo_current_price
+    name: Now
+  - entity: sensor.edf_tempo_today_lowest_price
+    name: Lowest today
+  - entity: sensor.edf_tempo_today_cheapest_hours
+    name: Cheapest hours
+  - entity: sensor.edf_tempo_today_highest_price
+    name: Highest today
+  - entity: sensor.edf_tempo_today_most_expensive_hours
+    name: Most expensive hours
+  - entity: sensor.edf_tempo_next_planned_run
+    name: Next planned run
+    format: relative
+```
+
+**A price chart**, from the `prices` attribute of the **Planned Run** sensor, for example with the popular [ApexCharts card](https://github.com/RomRider/apexcharts-card):
 
 ```yaml
 type: custom:apexcharts-card
 header:
   title: Electricity prices today
 series:
-  - entity: binary_sensor.planned_run
+  - entity: binary_sensor.edf_tempo_planned_run
     name: Price
     type: column
     data_generator: |
@@ -239,7 +279,7 @@ series:
 With a feed-in tariff you can plot both sides at once by adding a second series:
 
 ```yaml
-  - entity: binary_sensor.planned_run
+  - entity: binary_sensor.edf_tempo_planned_run
     name: Feed-in
     type: line
     data_generator: |
@@ -278,7 +318,7 @@ This can happen when no price data is available yet for the current day. The int
 Updating doesn't re-run your setup. Reconfigure the integration to be asked — see [Upgrading](#-upgrading). If the question still doesn't appear after reconfiguring, your token's plan or your country isn't covered yet; email **support.home-assistant@selectra.info** and we'll tell you where it stands.
 
 **My automation does nothing, even though the sensor looks right.**
-Check the entity ID. IDs are generated from the entity name in your Home Assistant language and carry no `selectra` prefix — a French instance has `binary_sensor.marche_planifiee`, not `binary_sensor.selectra_planned_run`. An automation pointing at a non-existent entity fails silently. Your real IDs are under **Settings → Devices & Services → Selectra → entities**.
+Check the entity ID. IDs are generated from the device name and the entity name in your Home Assistant language — a French instance with *EDF - Tempo* has `binary_sensor.edf_tempo_marche_planifiee`, not `binary_sensor.selectra_planned_run`; installations from before 1.3.0 keep their IDs without the device name. An automation pointing at a non-existent entity fails silently. Your real IDs are on your Selectra device under **Settings → Devices & Services → Selectra**.
 
 **How often does it update?**
 Polling is dynamic: the integration follows the API's `next_update` hint (at most once a minute, ~every 15 minutes by default) and recalculates the `Planned Run` state locally at each period boundary — so transitions are on time without hammering the API.

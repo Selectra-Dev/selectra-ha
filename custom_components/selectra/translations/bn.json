@@ -42,7 +42,11 @@
         "title": "অপ্টিমাইজেশন কৌশল",
         "description": "আপনার ডিভাইসগুলি চালানোর সেরা সময় কীভাবে নির্ধারণ করবেন তা চয়ন করুন।",
         "data": {
-          "strategy": "কৌশল"
+          "strategy": "কৌশল",
+          "run_when_negative": "মূল্য ঋণাত্মক হলেও চালান"
+        },
+        "data_description": {
+          "run_when_negative": "মূল্য ঋণাত্মক এমন প্রতিটি ঘণ্টায় পরিকল্পিত পরিচালনা চালু থাকে, কৌশলটি যে ঘণ্টাগুলো বেছে নেয় তার বাইরেও।"
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "অপ্টিমাইজেশন কৌশল",
         "description": "আপনার ডিভাইসগুলি চালানোর সেরা সময় কীভাবে নির্ধারণ করবেন তা চয়ন করুন।",
         "data": {
-          "strategy": "কৌশল"
+          "strategy": "কৌশল",
+          "run_when_negative": "মূল্য ঋণাত্মক হলেও চালান"
+        },
+        "data_description": {
+          "run_when_negative": "মূল্য ঋণাত্মক এমন প্রতিটি ঘণ্টায় পরিকল্পিত পরিচালনা চালু থাকে, কৌশলটি যে ঘণ্টাগুলো বেছে নেয় তার বাইরেও।"
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "পরিকল্পিত পরিচালনা"
+      },
+      "negative_price": {
+        "name": "ঋণাত্মক মূল্য"
+      },
+      "negative_feed_in_price": {
+        "name": "ঋণাত্মক ফিড-ইন মূল্য"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "বিকল্প"
+      },
+      "today_lowest_price": {
+        "name": "আজকের সর্বনিম্ন মূল্য"
+      },
+      "today_highest_price": {
+        "name": "আজকের সর্বোচ্চ মূল্য"
+      },
+      "today_average_price": {
+        "name": "আজকের গড় মূল্য"
+      },
+      "tomorrow_lowest_price": {
+        "name": "আগামীকালের সর্বনিম্ন মূল্য"
+      },
+      "tomorrow_highest_price": {
+        "name": "আগামীকালের সর্বোচ্চ মূল্য"
+      },
+      "tomorrow_average_price": {
+        "name": "আগামীকালের গড় মূল্য"
+      },
+      "next_planned_run": {
+        "name": "পরবর্তী পরিকল্পিত পরিচালনা"
+      },
+      "today_cheapest_hours": {
+        "name": "আজকের সবচেয়ে সস্তা সময়"
+      },
+      "today_most_expensive_hours": {
+        "name": "আজকের সবচেয়ে দামি সময়"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "আগামীকালের সবচেয়ে সস্তা সময়"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "আগামীকালের সবচেয়ে দামি সময়"
+      },
+      "today_negative_hours": {
+        "name": "আজকের ঋণাত্মক মূল্যের ঘণ্টা"
+      },
+      "tomorrow_negative_hours": {
+        "name": "আগামীকালের ঋণাত্মক মূল্যের ঘণ্টা"
       }
     }
   }

@@ -42,7 +42,11 @@
         "title": "Στρατηγική βελτιστοποίησης",
         "description": "Επιλέξτε πώς θα καθοριστεί η καλύτερη ώρα λειτουργίας των συσκευών σας.",
         "data": {
-          "strategy": "Στρατηγική"
+          "strategy": "Στρατηγική",
+          "run_when_negative": "Λειτουργία και όταν η τιμή είναι αρνητική"
+        },
+        "data_description": {
+          "run_when_negative": "Η προγραμματισμένη λειτουργία είναι ενεργή και σε κάθε ώρα με αρνητική τιμή, ακόμη και εκτός των ωρών που επιλέγει η στρατηγική."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Στρατηγική βελτιστοποίησης",
         "description": "Επιλέξτε πώς θα καθοριστεί η καλύτερη ώρα λειτουργίας των συσκευών σας.",
         "data": {
-          "strategy": "Στρατηγική"
+          "strategy": "Στρατηγική",
+          "run_when_negative": "Λειτουργία και όταν η τιμή είναι αρνητική"
+        },
+        "data_description": {
+          "run_when_negative": "Η προγραμματισμένη λειτουργία είναι ενεργή και σε κάθε ώρα με αρνητική τιμή, ακόμη και εκτός των ωρών που επιλέγει η στρατηγική."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Προγραμματισμένη λειτουργία"
+      },
+      "negative_price": {
+        "name": "Αρνητική τιμή"
+      },
+      "negative_feed_in_price": {
+        "name": "Αρνητική τιμή έγχυσης"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Επιλογή"
+      },
+      "today_lowest_price": {
+        "name": "Χαμηλότερη τιμή σήμερα"
+      },
+      "today_highest_price": {
+        "name": "Υψηλότερη τιμή σήμερα"
+      },
+      "today_average_price": {
+        "name": "Μέση τιμή σήμερα"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Χαμηλότερη τιμή αύριο"
+      },
+      "tomorrow_highest_price": {
+        "name": "Υψηλότερη τιμή αύριο"
+      },
+      "tomorrow_average_price": {
+        "name": "Μέση τιμή αύριο"
+      },
+      "next_planned_run": {
+        "name": "Επόμενη προγραμματισμένη λειτουργία"
+      },
+      "today_cheapest_hours": {
+        "name": "Φθηνότερες ώρες σήμερα"
+      },
+      "today_most_expensive_hours": {
+        "name": "Ακριβότερες ώρες σήμερα"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Φθηνότερες ώρες αύριο"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Ακριβότερες ώρες αύριο"
+      },
+      "today_negative_hours": {
+        "name": "Ώρες αρνητικής τιμής σήμερα"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Ώρες αρνητικής τιμής αύριο"
       }
     }
   }

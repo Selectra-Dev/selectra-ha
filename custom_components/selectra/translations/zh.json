@@ -42,7 +42,11 @@
         "title": "优化策略",
         "description": "选择如何确定设备运行的最佳时间。",
         "data": {
-          "strategy": "策略"
+          "strategy": "策略",
+          "run_when_negative": "电价为负时也运行"
+        },
+        "data_description": {
+          "run_when_negative": "电价为负的每个小时，即使不在策略选择的时段内，计划运行也会开启。"
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "优化策略",
         "description": "选择如何确定设备运行的最佳时间。",
         "data": {
-          "strategy": "策略"
+          "strategy": "策略",
+          "run_when_negative": "电价为负时也运行"
+        },
+        "data_description": {
+          "run_when_negative": "电价为负的每个小时，即使不在策略选择的时段内，计划运行也会开启。"
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "计划运行"
+      },
+      "negative_price": {
+        "name": "负电价"
+      },
+      "negative_feed_in_price": {
+        "name": "负上网电价"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "选项"
+      },
+      "today_lowest_price": {
+        "name": "今日最低价格"
+      },
+      "today_highest_price": {
+        "name": "今日最高价格"
+      },
+      "today_average_price": {
+        "name": "今日平均价格"
+      },
+      "tomorrow_lowest_price": {
+        "name": "明日最低价格"
+      },
+      "tomorrow_highest_price": {
+        "name": "明日最高价格"
+      },
+      "tomorrow_average_price": {
+        "name": "明日平均价格"
+      },
+      "next_planned_run": {
+        "name": "下次计划运行"
+      },
+      "today_cheapest_hours": {
+        "name": "今日最便宜时段"
+      },
+      "today_most_expensive_hours": {
+        "name": "今日最贵时段"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "明日最便宜时段"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "明日最贵时段"
+      },
+      "today_negative_hours": {
+        "name": "今日负电价时长"
+      },
+      "tomorrow_negative_hours": {
+        "name": "明日负电价时长"
       }
     }
   }

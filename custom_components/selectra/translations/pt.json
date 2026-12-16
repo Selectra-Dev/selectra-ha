@@ -42,7 +42,11 @@
         "title": "Estratégia de otimização",
         "description": "Escolha como determinar o melhor horário para os seus dispositivos funcionarem.",
         "data": {
-          "strategy": "Estratégia"
+          "strategy": "Estratégia",
+          "run_when_negative": "Funcionar também com preço negativo"
+        },
+        "data_description": {
+          "run_when_negative": "O funcionamento planeado também fica ligado em cada hora com preço negativo, mesmo fora das horas escolhidas pela estratégia."
         }
       },
       "strategy_value": {
@@ -82,7 +86,11 @@
         "title": "Estratégia de otimização",
         "description": "Escolha como determinar o melhor horário para os seus dispositivos funcionarem.",
         "data": {
-          "strategy": "Estratégia"
+          "strategy": "Estratégia",
+          "run_when_negative": "Funcionar também com preço negativo"
+        },
+        "data_description": {
+          "run_when_negative": "O funcionamento planeado também fica ligado em cada hora com preço negativo, mesmo fora das horas escolhidas pela estratégia."
         }
       },
       "strategy_value": {
@@ -114,6 +122,12 @@
     "binary_sensor": {
       "planned_run": {
         "name": "Funcionamento planeado"
+      },
+      "negative_price": {
+        "name": "Preço negativo"
+      },
+      "negative_feed_in_price": {
+        "name": "Preço de injeção negativo"
       }
     },
     "sensor": {
@@ -128,6 +142,45 @@
       },
       "option": {
         "name": "Opção"
+      },
+      "today_lowest_price": {
+        "name": "Preço mais baixo hoje"
+      },
+      "today_highest_price": {
+        "name": "Preço mais alto hoje"
+      },
+      "today_average_price": {
+        "name": "Preço médio hoje"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Preço mais baixo amanhã"
+      },
+      "tomorrow_highest_price": {
+        "name": "Preço mais alto amanhã"
+      },
+      "tomorrow_average_price": {
+        "name": "Preço médio amanhã"
+      },
+      "next_planned_run": {
+        "name": "Próximo funcionamento planeado"
+      },
+      "today_cheapest_hours": {
+        "name": "Horas mais baratas hoje"
+      },
+      "today_most_expensive_hours": {
+        "name": "Horas mais caras hoje"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Horas mais baratas amanhã"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Horas mais caras amanhã"
+      },
+      "today_negative_hours": {
+        "name": "Horas com preço negativo hoje"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Horas com preço negativo amanhã"
       }
     }
   }
