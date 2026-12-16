@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "תעריף הזנה שלילי"
+      },
+      "critical_peak_now": {
+        "name": "שיא קריטי עכשיו"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "מחיר הזנה"
+      },
+      "peak_day_today": {
+        "name": "יום שיא היום",
+        "state": {
+          "blue": "כחול",
+          "bonus": "Bonus",
+          "critical": "קריטי",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "יום EJP",
+          "equilibre": "Équilibre",
+          "event": "אירוע",
+          "high": "גבוה",
+          "low": "נמוך",
+          "no_event": "אין אירוע",
+          "normal": "רגיל",
+          "not_ejp": "יום רגיל",
+          "peak": "שיא",
+          "red": "אדום",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "רגיל",
+          "white": "לבן"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "יום שיא מחר",
+        "state": {
+          "blue": "כחול",
+          "bonus": "Bonus",
+          "critical": "קריטי",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "יום EJP",
+          "equilibre": "Équilibre",
+          "event": "אירוע",
+          "high": "גבוה",
+          "low": "נמוך",
+          "no_event": "אין אירוע",
+          "normal": "רגיל",
+          "not_ejp": "יום רגיל",
+          "peak": "שיא",
+          "red": "אדום",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "רגיל",
+          "white": "לבן"
+        }
       }
     }
   },

@@ -10,6 +10,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_QUALIFICATION_INPUTS,
@@ -21,6 +22,7 @@ from .const import (
 )
 from .coordinator import SelectraCoordinator, SelectraData
 from .entity import selectra_device_info
+from .peak import PeakDays
 
 
 async def async_setup_entry(
@@ -50,7 +52,45 @@ async def async_setup_entry(
             )
         )
 
+    # A utility's critical peak events come with their hours; Tempo and EJP
+    # days do not, so only the former get a sensor that is on during them.
+    calendar = coordinator.peak_calendar
+    if calendar and PeakDays.of(hass).has_events(calendar):
+        entities.append(SelectraCriticalPeakNowSensor(PeakDays.of(hass), coordinator, entry))
+
     async_add_entities(entities)
+
+
+class SelectraCriticalPeakNowSensor(CoordinatorEntity[PeakDays], BinarySensorEntity):
+    """On during a critical peak event of the contract's utility."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "critical_peak_now"
+    _attr_icon = "mdi:flash-alert"
+
+    def __init__(
+        self, peak_days: PeakDays, coordinator: SelectraCoordinator, entry: ConfigEntry
+    ) -> None:
+        super().__init__(peak_days)
+        self._calendar = coordinator.peak_calendar
+        self._attr_unique_id = f"{entry.entry_id}_critical_peak_now"
+        self._attr_device_info = selectra_device_info(coordinator, entry)
+
+    @property
+    def is_on(self) -> bool | None:
+        if self.coordinator.day(self._calendar, 0) is None:
+            return None
+        return self.coordinator.event_now(self._calendar) is not None
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        """The event going on, else the next one announced."""
+        now = dt_util.now()
+        upcoming = [w for w in self.coordinator.events(self._calendar, now) if w[1] > now]
+        if not upcoming:
+            return {}
+        start, end = upcoming[0]
+        return {"start": start.isoformat(), "end": end.isoformat()}
 
 
 class SelectraPlannedRunSensor(

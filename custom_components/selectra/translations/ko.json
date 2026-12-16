@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "마이너스 판매 단가"
+      },
+      "critical_peak_now": {
+        "name": "현재 긴급 피크"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "판매 단가"
+      },
+      "peak_day_today": {
+        "name": "오늘 피크일",
+        "state": {
+          "blue": "파랑",
+          "bonus": "Bonus",
+          "critical": "긴급",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP 일",
+          "equilibre": "Équilibre",
+          "event": "이벤트",
+          "high": "높음",
+          "low": "낮음",
+          "no_event": "이벤트 없음",
+          "normal": "보통",
+          "not_ejp": "평일",
+          "peak": "피크",
+          "red": "빨강",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "표준",
+          "white": "흰색"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "내일 피크일",
+        "state": {
+          "blue": "파랑",
+          "bonus": "Bonus",
+          "critical": "긴급",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP 일",
+          "equilibre": "Équilibre",
+          "event": "이벤트",
+          "high": "높음",
+          "low": "낮음",
+          "no_event": "이벤트 없음",
+          "normal": "보통",
+          "not_ejp": "평일",
+          "peak": "피크",
+          "red": "빨강",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "표준",
+          "white": "흰색"
+        }
       }
     }
   },

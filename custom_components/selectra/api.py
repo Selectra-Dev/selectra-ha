@@ -190,3 +190,7 @@ class SelectraApiClient:
             raise SelectraRequalificationError(requalification_reason)
 
         return data
+
+    async def get_demand_response(self) -> dict[str, Any]:
+        """Call GET /planning/demand-response: today's and tomorrow's day of every calendar."""
+        return await self._request("GET", "/planning/demand-response")

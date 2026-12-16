@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+import logging
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 
 from .cache import SelectraCache
-from .const import CONF_QUALIFICATION_INPUTS, DOMAIN
+from .card import async_register_card
+from .const import CONF_QUALIFICATION_INPUTS, CONF_TOKEN, DOMAIN
 from .coordinator import SelectraCoordinator, requalification_issue_id
+from .peak import DATA_KEY, PeakDays
+
+_LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
@@ -33,7 +39,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][entry.entry_id] = coordinator
 
+    if coordinator.peak_calendar:
+        await PeakDays.of(hass).async_follow(
+            entry.entry_id,
+            entry.data[CONF_TOKEN],
+            coordinator.peak_calendar,
+            coordinator.async_peak_day_announced,
+        )
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    try:
+        await async_register_card(hass)
+    except Exception:  # noqa: BLE001 - the card is extra, the sensors are not
+        _LOGGER.warning("Could not load the Selectra card", exc_info=True)
 
     return True
 
@@ -43,6 +61,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
         hass.data[DOMAIN].pop(entry.entry_id, None)
+        if DATA_KEY in hass.data:
+            hass.data[DATA_KEY].async_unfollow(entry.entry_id)
     return unload_ok
 
 

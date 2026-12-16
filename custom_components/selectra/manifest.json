@@ -1,6 +1,7 @@
 {
   "domain": "selectra",
   "name": "Selectra",
+  "after_dependencies": ["frontend", "http"],
   "codeowners": ["@aurian"],
   "config_flow": true,
   "dependencies": [],

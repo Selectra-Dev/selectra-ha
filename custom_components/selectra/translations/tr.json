@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Negatif satış fiyatı"
+      },
+      "critical_peak_now": {
+        "name": "Şu an kritik zirve"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "Satış fiyatı"
+      },
+      "peak_day_today": {
+        "name": "Bugün zirve günü",
+        "state": {
+          "blue": "Mavi",
+          "bonus": "Bonus",
+          "critical": "Kritik",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP günü",
+          "equilibre": "Équilibre",
+          "event": "Olay",
+          "high": "Yüksek",
+          "low": "Düşük",
+          "no_event": "Olay yok",
+          "normal": "Normal",
+          "not_ejp": "Normal gün",
+          "peak": "Zirve",
+          "red": "Kırmızı",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standart",
+          "white": "Beyaz"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Yarın zirve günü",
+        "state": {
+          "blue": "Mavi",
+          "bonus": "Bonus",
+          "critical": "Kritik",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP günü",
+          "equilibre": "Équilibre",
+          "event": "Olay",
+          "high": "Yüksek",
+          "low": "Düşük",
+          "no_event": "Olay yok",
+          "normal": "Normal",
+          "not_ejp": "Normal gün",
+          "peak": "Zirve",
+          "red": "Kırmızı",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standart",
+          "white": "Beyaz"
+        }
       }
     }
   },

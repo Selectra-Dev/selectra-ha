@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "ราคาขายไฟคืนติดลบ"
+      },
+      "critical_peak_now": {
+        "name": "พีควิกฤตตอนนี้"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "feed_in_price": {
         "name": "ราคาขายไฟคืน"
+      },
+      "peak_day_today": {
+        "name": "วันพีควันนี้",
+        "state": {
+          "blue": "น้ำเงิน",
+          "bonus": "Bonus",
+          "critical": "วิกฤต",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "วัน EJP",
+          "equilibre": "Équilibre",
+          "event": "เหตุการณ์",
+          "high": "สูง",
+          "low": "ต่ำ",
+          "no_event": "ไม่มีเหตุการณ์",
+          "normal": "ปกติ",
+          "not_ejp": "วันปกติ",
+          "peak": "พีค",
+          "red": "แดง",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "มาตรฐาน",
+          "white": "ขาว"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "วันพีคพรุ่งนี้",
+        "state": {
+          "blue": "น้ำเงิน",
+          "bonus": "Bonus",
+          "critical": "วิกฤต",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "วัน EJP",
+          "equilibre": "Équilibre",
+          "event": "เหตุการณ์",
+          "high": "สูง",
+          "low": "ต่ำ",
+          "no_event": "ไม่มีเหตุการณ์",
+          "normal": "ปกติ",
+          "not_ejp": "วันปกติ",
+          "peak": "พีค",
+          "red": "แดง",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "มาตรฐาน",
+          "white": "ขาว"
+        }
       }
     }
   },

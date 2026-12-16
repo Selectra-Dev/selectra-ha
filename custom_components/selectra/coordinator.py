@@ -29,6 +29,7 @@ from .api import (
     normalize_details,
 )
 from .cache import SelectraCache
+from .peak import follows_calendar
 from .const import (
     CACHE_DETAILS,
     CACHE_PRICES,
@@ -152,6 +153,16 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
     @property
     def details(self) -> dict[str, Any]:
         return self._details
+
+    @property
+    def peak_calendar(self) -> str | None:
+        """The published peak-day calendar this contract follows (Tempo, a utility's events)."""
+        return follows_calendar(self._details, self._entry.data.get(CONF_QUALIFICATION_INPUTS))
+
+    async def async_peak_day_announced(self) -> None:
+        """A peak day was announced: the prices held may predate it, so fetch them again."""
+        await self._cache.async_forget(CACHE_PRICES)
+        await self.async_request_refresh()
 
     async def _async_setup(self) -> None:
         """Fetch initial details data. Called once before the first poll."""

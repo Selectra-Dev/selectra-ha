@@ -165,6 +165,9 @@
       },
       "negative_feed_in_price": {
         "name": "Negative Feed-in Price"
+      },
+      "critical_peak_now": {
+        "name": "Critical peak now"
       }
     },
     "sensor": {
@@ -221,6 +224,54 @@
       },
       "tomorrow_negative_hours": {
         "name": "Tomorrow Negative Hours"
+      },
+      "peak_day_today": {
+        "name": "Peak day today",
+        "state": {
+          "blue": "Blue",
+          "bonus": "Bonus",
+          "critical": "Critical",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP day",
+          "equilibre": "Équilibre",
+          "event": "Event",
+          "high": "High",
+          "low": "Low",
+          "no_event": "No event",
+          "normal": "Normal",
+          "not_ejp": "Normal day",
+          "peak": "Peak",
+          "red": "Red",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "White"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Peak day tomorrow",
+        "state": {
+          "blue": "Blue",
+          "bonus": "Bonus",
+          "critical": "Critical",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP day",
+          "equilibre": "Équilibre",
+          "event": "Event",
+          "high": "High",
+          "low": "Low",
+          "no_event": "No event",
+          "normal": "Normal",
+          "not_ejp": "Normal day",
+          "peak": "Peak",
+          "red": "Red",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "White"
+        }
       }
     }
   },

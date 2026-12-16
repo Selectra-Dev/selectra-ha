@@ -137,6 +137,8 @@ Each contract you add becomes a **device**, named after it (for example *EDF - T
 | **Negative Price** | `binary_sensor` *(dynamic plans)* | `on` while the price is below zero. |
 | **Negative Feed-in Price** | `binary_sensor` *(with a feed-in tariff)* | `on` while exporting costs money: a signal to stop exporting or charge a battery instead. |
 | **Next Planned Run** | `sensor` *(time-of-use and dynamic plans)* | When Planned Run next turns `on`. |
+| **Peak Day Today / Tomorrow** | `sensor` *(offers with a published peak-day calendar)* | The day on your offer's calendar: Tempo `blue` / `white` / `red`, `ejp` or `not_ejp`, a US or Canadian utility's `event` or `no_event` (OG&E: `low` / `standard` / `high` / `critical`), and the other French day types. `unknown` until the day is announced. |
+| **Critical Peak Now** | `binary_sensor` *(US and Canadian critical peak calendars)* | `on` during a critical peak event: a signal to switch heavy devices off. |
 | **Provider** | `sensor` *(diagnostic)* | Your electricity provider. |
 | **Offer** | `sensor` *(diagnostic)* | Your offer/plan. Carries rich attributes (category, distributor, off-peak hours, features…). |
 | **Option** | `sensor` *(diagnostic)* | Your pricing option. |
@@ -160,6 +162,8 @@ Each contract you add becomes a **device**, named after it (for example *EDF - T
 **`Cheapest Hours`** and **`Most Expensive Hours`** expose `windows`: each stretch as a `start` and `end` timestamp, for templates and automations.
 
 The day sensors and **`Next Planned Run`** are worked out from the prices the integration already holds: they make no API calls. They move on at midnight.
+
+**`Peak Day Today / Tomorrow`** expose `calendar`, `date` and, for an event, `events` (each with `start`, `end` and `level`). **`Critical Peak Now`** exposes `start` and `end` of the event going on, else the next one announced. Only offers whose calendar is published get them: a utility that tells enrolled customers only has nothing to read. All contracts share one API call, made only when a day can have been announced (tomorrow's day from the afternoon until it is out, or at the published time in France), so about one a day.
 
 **`Feed-in Price`** exposes `period_name` plus whatever extras your market defines — grid fees (`feed_in_monthly_fee`, `feed_in_yearly_fee`, `feed_in_yearly_fee_per_kw`), the scheme or band you fall under, and any free-form conditions (`feed_in_extra_text`).
 
@@ -238,6 +242,56 @@ automation:
 ```
 
 ## 📊 Visualization
+
+### The Selectra card
+
+The integration comes with its own dashboard card, nothing else to install. Edit a dashboard → **Add card** → search for **Selectra**, and pick your contract's **Planned Run** sensor.
+
+It shows, for today and (once published) tomorrow:
+
+- **the price now**, coloured by how it compares with the rest of the day;
+- **the average**, **the cheapest and most expensive price with their hours**, the **negative-price hours** if there are any, and **the next planned run**;
+- **the peak day**, on an offer with a peak-day calendar: the Tempo colour, the EJP day or a utility's critical peak event with its hours. An event's hours are shaded over the bars, under a red line;
+- **a bar per price period**: green for the cheap third of the day, orange in between, red for the expensive third, blue below zero. Planned Run is marked under the bars and a dotted line shows the time now. Tap or hover a bar for its hours and price; a dashed line follows your feed-in rate if you have one.
+
+```yaml
+type: custom:selectra-card
+entity: binary_sensor.edf_tempo_planned_run
+title: My electricity   # optional; defaults to the contract's name
+```
+
+### A ready-made Selectra dashboard
+
+**Settings → Dashboards → Add dashboard → Selectra** (under *Community dashboards*) builds a page with every contract side by side: a price badge per contract at the top, then for each contract the Selectra card, its price over the last 7 days (on dynamic plans; a flat or time-of-use price repeats itself every day) and Planned Run over the last 2 days. It follows your contracts by itself: add or remove one and the page changes with it.
+
+Open the dashboard and select ✏️ to choose what it shows: which contracts (empty means all of them), the badges, and per contract each block on or off — the card, the price history, the Planned Run history, the peak days (on contracts with a peak-day calendar) and a list with the contract's provider, offer and option (off by default).
+
+```yaml
+strategy:
+  type: custom:selectra
+  contracts: []              # device IDs; empty = every contract
+  show_badges: true
+  show_details: true         # optional: a block for every contract at once
+  per_contract:              # optional: one contract's own choice
+    <device_id>:
+      show_price_history: true
+```
+
+The blocks are `show_card`, `show_price_history`, `show_run_history`, `show_peak_days` and `show_details`.
+
+### A Selectra section
+
+In a dashboard of the *Sections* kind, the same blocks for one contract: edit the dashboard → **Create section** → **Automatic section** → **Selectra**, pick the contract and switch blocks on or off. The price badges are left out, as badges sit at the top of a page, not in a section.
+
+### The price badge
+
+Edit a dashboard → **Add badge** → **By badge** → **Selectra**: a small pill with the price now, its flash icon coloured from cheap to expensive like the card. Tap it for the price history.
+
+```yaml
+type: custom:selectra-price-badge
+entity: binary_sensor.edf_tempo_planned_run
+title: EDF   # optional; defaults to the provider
+```
 
 ### Your own cards
 
