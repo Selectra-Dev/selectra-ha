@@ -59,6 +59,39 @@
       "reconfigure_successful": "Configuratie succesvol bijgewerkt."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Selecteer actieve perioden",
+        "description": "Selecteer de perioden waarin je apparaten moeten draaien. De sensor 'Gepland gebruik' zal actief zijn tijdens deze perioden.",
+        "data": {
+          "selected_periods": "Actieve perioden"
+        }
+      },
+      "strategy": {
+        "title": "Optimalisatiestrategie",
+        "description": "Kies hoe het beste moment voor je apparaten wordt bepaald.",
+        "data": {
+          "strategy": "Strategie"
+        }
+      },
+      "strategy_value": {
+        "title": "Strategieconfiguratie",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Waarde"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Voer een waarde in tussen 1 en 100.",
+      "invalid_hours": "Voer een waarde in tussen 1 en 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Uw aanbod heeft één vaste prijs, dus er valt niets in te stellen: Gepland gebruik staat altijd aan.",
+      "not_loaded": "De integratie heeft haar gegevens nog niet geladen. Wacht even en probeer het opnieuw."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

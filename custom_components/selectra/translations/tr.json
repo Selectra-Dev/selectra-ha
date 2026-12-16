@@ -59,6 +59,39 @@
       "reconfigure_successful": "Yapılandırma başarıyla güncellendi."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Aktif Dönemleri Seçin",
+        "description": "Cihazlarınızın çalışması gereken dönemleri işaretleyin. 'Planlı çalışma' sensörü bu dönemlerde aktif olacaktır.",
+        "data": {
+          "selected_periods": "Aktif dönemler"
+        }
+      },
+      "strategy": {
+        "title": "Optimizasyon Stratejisi",
+        "description": "Cihazlarınızı çalıştırmak için en iyi zamanın nasıl belirleneceğini seçin.",
+        "data": {
+          "strategy": "Strateji"
+        }
+      },
+      "strategy_value": {
+        "title": "Strateji Yapılandırması",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Değer"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Lütfen 1 ile 100 arasında bir değer girin.",
+      "invalid_hours": "Lütfen 1 ile 24 arasında bir değer girin."
+    },
+    "abort": {
+      "nothing_to_configure": "Teklifinizin tek bir sabit fiyatı var, bu yüzden ayarlanacak bir şey yok: Planlı çalışma her zaman açık.",
+      "not_loaded": "Entegrasyon verilerini henüz yüklemedi. Biraz bekleyip tekrar deneyin."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

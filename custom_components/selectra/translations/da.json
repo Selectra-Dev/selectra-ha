@@ -59,6 +59,39 @@
       "reconfigure_successful": "Konfigurationen er opdateret."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Vælg aktive perioder",
+        "description": "Markér de perioder, hvor dine enheder skal køre. Sensoren 'Planlagt drift' vil være aktiv i disse perioder.",
+        "data": {
+          "selected_periods": "Aktive perioder"
+        }
+      },
+      "strategy": {
+        "title": "Optimeringsstrategi",
+        "description": "Vælg hvordan det bedste tidspunkt for dine enheder bestemmes.",
+        "data": {
+          "strategy": "Strategi"
+        }
+      },
+      "strategy_value": {
+        "title": "Strategikonfiguration",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Værdi"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Indtast en værdi mellem 1 og 100.",
+      "invalid_hours": "Indtast en værdi mellem 1 og 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Dit tilbud har én fast pris, så der er intet at indstille: Planlagt drift er altid tændt.",
+      "not_loaded": "Integrationen har ikke indlæst sine data endnu. Vent et øjeblik, og prøv igen."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

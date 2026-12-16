@@ -88,6 +88,39 @@
       "rate_limited": "Selectra APIへのリクエストが多すぎます。しばらく待ってから、もう一度お試しください。"
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "アクティブ期間の選択",
+        "description": "デバイスを稼働させる期間にチェックを入れてください。'計画稼働'センサーがこれらの期間中にアクティブになります。",
+        "data": {
+          "selected_periods": "アクティブ期間"
+        }
+      },
+      "strategy": {
+        "title": "最適化戦略",
+        "description": "デバイスを稼働させる最適な時間帯の決定方法を選択してください。",
+        "data": {
+          "strategy": "戦略"
+        }
+      },
+      "strategy_value": {
+        "title": "戦略の設定",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "値"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "1から100の間の値を入力してください。",
+      "invalid_hours": "1から24の間の値を入力してください。"
+    },
+    "abort": {
+      "nothing_to_configure": "このプランは単一の固定料金のため、設定する項目はありません。計画稼働は常にオンです。",
+      "not_loaded": "統合はまだデータを読み込んでいません。少し待ってから、もう一度お試しください。"
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

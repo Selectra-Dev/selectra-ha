@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Configure screen.** Select the integration → **Configure** to change what Planned Run follows without setting up again: the active periods on a classic plan, the strategy and its value on a dynamic one. It reads the offer the integration already holds, so it makes no API call, and Planned Run follows as soon as you save. A flat-rate plan has nothing to set and says so. Reconfiguring the contract replaces what was chosen here.
+
+---
+
 ## [1.2.4] - 2026-11-20
 
 ### Fixed

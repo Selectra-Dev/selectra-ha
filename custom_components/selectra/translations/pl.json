@@ -59,6 +59,39 @@
       "reconfigure_successful": "Konfiguracja została pomyślnie zaktualizowana."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Wybierz aktywne okresy",
+        "description": "Zaznacz okresy, w których Twoje urządzenia powinny działać. Czujnik 'Zaplanowane uruchomienie' będzie aktywny w tych okresach.",
+        "data": {
+          "selected_periods": "Aktywne okresy"
+        }
+      },
+      "strategy": {
+        "title": "Strategia optymalizacji",
+        "description": "Wybierz sposób określania najlepszego czasu pracy urządzeń.",
+        "data": {
+          "strategy": "Strategia"
+        }
+      },
+      "strategy_value": {
+        "title": "Konfiguracja strategii",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Wartość"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Wprowadź wartość od 1 do 100.",
+      "invalid_hours": "Wprowadź wartość od 1 do 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Twoja oferta ma jedną stałą cenę, więc nie ma nic do ustawienia: Zaplanowane uruchomienie jest zawsze włączone.",
+      "not_loaded": "Integracja nie wczytała jeszcze danych. Poczekaj chwilę i spróbuj ponownie."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

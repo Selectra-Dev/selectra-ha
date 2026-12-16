@@ -59,6 +59,39 @@
       "reconfigure_successful": "Configuração atualizada com sucesso."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Selecionar períodos ativos",
+        "description": "Selecione os períodos durante os quais os seus dispositivos devem funcionar. O sensor 'Funcionamento planeado' estará ativo durante estes períodos.",
+        "data": {
+          "selected_periods": "Períodos ativos"
+        }
+      },
+      "strategy": {
+        "title": "Estratégia de otimização",
+        "description": "Escolha como determinar o melhor horário para os seus dispositivos funcionarem.",
+        "data": {
+          "strategy": "Estratégia"
+        }
+      },
+      "strategy_value": {
+        "title": "Configuração da estratégia",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Valor"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Introduza um valor entre 1 e 100.",
+      "invalid_hours": "Introduza um valor entre 1 e 24."
+    },
+    "abort": {
+      "nothing_to_configure": "A sua oferta tem um preço único, por isso não há nada a configurar: Funcionamento planeado está sempre ativo.",
+      "not_loaded": "A integração ainda não carregou os dados. Aguarde um momento e tente novamente."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

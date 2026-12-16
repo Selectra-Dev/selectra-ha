@@ -59,6 +59,39 @@
       "reconfigure_successful": "Konfiguration erfolgreich aktualisiert."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Aktive Zeiträume auswählen",
+        "description": "Wählen Sie die Zeiträume aus, in denen Ihre Geräte laufen sollen. Der Sensor 'Geplanter Betrieb' wird während dieser Zeiträume aktiv sein.",
+        "data": {
+          "selected_periods": "Aktive Zeiträume"
+        }
+      },
+      "strategy": {
+        "title": "Optimierungsstrategie",
+        "description": "Wählen Sie, wie der beste Zeitpunkt für Ihre Geräte bestimmt werden soll.",
+        "data": {
+          "strategy": "Strategie"
+        }
+      },
+      "strategy_value": {
+        "title": "Strategiekonfiguration",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Wert"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Bitte geben Sie einen Wert zwischen 1 und 100 ein.",
+      "invalid_hours": "Bitte geben Sie einen Wert zwischen 1 und 24 ein."
+    },
+    "abort": {
+      "nothing_to_configure": "Ihr Tarif hat einen einheitlichen Preis, daher gibt es nichts einzustellen: Geplanter Betrieb ist immer an.",
+      "not_loaded": "Die Integration hat ihre Daten noch nicht geladen. Warten Sie einen Moment und versuchen Sie es erneut."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

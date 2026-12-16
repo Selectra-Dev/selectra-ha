@@ -59,6 +59,39 @@
       "reconfigure_successful": "ההגדרות עודכנו בהצלחה."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "בחירת תקופות פעילות",
+        "description": "סמנו את התקופות שבהן המכשירים שלכם צריכים לפעול. חיישן 'הפעלה מתוכננת' יהיה פעיל במהלך תקופות אלו.",
+        "data": {
+          "selected_periods": "תקופות פעילות"
+        }
+      },
+      "strategy": {
+        "title": "אסטרטגיית אופטימיזציה",
+        "description": "בחר כיצד לקבוע את הזמן הטוב ביותר להפעלת המכשירים שלך.",
+        "data": {
+          "strategy": "אסטרטגיה"
+        }
+      },
+      "strategy_value": {
+        "title": "הגדרת אסטרטגיה",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "ערך"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "הזן ערך בין 1 ל-100.",
+      "invalid_hours": "הזן ערך בין 1 ל-24."
+    },
+    "abort": {
+      "nothing_to_configure": "למבצע שלך יש מחיר קבוע אחד, כך שאין מה להגדיר: הפעלה מתוכננת פעילה תמיד.",
+      "not_loaded": "השילוב עדיין לא טען את הנתונים שלו. המתן רגע ונסה שוב."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

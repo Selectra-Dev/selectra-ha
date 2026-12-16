@@ -59,6 +59,39 @@
       "reconfigure_successful": "Configurația a fost actualizată cu succes."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Selectați perioadele active",
+        "description": "Bifați perioadele în care dispozitivele dvs. ar trebui să funcționeze. Senzorul 'Funcționare planificată' va fi activ în aceste perioade.",
+        "data": {
+          "selected_periods": "Perioade active"
+        }
+      },
+      "strategy": {
+        "title": "Strategie de optimizare",
+        "description": "Alegeți cum să se determine cel mai bun moment pentru funcționarea dispozitivelor dvs.",
+        "data": {
+          "strategy": "Strategie"
+        }
+      },
+      "strategy_value": {
+        "title": "Configurarea strategiei",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Valoare"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Introduceți o valoare între 1 și 100.",
+      "invalid_hours": "Introduceți o valoare între 1 și 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Oferta dvs. are un preț unic, deci nu este nimic de setat: Funcționare planificată este mereu activă.",
+      "not_loaded": "Integrarea nu și-a încărcat încă datele. Așteptați puțin, apoi încercați din nou."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

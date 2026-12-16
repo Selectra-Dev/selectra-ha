@@ -7,8 +7,13 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
-from homeassistant.core import HomeAssistant
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlowWithReload,
+)
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     BooleanSelector,
@@ -277,6 +282,110 @@ def _cast_select_values(
     return result
 
 
+def _periods_schema(
+    features: list[dict[str, Any]], default: list[str] | None = None
+) -> vol.Schema:
+    """The period choice, offered as line keys with their names as labels.
+
+    The choice is stored as line keys, which no language or renamed line
+    changes; the price slots carry the same key. Some catalogues leave a
+    feature unnamed (display_name NULL, in Australia for one): its key is
+    shown instead, or the form cannot render.
+    """
+    period_options: list[SelectOptionDict] = []
+    for f in features:
+        name = f.get("name") or f.get("key")
+        value = f.get("key") or name
+        if value and value not in {o["value"] for o in period_options}:
+            period_options.append(SelectOptionDict(value=value, label=name))
+
+    known = {o["value"] for o in period_options}
+    marker = (
+        vol.Required("selected_periods", default=[v for v in default if v in known])
+        if default
+        else vol.Required("selected_periods")
+    )
+    return vol.Schema(
+        {
+            marker: SelectSelector(
+                SelectSelectorConfig(
+                    options=period_options,
+                    multiple=True,
+                    mode=SelectSelectorMode.LIST,
+                )
+            )
+        }
+    )
+
+
+def _strategy_schema(default: str | None = None) -> vol.Schema:
+    """The choice between the two dynamic strategies."""
+    marker = (
+        vol.Required("strategy", default=default)
+        if default
+        else vol.Required("strategy")
+    )
+    return vol.Schema(
+        {
+            marker: SelectSelector(
+                SelectSelectorConfig(
+                    options=[
+                        STRATEGY_CHEAPEST_PERCENT,
+                        STRATEGY_CHEAPEST_CONSECUTIVE,
+                    ],
+                    translation_key="strategy",
+                )
+            )
+        }
+    )
+
+
+def _strategy_value_error(strategy: str, value: int) -> str | None:
+    """The error key for a value out of range for the strategy, if any."""
+    if strategy == STRATEGY_CHEAPEST_PERCENT:
+        return None if 1 <= value <= 100 else "invalid_percent"
+    return None if 1 <= value <= 24 else "invalid_hours"
+
+
+def _strategy_value_form(
+    strategy: str, lang: str, default: int | None = None
+) -> tuple[vol.Schema, dict[str, str]]:
+    """The value field for the strategy, and the text that explains it."""
+    if strategy == STRATEGY_CHEAPEST_PERCENT:
+        max_val = 100
+        default_val = 30
+        value_description = (
+            "Pourcentage de la journ\u00e9e \u00e0 couvrir avec les heures les moins ch\u00e8res (1\u2013100)."
+            if lang == "fr"
+            else "Percentage of the day to cover with the cheapest hours (1\u2013100)."
+        )
+    else:
+        max_val = 24
+        default_val = 6
+        value_description = (
+            "Nombre d'heures cons\u00e9cutives les moins ch\u00e8res \u00e0 s\u00e9lectionner (1\u201324)."
+            if lang == "fr"
+            else "Number of consecutive cheapest hours to select (1\u201324)."
+        )
+
+    if default is not None and 1 <= default <= max_val:
+        default_val = default
+
+    schema = vol.Schema(
+        {
+            vol.Required("strategy_value", default=default_val): NumberSelector(
+                NumberSelectorConfig(
+                    min=1,
+                    max=max_val,
+                    step=1,
+                    mode=NumberSelectorMode.BOX,
+                )
+            )
+        }
+    )
+    return schema, {"value_description": value_description}
+
+
 class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Selectra."""
 
@@ -295,6 +404,12 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         self._field_key_mapping: dict[str, str] = {}
         self._feed_in_answer: str | None = None
         self._is_reconfigure: bool = False
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> SelectraOptionsFlow:
+        """The Configure screen: what Planned Run follows, no API call."""
+        return SelectraOptionsFlow()
 
     def _get_client(self) -> SelectraApiClient:
         """Create an API client."""
@@ -522,30 +637,9 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
             selected = user_input.get("selected_periods", [])
             return await self._create_entry(selected_periods=selected)
 
-        # The choice is stored as line keys, which no language or renamed
-        # line changes; the price slots carry the same key. Some catalogues
-        # leave a feature unnamed (display_name NULL, in Australia for one):
-        # its key is shown instead, or the form cannot render.
-        period_options: list[SelectOptionDict] = []
-        for f in self._consumption_features:
-            name = f.get("name") or f.get("key")
-            value = f.get("key") or name
-            if value and value not in {o["value"] for o in period_options}:
-                period_options.append(SelectOptionDict(value=value, label=name))
-
         return self.async_show_form(
             step_id="select_periods",
-            data_schema=vol.Schema(
-                {
-                    vol.Required("selected_periods"): SelectSelector(
-                        SelectSelectorConfig(
-                            options=period_options,
-                            multiple=True,
-                            mode=SelectSelectorMode.LIST,
-                        )
-                    )
-                }
-            ),
+            data_schema=_periods_schema(self._consumption_features),
         )
 
     async def async_step_strategy(
@@ -557,20 +651,7 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
             return await self.async_step_strategy_value()
 
         return self.async_show_form(
-            step_id="strategy",
-            data_schema=vol.Schema(
-                {
-                    vol.Required("strategy"): SelectSelector(
-                        SelectSelectorConfig(
-                            options=[
-                                STRATEGY_CHEAPEST_PERCENT,
-                                STRATEGY_CHEAPEST_CONSECUTIVE,
-                            ],
-                            translation_key="strategy",
-                        )
-                    )
-                }
-            ),
+            step_id="strategy", data_schema=_strategy_schema()
         )
 
     async def async_step_strategy_value(
@@ -583,50 +664,18 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
             value = user_input.get("strategy_value", 0)
             if isinstance(value, float):
                 value = int(value)
-            if self._strategy == STRATEGY_CHEAPEST_PERCENT:
-                if 1 <= value <= 100:
-                    return await self._create_entry(strategy_value=value)
-                errors["base"] = "invalid_percent"
-            else:
-                if 1 <= value <= 24:
-                    return await self._create_entry(strategy_value=value)
-                errors["base"] = "invalid_hours"
+            error = _strategy_value_error(self._strategy, value)
+            if error is None:
+                return await self._create_entry(strategy_value=value)
+            errors["base"] = error
 
-        lang = _get_ha_language(self.hass)
-        if self._strategy == STRATEGY_CHEAPEST_PERCENT:
-            max_val = 100
-            default_val = 30
-            value_description = (
-                "Pourcentage de la journ\u00e9e \u00e0 couvrir avec les heures les moins ch\u00e8res (1\u2013100)."
-                if lang == "fr"
-                else "Percentage of the day to cover with the cheapest hours (1\u2013100)."
-            )
-        else:
-            max_val = 24
-            default_val = 6
-            value_description = (
-                "Nombre d'heures cons\u00e9cutives les moins ch\u00e8res \u00e0 s\u00e9lectionner (1\u201324)."
-                if lang == "fr"
-                else "Number of consecutive cheapest hours to select (1\u201324)."
-            )
-
+        schema, placeholders = _strategy_value_form(
+            self._strategy, _get_ha_language(self.hass)
+        )
         return self.async_show_form(
             step_id="strategy_value",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        "strategy_value", default=default_val
-                    ): NumberSelector(
-                        NumberSelectorConfig(
-                            min=1,
-                            max=max_val,
-                            step=1,
-                            mode=NumberSelectorMode.BOX,
-                        )
-                    )
-                }
-            ),
-            description_placeholders={"value_description": value_description},
+            data_schema=schema,
+            description_placeholders=placeholders,
             errors=errors,
         )
 
@@ -668,10 +717,13 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         unique_id = "_".join(unique_id_parts)
 
         if self._is_reconfigure:
+            # A new setup brings its own periods or strategy: whatever the
+            # Configure screen saved for the old contract must not override it.
             return self.async_update_reload_and_abort(
                 self._get_reconfigure_entry(),
                 title=title,
                 data=data,
+                options={},
             )
 
         await self.async_set_unique_id(unique_id)
@@ -703,3 +755,115 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
             return await self._async_step_detect_mode()
 
         return await self.async_step_qualification()
+
+
+class SelectraOptionsFlow(OptionsFlowWithReload):
+    """The Configure screen: change what Planned Run follows.
+
+    Time-of-use offers pick their active periods again, dynamic offers their
+    strategy. Both come from what the integration already holds (the offer's
+    lines are in the cached /details), so nothing here calls the API or
+    re-runs the qualification. Saving reloads the entry.
+    """
+
+    def __init__(self) -> None:
+        """Initialize the options flow."""
+        self._strategy: str = ""
+
+    def _setting(self, key: str, default: Any = None) -> Any:
+        """The current value: from this screen if saved, else from setup."""
+        entry = self.config_entry
+        return entry.options.get(key, entry.data.get(key, default))
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Send each kind of offer to the screen it can change."""
+        mode = self.config_entry.data.get(CONF_MODE, MODE_CLASSIC)
+        if mode == MODE_FLAT:
+            return self.async_abort(reason="nothing_to_configure")
+        if mode == MODE_DYNAMIC:
+            return await self.async_step_strategy()
+        return await self.async_step_select_periods()
+
+    async def async_step_select_periods(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Time-of-use: the periods during which Planned Run is on."""
+        if user_input is not None:
+            return self.async_create_entry(
+                data={
+                    **self.config_entry.options,
+                    CONF_SELECTED_PERIODS: user_input.get("selected_periods", []),
+                }
+            )
+
+        coordinator = self.hass.data.get(DOMAIN, {}).get(self.config_entry.entry_id)
+        if coordinator is None:
+            return self.async_abort(reason="not_loaded")
+        features = [
+            f
+            for f in coordinator.details.get("features", [])
+            if f.get("type") == "consumption"
+        ]
+        if not features:
+            return self.async_abort(reason="not_loaded")
+
+        return self.async_show_form(
+            step_id="select_periods",
+            data_schema=_periods_schema(
+                features, self._setting(CONF_SELECTED_PERIODS, [])
+            ),
+        )
+
+    async def async_step_strategy(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Dynamic: which strategy picks the cheap hours."""
+        if user_input is not None:
+            self._strategy = user_input["strategy"]
+            return await self.async_step_strategy_value()
+
+        return self.async_show_form(
+            step_id="strategy",
+            data_schema=_strategy_schema(
+                self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
+            ),
+        )
+
+    async def async_step_strategy_value(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Dynamic: how many hours, or which share of the day."""
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            value = user_input.get("strategy_value", 0)
+            if isinstance(value, float):
+                value = int(value)
+            error = _strategy_value_error(self._strategy, value)
+            if error is None:
+                return self.async_create_entry(
+                    data={
+                        **self.config_entry.options,
+                        CONF_STRATEGY: self._strategy,
+                        CONF_STRATEGY_VALUE: value,
+                    }
+                )
+            errors["base"] = error
+
+        # The saved value only makes sense for the strategy it was saved for.
+        default = (
+            self._setting(CONF_STRATEGY_VALUE)
+            if self._strategy == self._setting(CONF_STRATEGY)
+            else None
+        )
+        schema, placeholders = _strategy_value_form(
+            self._strategy, _get_ha_language(self.hass), default
+        )
+        return self.async_show_form(
+            step_id="strategy_value",
+            data_schema=schema,
+            description_placeholders=placeholders,
+            errors=errors,
+        )

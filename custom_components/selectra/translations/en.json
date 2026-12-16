@@ -88,6 +88,39 @@
       "reconfigure_successful": "Configuration updated successfully."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Select Active Periods",
+        "description": "Check the periods during which your devices should run. The 'Planned Run' sensor will be active during these periods.",
+        "data": {
+          "selected_periods": "Active periods"
+        }
+      },
+      "strategy": {
+        "title": "Optimization Strategy",
+        "description": "Choose how to determine the best time to run your devices.",
+        "data": {
+          "strategy": "Strategy"
+        }
+      },
+      "strategy_value": {
+        "title": "Strategy Configuration",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Value"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Please enter a value between 1 and 100.",
+      "invalid_hours": "Please enter a value between 1 and 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Your offer has a single flat price, so there is nothing to set: Planned Run is always on.",
+      "not_loaded": "The integration has not loaded its data yet. Wait a moment, then try again."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

@@ -59,6 +59,39 @@
       "reconfigure_successful": "Konfigurasi berhasil diperbarui."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Pilih Periode Aktif",
+        "description": "Centang periode saat perangkat Anda harus beroperasi. Sensor 'Operasi terjadwal' akan aktif selama periode ini.",
+        "data": {
+          "selected_periods": "Periode aktif"
+        }
+      },
+      "strategy": {
+        "title": "Strategi Optimasi",
+        "description": "Pilih cara menentukan waktu terbaik untuk menjalankan perangkat Anda.",
+        "data": {
+          "strategy": "Strategi"
+        }
+      },
+      "strategy_value": {
+        "title": "Konfigurasi Strategi",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Nilai"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Masukkan nilai antara 1 dan 100.",
+      "invalid_hours": "Masukkan nilai antara 1 dan 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Penawaran Anda memiliki satu harga tetap, jadi tidak ada yang perlu diatur: Operasi terjadwal selalu aktif.",
+      "not_loaded": "Integrasi belum memuat datanya. Tunggu sebentar, lalu coba lagi."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

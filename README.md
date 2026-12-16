@@ -93,7 +93,9 @@ Everything is configured through the Home Assistant UI — no YAML required. Aft
 
    **Flat-rate plans skip this step** — the integration is ready as soon as qualification is done.
 
-> Need to change something later? Select the integration → **⋮ menu → Reconfigure**. This is Home Assistant's native reconfigure flow: it reuses your existing API token and re-runs qualification — you won't be asked for the token again.
+> **Only want different hours?** Select the integration → **Configure**. On a classic plan you pick your active periods again, on a dynamic one your strategy. Nothing else is asked, it uses none of your API calls, and Planned Run follows straight away.
+>
+> **Changed contract?** Select the integration → **⋮ menu → Reconfigure**. This is Home Assistant's native reconfigure flow: it reuses your existing API token and re-runs qualification — you won't be asked for the token again. Reconfiguring also replaces what you chose under **Configure**.
 
 ## 🧠 How it works — operating modes
 
