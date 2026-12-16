@@ -8,6 +8,15 @@
           "token": "API Anahtarı"
         }
       },
+      "reconfigure": {
+        "title": "Ne değişti?",
+        "description": "API anahtarınız korunur. Her soru ekranı aylık API çağrılarınızdan birini kullanır, bu yüzden yalnızca değişen şeyler yeniden sorulur.",
+        "menu_options": {
+          "change_offer": "Teklifim (aynı ev: ülke ve adres korunur)",
+          "change_feed_in": "Yalnızca güneş panellerim (sözleşme korunur)",
+          "start_over": "Her şey (ülkeden yeniden başla)"
+        }
+      },
       "qualification": {
         "title": "Teklif Yeterliliği",
         "description": "Elektrik sözleşmenizin bilgilerini girin.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Selectra API ile iletişim sırasında bir hata oluştu.",
       "no_questions": "API'den yeterlilik sorusu alınamadı.",
-      "reconfigure_successful": "Yapılandırma başarıyla güncellendi."
+      "reconfigure_successful": "Yapılandırma başarıyla güncellendi.",
+      "feed_in_not_available": "Şebekeye satış tarifeleri ülkeniz veya anahtarınız için henüz mevcut değil, bu yüzden değiştirilecek bir şey yok. Kurulumunuz olduğu gibi kalır."
     }
   },
   "options": {

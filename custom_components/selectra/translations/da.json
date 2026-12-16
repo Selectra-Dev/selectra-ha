@@ -8,6 +8,15 @@
           "token": "API-token"
         }
       },
+      "reconfigure": {
+        "title": "Hvad er ændret?",
+        "description": "Dit API-token bevares. Hver skærm med spørgsmål bruger et af dine månedlige API-kald, så kun det, der er ændret, bliver spurgt om igen.",
+        "menu_options": {
+          "change_offer": "Mit tilbud (samme bolig: land og adresse bevares)",
+          "change_feed_in": "Kun mine solceller (kontrakten bevares)",
+          "start_over": "Alt (start forfra fra landet)"
+        }
+      },
       "qualification": {
         "title": "Tilbudskvalifikation",
         "description": "Indtast oplysningerne om din elaftale.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Der opstod en fejl under kommunikationen med Selectra API.",
       "no_questions": "Ingen kvalifikationsspørgsmål modtaget fra API.",
-      "reconfigure_successful": "Konfigurationen er opdateret."
+      "reconfigure_successful": "Konfigurationen er opdateret.",
+      "feed_in_not_available": "Afregning for solcellestrøm er endnu ikke tilgængelig for dit land eller dit token, så der er intet at ændre. Din opsætning forbliver som før."
     }
   },
   "options": {

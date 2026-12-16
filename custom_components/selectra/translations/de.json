@@ -8,6 +8,15 @@
           "token": "API-Token"
         }
       },
+      "reconfigure": {
+        "title": "Was hat sich geändert?",
+        "description": "Ihr API-Token bleibt erhalten. Jeder Fragebildschirm verbraucht einen Ihrer monatlichen API-Aufrufe, daher wird nur erneut gefragt, was sich geändert hat.",
+        "menu_options": {
+          "change_offer": "Mein Tarif (gleiches Zuhause: Land und Adresse bleiben)",
+          "change_feed_in": "Nur meine Solaranlage (der Vertrag bleibt)",
+          "start_over": "Alles (neu beim Land beginnen)"
+        }
+      },
       "qualification": {
         "title": "Angebotsqualifikation",
         "description": "Geben Sie die Daten Ihres Stromvertrags ein.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Bei der Kommunikation mit der Selectra API ist ein Fehler aufgetreten.",
       "no_questions": "Keine Qualifikationsfragen von der API erhalten.",
-      "reconfigure_successful": "Konfiguration erfolgreich aktualisiert."
+      "reconfigure_successful": "Konfiguration erfolgreich aktualisiert.",
+      "feed_in_not_available": "Einspeisetarife sind für Ihr Land oder Ihren Token noch nicht verfügbar, daher gibt es nichts zu ändern. Ihre Einrichtung bleibt unverändert."
     }
   },
   "options": {

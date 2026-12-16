@@ -8,6 +8,15 @@
           "token": "Token API"
         }
       },
+      "reconfigure": {
+        "title": "Apa yang berubah?",
+        "description": "Token API anda dikekalkan. Setiap skrin soalan menggunakan satu panggilan API bulanan anda, jadi hanya perkara yang berubah ditanya semula.",
+        "menu_options": {
+          "change_offer": "Tawaran saya (rumah sama: negara dan alamat dikekalkan)",
+          "change_feed_in": "Hanya panel solar saya (kontrak dikekalkan)",
+          "start_over": "Semua (mula semula dari negara)"
+        }
+      },
       "qualification": {
         "title": "Kelayakan Tawaran",
         "description": "Masukkan butiran kontrak elektrik anda.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Ralat berlaku semasa berkomunikasi dengan API Selectra.",
       "no_questions": "Tiada soalan kelayakan diterima daripada API.",
-      "reconfigure_successful": "Konfigurasi berjaya dikemas kini."
+      "reconfigure_successful": "Konfigurasi berjaya dikemas kini.",
+      "feed_in_not_available": "Tarif eksport elektrik belum tersedia untuk negara atau token anda, jadi tiada apa yang perlu diubah. Tetapan anda kekal seperti sebelum ini."
     }
   },
   "options": {

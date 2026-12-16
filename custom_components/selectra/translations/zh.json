@@ -8,6 +8,15 @@
           "token": "API 令牌"
         }
       },
+      "reconfigure": {
+        "title": "哪些内容变了？",
+        "description": "您的 API 令牌会保留。每个问题页面都会使用一次每月的 API 调用，所以只重新询问变化的部分。",
+        "menu_options": {
+          "change_offer": "我的方案（同一住所：保留国家和地址）",
+          "change_feed_in": "仅我的太阳能板（保留合同）",
+          "start_over": "全部（从国家开始重新设置）"
+        }
+      },
       "qualification": {
         "title": "套餐资格确认",
         "description": "请输入您的电力合同信息。\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "与 Selectra API 通信时发生错误。",
       "no_questions": "未从 API 收到资格确认问题。",
-      "reconfigure_successful": "配置已成功更新。"
+      "reconfigure_successful": "配置已成功更新。",
+      "feed_in_not_available": "您所在的国家或您的令牌尚不支持上网电价，因此无需更改。您的设置保持不变。"
     }
   },
   "options": {

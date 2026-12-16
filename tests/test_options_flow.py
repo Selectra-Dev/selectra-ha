@@ -236,6 +236,9 @@ async def test_reconfigure_drops_what_configure_saved(hass: HomeAssistant) -> No
         ),
     ):
         result = await entry.start_reconfigure_flow(hass)
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {"next_step_id": "start_over"}
+        )
         assert result["step_id"] == "select_periods"
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"], {"selected_periods": ["hp"]}

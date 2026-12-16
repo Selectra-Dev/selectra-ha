@@ -8,6 +8,15 @@
           "token": "API 토큰"
         }
       },
+      "reconfigure": {
+        "title": "무엇이 바뀌었나요?",
+        "description": "API 토큰은 그대로 유지됩니다. 질문 화면마다 월간 API 호출이 1회 사용되므로 바뀐 내용만 다시 묻습니다.",
+        "menu_options": {
+          "change_offer": "내 요금제 (같은 집: 국가와 주소 유지)",
+          "change_feed_in": "태양광 패널만 (계약 유지)",
+          "start_over": "전체 (국가부터 다시 시작)"
+        }
+      },
       "qualification": {
         "title": "요금제 자격 확인",
         "description": "전기 계약 정보를 입력하세요.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Selectra API와 통신 중 오류가 발생했습니다.",
       "no_questions": "API에서 자격 확인 질문을 받지 못했습니다.",
-      "reconfigure_successful": "설정이 성공적으로 업데이트되었습니다."
+      "reconfigure_successful": "설정이 성공적으로 업데이트되었습니다.",
+      "feed_in_not_available": "해당 국가 또는 토큰에서는 아직 잉여 전력 판매 요금을 사용할 수 없어 바꿀 항목이 없습니다. 설정은 그대로 유지됩니다."
     }
   },
   "options": {

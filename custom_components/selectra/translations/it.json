@@ -8,6 +8,15 @@
           "token": "Token API"
         }
       },
+      "reconfigure": {
+        "title": "Che cosa è cambiato?",
+        "description": "Il tuo token API viene mantenuto. Ogni schermata di domande usa una delle tue chiamate API mensili, quindi viene richiesto solo ciò che è cambiato.",
+        "menu_options": {
+          "change_offer": "La mia offerta (stessa casa: paese e indirizzo restano)",
+          "change_feed_in": "Solo i miei pannelli solari (il contratto resta)",
+          "start_over": "Tutto (ricominciare dal paese)"
+        }
+      },
       "qualification": {
         "title": "Qualificazione offerta",
         "description": "Inserisci i dati del tuo contratto di elettricità.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Si è verificato un errore durante la comunicazione con l'API Selectra.",
       "no_questions": "Nessuna domanda di qualificazione ricevuta dall'API.",
-      "reconfigure_successful": "Configurazione aggiornata con successo."
+      "reconfigure_successful": "Configurazione aggiornata con successo.",
+      "feed_in_not_available": "Le tariffe di immissione non sono ancora disponibili per il tuo paese o il tuo token, quindi non c'è nulla da cambiare. La configurazione resta invariata."
     }
   },
   "options": {

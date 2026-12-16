@@ -8,6 +8,15 @@
           "token": "Mã API"
         }
       },
+      "reconfigure": {
+        "title": "Điều gì đã thay đổi?",
+        "description": "Mã API của bạn được giữ lại. Mỗi màn hình câu hỏi dùng một lượt gọi API trong tháng, nên chỉ hỏi lại những gì đã thay đổi.",
+        "menu_options": {
+          "change_offer": "Gói của tôi (cùng nhà: giữ quốc gia và địa chỉ)",
+          "change_feed_in": "Chỉ tấm pin mặt trời của tôi (giữ hợp đồng)",
+          "start_over": "Tất cả (bắt đầu lại từ quốc gia)"
+        }
+      },
       "qualification": {
         "title": "Xác nhận gói cước",
         "description": "Nhập thông tin hợp đồng điện của bạn.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Đã xảy ra lỗi khi giao tiếp với API Selectra.",
       "no_questions": "Không nhận được câu hỏi xác nhận từ API.",
-      "reconfigure_successful": "Cấu hình đã được cập nhật thành công."
+      "reconfigure_successful": "Cấu hình đã được cập nhật thành công.",
+      "feed_in_not_available": "Giá bán điện lên lưới chưa có cho quốc gia hoặc mã của bạn, nên không có gì để thay đổi. Cài đặt của bạn vẫn giữ nguyên."
     }
   },
   "options": {

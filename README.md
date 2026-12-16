@@ -69,13 +69,13 @@ Updating through HACS brings the new code, but **it does not re-run your setup**
 To get it:
 
 1. **Settings** → **Devices & Services**, then open the **Selectra** entry.
-2. **⋮ menu** → **Reconfigure**.
-3. Answer the questions again — **your API token is not asked for again**, the existing one is reused.
+2. **⋮ menu** → **Reconfigure** → **My solar panels only**.
+3. Your contract is kept and **your API token is not asked for again**: only the solar questions come up.
 4. Answer **yes** to the feed-in question, then complete the follow-up questions about your installation.
 
 What to expect:
 
-- **The whole qualification runs again**, from the country onwards. That is normal — the flow is rebuilt from scratch rather than edited in place. On a **classic** plan you'll pick your active periods again; on a **dynamic** one, your strategy. Note your current settings down first if you'd rather not think about them twice.
+- **Only the solar questions are asked.** On a **classic** plan you then confirm your active periods, on a **dynamic** one your strategy; your current choice is already filled in.
 - **Your entities and their history are kept.** Reconfiguring updates the existing entry, so every entity keeps its identity and its recorded history. The new **Feed-in Price** sensor is simply added.
 - **No solar panels?** Answer **no**, or don't reconfigure at all. Nothing else changes.
 
@@ -95,7 +95,12 @@ Everything is configured through the Home Assistant UI — no YAML required. Aft
 
 > **Only want different hours?** Select the integration → **Configure**. On a classic plan you pick your active periods again, on a dynamic one your strategy. Nothing else is asked, it uses none of your API calls, and Planned Run follows straight away.
 >
-> **Changed contract?** Select the integration → **⋮ menu → Reconfigure**. This is Home Assistant's native reconfigure flow: it reuses your existing API token and re-runs qualification — you won't be asked for the token again. Reconfiguring also replaces what you chose under **Configure**.
+> **Changed contract?** Select the integration → **⋮ menu → Reconfigure**, and say what changed:
+> - **My offer** — same home: your country and address (and your solar installation, if any) are kept; the questions start at your provider.
+> - **My solar panels only** — your contract is kept; only the feed-in questions are asked.
+> - **Everything** — the whole setup again, from the country.
+>
+> Your API token is never asked again, and since every screen of questions uses one of your monthly API calls, the first two choices cost fewer of them. Your current periods or strategy are filled in at the end. Reconfiguring replaces what you chose under **Configure**.
 
 ## 🧠 How it works — operating modes
 

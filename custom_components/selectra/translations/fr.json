@@ -8,6 +8,15 @@
           "token": "Clé API"
         }
       },
+      "reconfigure": {
+        "title": "Qu'est-ce qui a changé ?",
+        "description": "Votre jeton API est conservé. Chaque écran de questions utilise un de vos appels API du mois : seul ce qui a changé est redemandé.",
+        "menu_options": {
+          "change_offer": "Mon offre (même logement : pays et adresse conservés)",
+          "change_feed_in": "Mes panneaux solaires uniquement (le contrat est conservé)",
+          "start_over": "Tout (recommencer depuis le pays)"
+        }
+      },
       "qualification": {
         "title": "Qualification de l'offre",
         "description": "Renseignez les informations de votre contrat d'électricité.\n\n{question_labels}",
@@ -85,7 +94,8 @@
       "api_error": "Une erreur est survenue lors de la communication avec l'API Selectra.",
       "no_questions": "Aucune question de qualification reçue de l'API.",
       "rate_limited": "Trop de requêtes vers l'API Selectra. Veuillez patienter et réessayer plus tard.",
-      "reconfigure_successful": "Configuration mise à jour avec succès."
+      "reconfigure_successful": "Configuration mise à jour avec succès.",
+      "feed_in_not_available": "Les tarifs de rachat ne sont pas encore disponibles pour votre pays ou votre jeton : il n'y a rien à modifier. Votre configuration reste inchangée."
     }
   },
   "options": {

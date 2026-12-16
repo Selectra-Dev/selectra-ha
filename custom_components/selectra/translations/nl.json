@@ -8,6 +8,15 @@
           "token": "API-token"
         }
       },
+      "reconfigure": {
+        "title": "Wat is er veranderd?",
+        "description": "Uw API-token blijft behouden. Elk vragenscherm gebruikt een van uw maandelijkse API-aanroepen, dus alleen wat veranderd is wordt opnieuw gevraagd.",
+        "menu_options": {
+          "change_offer": "Mijn aanbod (zelfde woning: land en adres blijven)",
+          "change_feed_in": "Alleen mijn zonnepanelen (het contract blijft)",
+          "start_over": "Alles (opnieuw beginnen bij het land)"
+        }
+      },
       "qualification": {
         "title": "Offertekwalificatie",
         "description": "Voer de gegevens van uw elektriciteitscontract in.\n\n{question_labels}",
@@ -56,7 +65,8 @@
     "abort": {
       "api_error": "Er is een fout opgetreden bij de communicatie met de Selectra API.",
       "no_questions": "Geen kwalificatievragen ontvangen van de API.",
-      "reconfigure_successful": "Configuratie succesvol bijgewerkt."
+      "reconfigure_successful": "Configuratie succesvol bijgewerkt.",
+      "feed_in_not_available": "Terugleververgoedingen zijn nog niet beschikbaar voor uw land of uw token, dus er valt niets te wijzigen. Uw instelling blijft zoals ze was."
     }
   },
   "options": {
