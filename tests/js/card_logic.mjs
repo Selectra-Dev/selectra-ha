@@ -1,6 +1,6 @@
 /*
- * The card's own logic, run in Node without a browser: the best time to run
- * and the price units. Run by tests/test_card.py; also on its own with
+ * The card's own logic, run in Node without a browser: the best time to run,
+ * the price units and the energy cost. Run by tests/test_card.py; also on its own with
  * `node tests/js/card_logic.mjs`.
  */
 import fs from "node:fs";
@@ -8,7 +8,7 @@ const src = fs.readFileSync(new URL("../../custom_components/selectra/frontend/s
 globalThis.HTMLElement = class {};
 globalThis.customElements = { get: () => true, define() {} };
 globalThis.window = {};
-const api = new Function(src + "\nreturn { cheapestBlock, formatPrice, minorUnit, priceUnitChoice, localMidnight, localParts };")();
+const api = new Function(src + "\nreturn { cheapestBlock, formatPrice, minorUnit, priceUnitChoice, localMidnight, localParts, energyCost, formatMoney };")();
 let failed = 0;
 const check = (name, got, want) => {
   const ok = JSON.stringify(got) === JSON.stringify(want);
@@ -65,4 +65,17 @@ check("JPY keeps yen", api.formatPrice(hass("ja"), 31.2, "JPY", "minor"), api.fo
 check("no choice for HUF", api.priceUnitChoice("HUF", "hu"), null);
 check("choice for EUR de", api.priceUnitChoice("EUR", "de").map((o) => o.label), ["€/kWh", "ct/kWh"]);
 check("choice for CAD fr", api.priceUnitChoice("CAD", "fr").map((o) => o.label), ["$/kWh", "¢/kWh"]);
+// Cost: 15-minute prices, hourly use rows weighted over the hour; 5-minute rows at their own price.
+const t0 = Date.UTC(2026, 11, 16, 0);
+const q = (i, price) => ({ price, start: new Date(t0 + i * 900e3).toISOString(), end: new Date(t0 + (i + 1) * 900e3).toISOString() });
+const quarters = [q(0, 0.10), q(1, 0.20), q(2, 0.30), q(3, 0.40), q(4, 0.50)];
+let c = api.energyCost([{ start: t0, end: t0 + 3600e3, change: 2 }], quarters);
+check("hour row at the hour's average price", [+c.cost.toFixed(6), c.kwh, c.unpriced], [0.5, 2, 0]);
+c = api.energyCost([{ start: t0, end: t0 + 300e3, change: 0.1 }, { start: t0 + 900e3, end: t0 + 1200e3, change: 0.2 }], quarters);
+check("5-minute rows", [+c.cost.toFixed(6), +c.kwh.toFixed(6)], [0.05, 0.3]);
+c = api.energyCost([{ start: t0 + 3600e3, end: t0 + 7200e3, change: 1 }], quarters);
+check("use beyond the prices is not priced", [+c.cost.toFixed(6), c.kwh, c.unpriced], [0, 1, 1]);
+c = api.energyCost([{ start: t0, end: t0 + 900e3, change: 1 }], [{ price: -0.05, start: new Date(t0).toISOString(), end: new Date(t0 + 900e3).toISOString() }]);
+check("negative price earns", +c.cost.toFixed(6), -0.05);
+check("money nl", api.formatMoney(hass("nl"), 1.234, "EUR"), "€ 1,23");
 process.exit(failed ? 1 : 0);

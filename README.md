@@ -261,7 +261,10 @@ entity: binary_sensor.edf_tempo_planned_run
 title: My electricity   # optional; defaults to the contract's name
 price_unit: minor       # optional; prices in ct/kWh instead of €/kWh
 best_time_hours: 3      # optional; the block the best time starts on (1–4, default 2)
+meter: sensor.p1_energy_import   # optional; shows today's energy cost
 ```
+
+**Energy cost today.** Pick an energy meter (a kWh counter from a smart meter, P1 reader, energy monitor or smart plug, with `device_class: energy`) and the card shows what today's use has cost so far: each 5 minutes of use (or each hour, if Home Assistant only keeps hourly figures for it) at the price of that time. It is the energy part only: standing charges and other fixed parts of the bill are not in it. The figure lags a few minutes behind and is worked out again every 5 minutes. For a full history of what you spend, use Home Assistant's Energy dashboard with the Current Price sensor.
 
 **Price unit.** Where bills show the smaller unit, the card (and the badge, dashboard and section) can show prices in it: ct or c€ for the euro, ¢ for the US, Canadian, Singapore and Hong Kong dollar, p for the pound, c for the Australian and New Zealand dollar and the rand, øre/öre for the Nordic crowns, Rp./ct. for the Swiss franc and gr for the złoty. Other currencies keep their main unit, and the choice isn't offered for them. Only what the card shows changes: the sensors stay in the main unit, which the Energy dashboard needs.
 
@@ -281,6 +284,7 @@ strategy:
   per_contract:              # optional: one contract's own choice
     <device_id>:
       show_price_history: true
+      meter: sensor.p1_energy_import   # optional: this contract's energy cost today
 ```
 
 The blocks are `show_card`, `show_price_history`, `show_run_history`, `show_peak_days` and `show_details`.
