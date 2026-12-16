@@ -59,6 +59,39 @@
       "reconfigure_successful": "Konfigurimi u përditësua me sukses."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Zgjidhni periudhat aktive",
+        "description": "Zgjidhni periudhat gjatë të cilave pajisjet tuaja duhet të funksionojnë. Sensori 'Funksionimi i planifikuar' do të jetë aktiv gjatë këtyre periudhave.",
+        "data": {
+          "selected_periods": "Periudhat aktive"
+        }
+      },
+      "strategy": {
+        "title": "Strategjia e optimizimit",
+        "description": "Zgjidhni si të përcaktohet koha më e mirë për funksionimin e pajisjeve tuaja.",
+        "data": {
+          "strategy": "Strategjia"
+        }
+      },
+      "strategy_value": {
+        "title": "Konfigurimi i strategjisë",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Vlera"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Vendosni një vlerë midis 1 dhe 100.",
+      "invalid_hours": "Vendosni një vlerë midis 1 dhe 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Oferta juaj ka një çmim të vetëm, ndaj nuk ka asgjë për të vendosur: Funksionimi i planifikuar është gjithmonë aktiv.",
+      "not_loaded": "Integrimi nuk i ka ngarkuar ende të dhënat. Prisni pak dhe provoni përsëri."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

@@ -59,6 +59,39 @@
       "reconfigure_successful": "تم تحديث الإعدادات بنجاح."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "اختيار الفترات النشطة",
+        "description": "حدد الفترات التي يجب أن تعمل فيها أجهزتك. سيكون مستشعر 'تشغيل مخطط' نشطًا خلال هذه الفترات.",
+        "data": {
+          "selected_periods": "الفترات النشطة"
+        }
+      },
+      "strategy": {
+        "title": "استراتيجية التحسين",
+        "description": "اختر كيفية تحديد أفضل وقت لتشغيل أجهزتك.",
+        "data": {
+          "strategy": "الاستراتيجية"
+        }
+      },
+      "strategy_value": {
+        "title": "إعداد الاستراتيجية",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "القيمة"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "يرجى إدخال قيمة بين 1 و 100.",
+      "invalid_hours": "يرجى إدخال قيمة بين 1 و 24."
+    },
+    "abort": {
+      "nothing_to_configure": "عرضك بسعر ثابت واحد، لذا لا يوجد ما يمكن ضبطه: تشغيل مخطط مفعّل دائمًا.",
+      "not_loaded": "لم تحمّل عملية الدمج بياناتها بعد. انتظر قليلًا ثم حاول مرة أخرى."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

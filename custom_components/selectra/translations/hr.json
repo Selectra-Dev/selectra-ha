@@ -59,6 +59,39 @@
       "reconfigure_successful": "Konfiguracija je uspješno ažurirana."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Odaberite aktivna razdoblja",
+        "description": "Označite razdoblja tijekom kojih vaši uređaji trebaju raditi. Senzor 'Planirani rad' bit će aktivan tijekom tih razdoblja.",
+        "data": {
+          "selected_periods": "Aktivna razdoblja"
+        }
+      },
+      "strategy": {
+        "title": "Strategija optimizacije",
+        "description": "Odaberite kako odrediti najbolje vrijeme za rad vaših uređaja.",
+        "data": {
+          "strategy": "Strategija"
+        }
+      },
+      "strategy_value": {
+        "title": "Konfiguracija strategije",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Vrijednost"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Unesite vrijednost između 1 i 100.",
+      "invalid_hours": "Unesite vrijednost između 1 i 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Vaša ponuda ima jednu fiksnu cijenu, pa nema što podesiti: Planirani rad je uvijek uključen.",
+      "not_loaded": "Integracija još nije učitala podatke. Pričekajte trenutak i pokušajte ponovno."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

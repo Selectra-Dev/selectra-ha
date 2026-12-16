@@ -59,6 +59,39 @@
       "reconfigure_successful": "配置已成功更新。"
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "选择活跃时段",
+        "description": "勾选您的设备应该运行的时段。'计划运行'传感器将在这些时段内激活。",
+        "data": {
+          "selected_periods": "活跃时段"
+        }
+      },
+      "strategy": {
+        "title": "优化策略",
+        "description": "选择如何确定设备运行的最佳时间。",
+        "data": {
+          "strategy": "策略"
+        }
+      },
+      "strategy_value": {
+        "title": "策略配置",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "值"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "请输入 1 到 100 之间的值。",
+      "invalid_hours": "请输入 1 到 24 之间的值。"
+    },
+    "abort": {
+      "nothing_to_configure": "您的方案只有一个固定价格，因此无需设置：计划运行始终开启。",
+      "not_loaded": "集成尚未加载数据。请稍候再试。"
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

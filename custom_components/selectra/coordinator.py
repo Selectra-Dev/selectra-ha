@@ -95,6 +95,10 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
     def mode(self) -> str:
         return self._entry.data.get(CONF_MODE, MODE_CLASSIC)
 
+    def _setting(self, key: str, default: Any = None) -> Any:
+        """What Planned Run follows: the Configure screen's choice, else setup's."""
+        return self._entry.options.get(key, self._entry.data.get(key, default))
+
     @property
     def category(self) -> str | None:
         return self._entry.data.get(CONF_CATEGORY)
@@ -218,8 +222,8 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
                 else:
                     data.binary_state = False
             else:
-                strategy = self._entry.data.get(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
-                value = self._entry.data.get(CONF_STRATEGY_VALUE, 30)
+                strategy = self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
+                value = self._setting(CONF_STRATEGY_VALUE, 30)
                 local_tz = dt_util.get_default_time_zone()
 
                 today_periods = _get_day_periods(data.prices, now, local_tz)
@@ -274,14 +278,22 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         translated or corrected; once every name resolves to a line, the
         entry keeps the keys instead, so that cannot happen again.
         """
-        selected = self._entry.data.get(CONF_SELECTED_PERIODS, [])
+        selected = self._setting(CONF_SELECTED_PERIODS, [])
         keys = _selected_to_keys(selected, features)
         names = _line_names(features)
         if keys != selected and all(k in names for k in keys):
-            self.hass.config_entries.async_update_entry(
-                self._entry,
-                data={**self._entry.data, CONF_SELECTED_PERIODS: keys},
-            )
+            # Rewritten where it was read from: a choice made on the
+            # Configure screen lives in the options, a setup one in data.
+            if CONF_SELECTED_PERIODS in self._entry.options:
+                self.hass.config_entries.async_update_entry(
+                    self._entry,
+                    options={**self._entry.options, CONF_SELECTED_PERIODS: keys},
+                )
+            else:
+                self.hass.config_entries.async_update_entry(
+                    self._entry,
+                    data={**self._entry.data, CONF_SELECTED_PERIODS: keys},
+                )
         return keys
 
     def _cached_prices(self, inputs: dict[str, Any]) -> dict[str, Any] | None:
@@ -364,8 +376,8 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
                 data.binary_state = False
         else:
             # Mode dynamique : recalculer active_periods pour le jour courant
-            strategy = self._entry.data.get(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
-            value = self._entry.data.get(CONF_STRATEGY_VALUE, 30)
+            strategy = self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
+            value = self._setting(CONF_STRATEGY_VALUE, 30)
             local_tz = dt_util.get_default_time_zone()
             today_periods = _get_day_periods(data.prices, now, local_tz)
 

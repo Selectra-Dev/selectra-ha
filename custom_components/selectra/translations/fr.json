@@ -88,6 +88,39 @@
       "reconfigure_successful": "Configuration mise à jour avec succès."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Sélection des périodes actives",
+        "description": "Cochez les périodes pendant lesquelles vos appareils doivent fonctionner. Le capteur 'Marche planifiée' sera actif pendant ces périodes.",
+        "data": {
+          "selected_periods": "Périodes actives"
+        }
+      },
+      "strategy": {
+        "title": "Stratégie d'optimisation",
+        "description": "Choisissez comment déterminer le meilleur moment pour faire fonctionner vos appareils.",
+        "data": {
+          "strategy": "Stratégie"
+        }
+      },
+      "strategy_value": {
+        "title": "Configuration de la stratégie",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Valeur"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Veuillez entrer une valeur entre 1 et 100.",
+      "invalid_hours": "Veuillez entrer une valeur entre 1 et 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Votre offre a un prix unique : il n'y a rien à régler, Marche planifiée est toujours active.",
+      "not_loaded": "L'intégration n'a pas encore chargé ses données. Patientez un instant, puis réessayez."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {

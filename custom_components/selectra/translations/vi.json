@@ -59,6 +59,39 @@
       "reconfigure_successful": "Cấu hình đã được cập nhật thành công."
     }
   },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Chọn các khoảng thời gian hoạt động",
+        "description": "Chọn các khoảng thời gian mà thiết bị của bạn cần hoạt động. Cảm biến 'Vận hành theo kế hoạch' sẽ hoạt động trong các khoảng thời gian này.",
+        "data": {
+          "selected_periods": "Khoảng thời gian hoạt động"
+        }
+      },
+      "strategy": {
+        "title": "Chiến lược tối ưu hóa",
+        "description": "Chọn cách xác định thời điểm tốt nhất để vận hành thiết bị của bạn.",
+        "data": {
+          "strategy": "Chiến lược"
+        }
+      },
+      "strategy_value": {
+        "title": "Cấu hình chiến lược",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Giá trị"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Vui lòng nhập giá trị từ 1 đến 100.",
+      "invalid_hours": "Vui lòng nhập giá trị từ 1 đến 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Gói của bạn có một mức giá cố định, nên không có gì để cài đặt: Vận hành theo kế hoạch luôn bật.",
+      "not_loaded": "Tích hợp chưa tải xong dữ liệu. Vui lòng đợi một chút rồi thử lại."
+    }
+  },
   "selector": {
     "strategy": {
       "options": {
