@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import asyncio
 import re
+import shutil
+import subprocess
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
+import pytest
 from homeassistant.core import HomeAssistant
 
 from custom_components.selectra.card import (
@@ -99,3 +103,13 @@ def test_every_card_text_is_in_every_language() -> None:
         for lang, found in keys.items():
             assert found == keys["en"], f"{table}.{lang}: {sorted(found ^ keys['en'])}"
     assert "negative_feed_in" in card
+
+
+def test_card_logic_in_node() -> None:
+    """Best time to run and price units, checked in the card's own JavaScript."""
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is not installed")
+    script = Path(__file__).parent / "js" / "card_logic.mjs"
+    result = subprocess.run([node, str(script)], capture_output=True, text=True, check=False)
+    assert result.returncode == 0, result.stdout + result.stderr

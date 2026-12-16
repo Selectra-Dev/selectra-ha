@@ -252,13 +252,18 @@ It shows, for today and (once published) tomorrow:
 - **the price now**, coloured by how it compares with the rest of the day;
 - **the average**, **the cheapest and most expensive price with their hours**, the **negative-price hours** if there are any, and **the next planned run**;
 - **the peak day**, on an offer with a peak-day calendar: the Tempo colour, the EJP day or a utility's critical peak event with its hours. An event's hours are shaded over the bars, under a red line;
+- **the best time to run**: pick 1, 2, 3 or 4 hours and the card names the cheapest start for that block, with its average price, framed in the graph. On today it looks at the next 24 hours from now (a start tomorrow carries its weekday); on tomorrow, at any start that day. Not shown on a flat price;
 - **a bar per price period**: green for the cheap third of the day, orange in between, red for the expensive third, blue below zero. Planned Run is marked under the bars and a dotted line shows the time now. Tap or hover a bar for its hours and price; a dashed line follows your feed-in rate if you have one.
 
 ```yaml
 type: custom:selectra-card
 entity: binary_sensor.edf_tempo_planned_run
 title: My electricity   # optional; defaults to the contract's name
+price_unit: minor       # optional; prices in ct/kWh instead of €/kWh
+best_time_hours: 3      # optional; the block the best time starts on (1–4, default 2)
 ```
+
+**Price unit.** Where bills show the smaller unit, the card (and the badge, dashboard and section) can show prices in it: ct or c€ for the euro, ¢ for the US, Canadian, Singapore and Hong Kong dollar, p for the pound, c for the Australian and New Zealand dollar and the rand, øre/öre for the Nordic crowns, Rp./ct. for the Swiss franc and gr for the złoty. Other currencies keep their main unit, and the choice isn't offered for them. Only what the card shows changes: the sensors stay in the main unit, which the Energy dashboard needs.
 
 ### A ready-made Selectra dashboard
 
@@ -272,6 +277,7 @@ strategy:
   contracts: []              # device IDs; empty = every contract
   show_badges: true
   show_details: true         # optional: a block for every contract at once
+  price_unit: minor          # optional: ct/kWh, ¢/kWh… on every card and badge
   per_contract:              # optional: one contract's own choice
     <device_id>:
       show_price_history: true
