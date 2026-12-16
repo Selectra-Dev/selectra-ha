@@ -1,32 +1,30 @@
 # ⚡ Selectra for Home Assistant
 
-![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Integration-blue?logo=homeassistant)
-![Status](https://img.shields.io/badge/Status-Beta-orange)
+![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Integration-blue)
 ![License](https://img.shields.io/badge/License-Apache%202.0-green)
 ![Free](https://img.shields.io/badge/Price-Free-brightgreen)
 
 **An electricity price integration for Home Assistant from [Selectra](https://selectra.com).**
 
-Turn your devices on and off based on the real-time price of electricity. Perfect for off-peak schedules, demand-response programs, and dynamic pricing offers.
+The price you really pay for each hour — for your own supplier and offer, with grid fees and taxes included. Run your devices when electricity is cheapest, see what your solar panels earn, and follow your costs in the Energy dashboard.
 
----
-
-## 🚧 Beta Notice
-
-> This integration is currently in **beta**. We are actively developing new features and improving reliability. We'd love your feedback — whether it's a bug report, a feature request, or just an idea. Don't hesitate to [open an issue](../../issues)!
+![The Selectra dashboard in Home Assistant](docs/images/dashboard.png)
 
 ---
 
 ## ✨ Features
 
-- **Real-time electricity pricing** — Access current and upcoming electricity prices for your plan directly in Home Assistant.
+- **Your own price, hour by hour** — Current and upcoming prices for your provider, offer and option, with grid fees and taxes included.
 - **A ready-to-automate "Planned Run" signal** — A single binary sensor that turns `on` when it's a good time to run your devices, whatever your tariff type.
-- **Smart automations** — Trigger automations based on price thresholds, off-peak windows, or the cheapest upcoming hours.
+- **A ready-made dashboard** — Today's and tomorrow's prices as coloured bars, the best time to run a device, today's energy cost from your meter, and the price history. Also as a card, a section, a badge and a price bar under any tile. See [Visualization](#-visualization).
 - **Your day at a glance** — Today's and tomorrow's lowest, highest and average price, the hours they apply, and when Planned Run next turns on, on time-of-use and dynamic plans.
+- **Peak days** — On offers with a published peak-day calendar, today's and tomorrow's peak day as soon as it is announced, and a signal during critical peak events. Your prices and Planned Run follow them.
+- **The Energy dashboard** — Use the price in Home Assistant's own Energy dashboard to see what your electricity costs. See [below](#-use-it-in-the-energy-dashboard).
 - **Feed-in tariffs** — If you have solar panels, track what your exported kWh earn you, right next to what you pay.
+- **Change it later without starting over** — Other hours under **Configure**, a new offer or new solar panels under **Reconfigure**, with only the questions that changed.
 - **Light on the API** — Responses are cached for as long as they stay valid, so restarting Home Assistant costs you nothing against your rate limit.
 - **Massive coverage** — 209 countries and territories, 4,500+ energy providers, and 25,000+ electricity plans supported today.
-- **Always free** — This integration is and will remain free to use.
+- **Always free** — This integration is and will remain free to use. Feedback, bug reports and ideas are welcome: [open an issue](../../issues).
 
 ## 🌍 Coverage
 
@@ -45,14 +43,18 @@ Can't find your provider or plan? [Open an issue](../../issues) and we'll look i
 
 ## 📦 Installation
 
-### Via HACS (recommended)
+### From the Marketplace (recommended)
 
-1. Open HACS in Home Assistant.
+[Open Selectra in your Home Assistant](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Selectra-Dev&repository=selectra-ha&category=integration)
+
+1. In Home Assistant, open **Settings** → **Marketplace**.
 2. Search for **Selectra** and install it.
 3. Restart Home Assistant.
 4. Go to **Settings** → **Devices & Services** → **Add Integration** → search for **Selectra**.
 
-> **Not finding it?** Go to HACS → three-dot menu → *Custom repositories*, paste `https://github.com/Selectra-Dev/selectra-ha` and select *Integration*.
+On a version before 2026.11, do the same in **HACS**.
+
+> Selectra is a **custom integration**: it is made and supported by Selectra, not by the Home Assistant project, and Home Assistant says so when you install it. Questions go to **support.home-assistant@selectra.info** or the [issues](../../issues).
 
 ### Manual installation
 
@@ -63,7 +65,7 @@ Can't find your provider or plan? [Open an issue](../../issues) and we'll look i
 
 ## 🔄 Upgrading
 
-Updating through HACS brings the new code, but **it does not re-run your setup**. Anything that depends on a question you were never asked needs a reconfiguration.
+Updating through the Marketplace (or HACS before 2026.11) brings the new code, but **it does not re-run your setup**. Anything that depends on a question you were never asked needs a reconfiguration.
 
 **Feed-in tariffs (new in v1.2.0)** are the case in point: your contract was qualified before that question existed, so it won't appear on its own.
 
@@ -241,9 +243,30 @@ automation:
           entity_id: switch.ev_charger
 ```
 
+## ⚡ Use it in the Energy dashboard
+
+Home Assistant can work out what your electricity costs — and what your solar export earns — with the Selectra price.
+
+You need a sensor that measures your grid import in kWh (from your smart meter, P1 reader or energy monitor). Selectra gives the price, not the consumption.
+
+1. **Settings** → **Dashboards** → **Energy**.
+2. Under **Electricity grid**, select **Add grid connection** (or **Edit grid connection** if you already have one).
+3. Under **Energy imported from grid**, pick your meter's import sensor.
+4. Under **Cost tracking**, choose **Use an entity with current price** and pick **Current Price** (e.g. `sensor.edf_tempo_current_price`).
+5. With solar panels: under **Energy exported to grid**, pick your meter's export sensor. Then under **Export compensation**, choose **Use an entity with current rate** and pick **Feed-in Price** (e.g. `sensor.edf_tempo_feed_in_price`).
+
+Good to know:
+
+- Home Assistant calculates costs in the currency set under **Settings → System → General**. Make sure it is the currency of your contract.
+- When no price is known yet, Home Assistant skips the cost for that moment.
+- New data can take up to 2 hours to show in the Energy dashboard.
+- Keep the price unit of the sensors as it is (for example €/kWh): the Energy dashboard needs it. The ct/kWh setting of the card only changes what the card shows.
+
 ## 📊 Visualization
 
 ### The Selectra card
+
+![The Selectra card](docs/images/card.png)
 
 The integration comes with its own dashboard card, nothing else to install. Edit a dashboard → **Add card** → search for **Selectra**, and pick your contract's **Planned Run** sensor.
 
@@ -306,6 +329,8 @@ title: EDF   # optional; defaults to the provider
 ### The price bar in a tile
 
 Any **tile** on any dashboard can show today's prices as a thin bar chart, with the price now and a line for the time now: edit the tile → **Features** → **Add feature** → **Selectra price today**. Under a Selectra tile it follows that contract; under any other tile — your washing machine's plug, the EV charger — pick the contract, so you see when power is cheap right where you switch the device.
+
+![The Selectra price bar under a tile](docs/images/tile.png)
 
 ```yaml
 type: tile
