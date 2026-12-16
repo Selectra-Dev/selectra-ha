@@ -58,6 +58,22 @@ def test_card_file_ships_with_the_integration() -> None:
     assert 'customElements.define("selectra-card"' in CARD_FILE.read_text(encoding="utf-8")
 
 
+def test_dashboard_section_and_badge_ship_with_the_card() -> None:
+    """Add dashboard, Create section and Add badge list Selectra from this one file."""
+    card = CARD_FILE.read_text(encoding="utf-8")
+
+    for element in (
+        "ll-strategy-dashboard-selectra",
+        "ll-strategy-section-selectra",
+        "selectra-strategy-editor",
+        "selectra-price-badge",
+    ):
+        assert f'customElements.define("{element}"' in card
+    assert 'strategyType: "dashboard"' in card
+    assert 'strategyType: "section"' in card
+    assert "window.customBadges" in card
+
+
 async def test_entries_loading_together_register_the_card_once(
     hass: HomeAssistant,
 ) -> None:

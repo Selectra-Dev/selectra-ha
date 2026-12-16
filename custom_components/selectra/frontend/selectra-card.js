@@ -40,9 +40,40 @@ const TEXT = {
   zh: { today: "今天", tomorrow: "明天", now: "现在", average: "平均", cheapest: "最便宜", most_expensive: "最贵", next_run: "下次计划运行", negative_hours: "负电价", not_published: "明天的价格尚未公布。", planned_run: "计划运行", feed_in: "上网", no_data: "这一天没有价格。", hours: "小时", pick: "请选择一个 Selectra 合同的计划运行传感器。" },
 };
 
+/** Texts of the dashboard, section and badge, in the same languages. */
+const EXTRA = {
+  en: { prices: "Prices", price_history: "Price, last 7 days", run_history: "Planned Run, last 2 days", details: "Contract", contracts: "Contracts (empty: all of them)", show_badges: "Price badges at the top", show_card: "Price card (today and tomorrow)", show_price_history: "Price over the last 7 days", show_run_history: "Planned Run over the last 2 days", show_details: "Contract details", title: "Title", no_contract: "No Selectra contract yet. Add one under Settings → Devices & services → Add integration → Selectra.", dashboard_description: "Every Selectra contract on one page: today's and tomorrow's prices, the cheapest hours, the price history and Planned Run.", section_description: "One Selectra contract: its prices, cheapest hours, price history and Planned Run.", badge_description: "The price now, coloured from cheap to expensive." },
+  ar: { prices: "الأسعار", price_history: "السعر، آخر 7 أيام", run_history: "التشغيل المخطط، آخر يومين", details: "العقد", contracts: "العقود (فارغ: جميعها)", show_badges: "شارات الأسعار في الأعلى", show_card: "بطاقة الأسعار (اليوم وغدًا)", show_price_history: "السعر خلال آخر 7 أيام", show_run_history: "التشغيل المخطط خلال آخر يومين", show_details: "تفاصيل العقد", title: "العنوان", no_contract: "لا يوجد عقد Selectra بعد. أضف واحدًا من الإعدادات ← الأجهزة والخدمات ← إضافة تكامل ← Selectra.", dashboard_description: "كل عقود Selectra في صفحة واحدة: أسعار اليوم والغد، أرخص الساعات، سجل الأسعار والتشغيل المخطط.", section_description: "عقد Selectra واحد: أسعاره، أرخص الساعات، سجل الأسعار والتشغيل المخطط.", badge_description: "السعر الآن، ملوّن من الرخيص إلى الغالي." },
+  bg: { prices: "Цени", price_history: "Цена, последните 7 дни", run_history: "Планирана работа, последните 2 дни", details: "Договор", contracts: "Договори (празно: всички)", show_badges: "Значки с цени най-горе", show_card: "Карта с цени (днес и утре)", show_price_history: "Цена за последните 7 дни", show_run_history: "Планирана работа за последните 2 дни", show_details: "Подробности за договора", title: "Заглавие", no_contract: "Все още няма договор със Selectra. Добавете от Настройки → Устройства и услуги → Добавяне на интеграция → Selectra.", dashboard_description: "Всички договори със Selectra на една страница: цените днес и утре, най-евтините часове, историята на цените и планираната работа.", section_description: "Един договор със Selectra: цените, най-евтините часове, историята на цените и планираната работа.", badge_description: "Цената сега, оцветена от евтино към скъпо." },
+  bn: { prices: "মূল্য", price_history: "মূল্য, গত ৭ দিন", run_history: "পরিকল্পিত পরিচালনা, গত ২ দিন", details: "চুক্তি", contracts: "চুক্তি (খালি: সবগুলো)", show_badges: "উপরে মূল্যের ব্যাজ", show_card: "মূল্যের কার্ড (আজ ও আগামীকাল)", show_price_history: "গত ৭ দিনের মূল্য", show_run_history: "গত ২ দিনের পরিকল্পিত পরিচালনা", show_details: "চুক্তির বিবরণ", title: "শিরোনাম", no_contract: "এখনও কোনো Selectra চুক্তি নেই। সেটিংস → ডিভাইস ও পরিষেবা → ইন্টিগ্রেশন যোগ করুন → Selectra থেকে যোগ করুন।", dashboard_description: "সব Selectra চুক্তি এক পৃষ্ঠায়: আজ ও আগামীকালের মূল্য, সবচেয়ে সস্তা সময়, মূল্যের ইতিহাস ও পরিকল্পিত পরিচালনা।", section_description: "একটি Selectra চুক্তি: এর মূল্য, সবচেয়ে সস্তা সময়, মূল্যের ইতিহাস ও পরিকল্পিত পরিচালনা।", badge_description: "এখনকার মূল্য, সস্তা থেকে দামি রঙে।" },
+  da: { prices: "Priser", price_history: "Pris, seneste 7 dage", run_history: "Planlagt drift, seneste 2 dage", details: "Aftale", contracts: "Aftaler (tom: alle)", show_badges: "Prismærker øverst", show_card: "Priskort (i dag og i morgen)", show_price_history: "Pris de seneste 7 dage", show_run_history: "Planlagt drift de seneste 2 dage", show_details: "Aftaledetaljer", title: "Titel", no_contract: "Ingen Selectra-aftale endnu. Tilføj en under Indstillinger → Enheder og tjenester → Tilføj integration → Selectra.", dashboard_description: "Alle Selectra-aftaler på én side: dagens og morgendagens priser, de billigste timer, prishistorikken og planlagt drift.", section_description: "Én Selectra-aftale: priserne, de billigste timer, prishistorikken og planlagt drift.", badge_description: "Prisen nu, farvet fra billig til dyr." },
+  de: { prices: "Preise", price_history: "Preis, letzte 7 Tage", run_history: "Geplanter Betrieb, letzte 2 Tage", details: "Vertrag", contracts: "Verträge (leer: alle)", show_badges: "Preis-Badges oben", show_card: "Preiskarte (heute und morgen)", show_price_history: "Preis der letzten 7 Tage", show_run_history: "Geplanter Betrieb der letzten 2 Tage", show_details: "Vertragsdetails", title: "Titel", no_contract: "Noch kein Selectra-Vertrag. Füge einen hinzu unter Einstellungen → Geräte & Dienste → Integration hinzufügen → Selectra.", dashboard_description: "Alle Selectra-Verträge auf einer Seite: die Preise von heute und morgen, die günstigsten Stunden, der Preisverlauf und der geplante Betrieb.", section_description: "Ein Selectra-Vertrag: seine Preise, die günstigsten Stunden, der Preisverlauf und der geplante Betrieb.", badge_description: "Der Preis jetzt, eingefärbt von günstig bis teuer." },
+  el: { prices: "Τιμές", price_history: "Τιμή, τελευταίες 7 ημέρες", run_history: "Προγραμματισμένη λειτουργία, τελευταίες 2 ημέρες", details: "Συμβόλαιο", contracts: "Συμβόλαια (κενό: όλα)", show_badges: "Σήματα τιμής στην κορυφή", show_card: "Κάρτα τιμών (σήμερα και αύριο)", show_price_history: "Τιμή τις τελευταίες 7 ημέρες", show_run_history: "Προγραμματισμένη λειτουργία τις τελευταίες 2 ημέρες", show_details: "Στοιχεία συμβολαίου", title: "Τίτλος", no_contract: "Δεν υπάρχει ακόμη συμβόλαιο Selectra. Προσθέστε ένα από Ρυθμίσεις → Συσκευές και υπηρεσίες → Προσθήκη ενσωμάτωσης → Selectra.", dashboard_description: "Όλα τα συμβόλαια Selectra σε μία σελίδα: οι τιμές σήμερα και αύριο, οι φθηνότερες ώρες, το ιστορικό τιμών και η προγραμματισμένη λειτουργία.", section_description: "Ένα συμβόλαιο Selectra: οι τιμές, οι φθηνότερες ώρες, το ιστορικό τιμών και η προγραμματισμένη λειτουργία.", badge_description: "Η τιμή τώρα, χρωματισμένη από φθηνή σε ακριβή." },
+  es: { prices: "Precios", price_history: "Precio, últimos 7 días", run_history: "Funcionamiento planificado, últimos 2 días", details: "Contrato", contracts: "Contratos (vacío: todos)", show_badges: "Insignias de precio arriba", show_card: "Tarjeta de precios (hoy y mañana)", show_price_history: "Precio de los últimos 7 días", show_run_history: "Funcionamiento planificado de los últimos 2 días", show_details: "Detalles del contrato", title: "Título", no_contract: "Aún no hay ningún contrato de Selectra. Añade uno en Ajustes → Dispositivos y servicios → Añadir integración → Selectra.", dashboard_description: "Todos los contratos de Selectra en una página: los precios de hoy y mañana, las horas más baratas, el historial de precios y el funcionamiento planificado.", section_description: "Un contrato de Selectra: sus precios, las horas más baratas, el historial de precios y el funcionamiento planificado.", badge_description: "El precio ahora, coloreado de barato a caro." },
+  fr: { prices: "Prix", price_history: "Prix, 7 derniers jours", run_history: "Marche planifiée, 2 derniers jours", details: "Contrat", contracts: "Contrats (vide : tous)", show_badges: "Badges de prix en haut", show_card: "Carte des prix (aujourd'hui et demain)", show_price_history: "Prix des 7 derniers jours", show_run_history: "Marche planifiée des 2 derniers jours", show_details: "Détails du contrat", title: "Titre", no_contract: "Aucun contrat Selectra pour l'instant. Ajoutez-en un dans Paramètres → Appareils et services → Ajouter une intégration → Selectra.", dashboard_description: "Tous vos contrats Selectra sur une page : les prix d'aujourd'hui et de demain, les heures les moins chères, l'historique des prix et la marche planifiée.", section_description: "Un contrat Selectra : ses prix, les heures les moins chères, l'historique des prix et la marche planifiée.", badge_description: "Le prix actuel, coloré du moins cher au plus cher." },
+  he: { prices: "מחירים", price_history: "מחיר, 7 הימים האחרונים", run_history: "הפעלה מתוכננת, יומיים אחרונים", details: "חוזה", contracts: "חוזים (ריק: כולם)", show_badges: "תגי מחיר למעלה", show_card: "כרטיס מחירים (היום ומחר)", show_price_history: "מחיר ב-7 הימים האחרונים", show_run_history: "הפעלה מתוכננת ביומיים האחרונים", show_details: "פרטי החוזה", title: "כותרת", no_contract: "אין עדיין חוזה Selectra. הוסיפו אחד דרך הגדרות ← מכשירים ושירותים ← הוספת שילוב ← Selectra.", dashboard_description: "כל חוזי Selectra בעמוד אחד: מחירי היום ומחר, השעות הזולות, היסטוריית המחירים וההפעלה המתוכננת.", section_description: "חוזה Selectra אחד: המחירים, השעות הזולות, היסטוריית המחירים וההפעלה המתוכננת.", badge_description: "המחיר עכשיו, צבוע מזול ליקר." },
+  hr: { prices: "Cijene", price_history: "Cijena, zadnjih 7 dana", run_history: "Planirani rad, zadnja 2 dana", details: "Ugovor", contracts: "Ugovori (prazno: svi)", show_badges: "Oznake cijene na vrhu", show_card: "Kartica cijena (danas i sutra)", show_price_history: "Cijena u zadnjih 7 dana", show_run_history: "Planirani rad u zadnja 2 dana", show_details: "Pojedinosti ugovora", title: "Naslov", no_contract: "Još nema Selectra ugovora. Dodajte ga u Postavke → Uređaji i usluge → Dodaj integraciju → Selectra.", dashboard_description: "Svi Selectra ugovori na jednoj stranici: današnje i sutrašnje cijene, najjeftiniji sati, povijest cijena i planirani rad.", section_description: "Jedan Selectra ugovor: njegove cijene, najjeftiniji sati, povijest cijena i planirani rad.", badge_description: "Cijena sada, obojena od jeftine do skupe." },
+  id: { prices: "Harga", price_history: "Harga, 7 hari terakhir", run_history: "Operasi terjadwal, 2 hari terakhir", details: "Kontrak", contracts: "Kontrak (kosong: semua)", show_badges: "Lencana harga di atas", show_card: "Kartu harga (hari ini dan besok)", show_price_history: "Harga 7 hari terakhir", show_run_history: "Operasi terjadwal 2 hari terakhir", show_details: "Detail kontrak", title: "Judul", no_contract: "Belum ada kontrak Selectra. Tambahkan di Pengaturan → Perangkat & layanan → Tambah integrasi → Selectra.", dashboard_description: "Semua kontrak Selectra dalam satu halaman: harga hari ini dan besok, jam termurah, riwayat harga, dan operasi terjadwal.", section_description: "Satu kontrak Selectra: harganya, jam termurah, riwayat harga, dan operasi terjadwal.", badge_description: "Harga saat ini, berwarna dari murah ke mahal." },
+  it: { prices: "Prezzi", price_history: "Prezzo, ultimi 7 giorni", run_history: "Funzionamento pianificato, ultimi 2 giorni", details: "Contratto", contracts: "Contratti (vuoto: tutti)", show_badges: "Badge dei prezzi in alto", show_card: "Scheda prezzi (oggi e domani)", show_price_history: "Prezzo degli ultimi 7 giorni", show_run_history: "Funzionamento pianificato degli ultimi 2 giorni", show_details: "Dettagli del contratto", title: "Titolo", no_contract: "Ancora nessun contratto Selectra. Aggiungine uno in Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Selectra.", dashboard_description: "Tutti i contratti Selectra in una pagina: i prezzi di oggi e domani, le ore più economiche, lo storico dei prezzi e il funzionamento pianificato.", section_description: "Un contratto Selectra: i suoi prezzi, le ore più economiche, lo storico dei prezzi e il funzionamento pianificato.", badge_description: "Il prezzo attuale, colorato da economico a caro." },
+  ja: { prices: "料金", price_history: "料金（過去 7 日間）", run_history: "計画稼働（過去 2 日間）", details: "契約", contracts: "契約（空欄ですべて）", show_badges: "上部に料金バッジ", show_card: "料金カード（今日と明日）", show_price_history: "過去 7 日間の料金", show_run_history: "過去 2 日間の計画稼働", show_details: "契約の詳細", title: "タイトル", no_contract: "Selectra の契約がまだありません。設定 → デバイスとサービス → 統合を追加 → Selectra から追加してください。", dashboard_description: "すべての Selectra 契約を 1 ページに：今日と明日の料金、最安の時間帯、料金の履歴、計画稼働。", section_description: "1 つの Selectra 契約：料金、最安の時間帯、料金の履歴、計画稼働。", badge_description: "現在の料金を、安い〜高いの色で表示します。" },
+  ko: { prices: "요금", price_history: "요금, 최근 7일", run_history: "계획된 가동, 최근 2일", details: "계약", contracts: "계약 (비우면 전체)", show_badges: "상단에 요금 배지", show_card: "요금 카드 (오늘과 내일)", show_price_history: "최근 7일 요금", show_run_history: "최근 2일 계획된 가동", show_details: "계약 세부 정보", title: "제목", no_contract: "아직 Selectra 계약이 없습니다. 설정 → 기기 및 서비스 → 통합 추가 → Selectra에서 추가하세요.", dashboard_description: "모든 Selectra 계약을 한 페이지에: 오늘과 내일 요금, 가장 저렴한 시간, 요금 기록, 계획된 가동.", section_description: "Selectra 계약 하나: 요금, 가장 저렴한 시간, 요금 기록, 계획된 가동.", badge_description: "현재 요금, 저렴함부터 비쌈까지 색으로 표시." },
+  mk: { prices: "Цени", price_history: "Цена, последните 7 дена", run_history: "Планирана работа, последните 2 дена", details: "Договор", contracts: "Договори (празно: сите)", show_badges: "Значки со цена горе", show_card: "Картичка со цени (денес и утре)", show_price_history: "Цена во последните 7 дена", show_run_history: "Планирана работа во последните 2 дена", show_details: "Детали за договорот", title: "Наслов", no_contract: "Сè уште нема договор со Selectra. Додајте во Поставки → Уреди и услуги → Додај интеграција → Selectra.", dashboard_description: "Сите договори со Selectra на една страница: цените денес и утре, најевтините часови, историјата на цените и планираната работа.", section_description: "Еден договор со Selectra: цените, најевтините часови, историјата на цените и планираната работа.", badge_description: "Цената сега, обоена од евтина до скапа." },
+  ms: { prices: "Harga", price_history: "Harga, 7 hari terakhir", run_history: "Operasi berjadual, 2 hari terakhir", details: "Kontrak", contracts: "Kontrak (kosong: semua)", show_badges: "Lencana harga di atas", show_card: "Kad harga (hari ini dan esok)", show_price_history: "Harga 7 hari terakhir", show_run_history: "Operasi berjadual 2 hari terakhir", show_details: "Butiran kontrak", title: "Tajuk", no_contract: "Belum ada kontrak Selectra. Tambah satu di Tetapan → Peranti & perkhidmatan → Tambah integrasi → Selectra.", dashboard_description: "Semua kontrak Selectra dalam satu halaman: harga hari ini dan esok, jam termurah, sejarah harga dan operasi berjadual.", section_description: "Satu kontrak Selectra: harganya, jam termurah, sejarah harga dan operasi berjadual.", badge_description: "Harga sekarang, berwarna dari murah ke mahal." },
+  nl: { prices: "Prijzen", price_history: "Prijs, laatste 7 dagen", run_history: "Gepland gebruik, laatste 2 dagen", details: "Contract", contracts: "Contracten (leeg: allemaal)", show_badges: "Prijsbadges bovenaan", show_card: "Prijskaart (vandaag en morgen)", show_price_history: "Prijs van de laatste 7 dagen", show_run_history: "Gepland gebruik van de laatste 2 dagen", show_details: "Contractgegevens", title: "Titel", no_contract: "Nog geen Selectra-contract. Voeg er een toe via Instellingen → Apparaten & diensten → Integratie toevoegen → Selectra.", dashboard_description: "Al je Selectra-contracten op één pagina: de prijzen van vandaag en morgen, de goedkoopste uren, de prijsgeschiedenis en gepland gebruik.", section_description: "Eén Selectra-contract: de prijzen, de goedkoopste uren, de prijsgeschiedenis en gepland gebruik.", badge_description: "De prijs nu, gekleurd van goedkoop naar duur." },
+  pl: { prices: "Ceny", price_history: "Cena, ostatnie 7 dni", run_history: "Zaplanowane uruchomienie, ostatnie 2 dni", details: "Umowa", contracts: "Umowy (puste: wszystkie)", show_badges: "Plakietki z ceną na górze", show_card: "Karta cen (dziś i jutro)", show_price_history: "Cena z ostatnich 7 dni", show_run_history: "Zaplanowane uruchomienie z ostatnich 2 dni", show_details: "Szczegóły umowy", title: "Tytuł", no_contract: "Nie ma jeszcze umowy Selectra. Dodaj ją w Ustawienia → Urządzenia i usługi → Dodaj integrację → Selectra.", dashboard_description: "Wszystkie umowy Selectra na jednej stronie: ceny na dziś i jutro, najtańsze godziny, historia cen i zaplanowane uruchomienie.", section_description: "Jedna umowa Selectra: jej ceny, najtańsze godziny, historia cen i zaplanowane uruchomienie.", badge_description: "Cena teraz, w kolorach od taniej do drogiej." },
+  pt: { prices: "Preços", price_history: "Preço, últimos 7 dias", run_history: "Funcionamento planeado, últimos 2 dias", details: "Contrato", contracts: "Contratos (vazio: todos)", show_badges: "Distintivos de preço no topo", show_card: "Cartão de preços (hoje e amanhã)", show_price_history: "Preço dos últimos 7 dias", show_run_history: "Funcionamento planeado dos últimos 2 dias", show_details: "Detalhes do contrato", title: "Título", no_contract: "Ainda não há contrato Selectra. Adicione um em Definições → Dispositivos e serviços → Adicionar integração → Selectra.", dashboard_description: "Todos os contratos Selectra numa página: os preços de hoje e amanhã, as horas mais baratas, o histórico de preços e o funcionamento planeado.", section_description: "Um contrato Selectra: os preços, as horas mais baratas, o histórico de preços e o funcionamento planeado.", badge_description: "O preço agora, colorido de barato a caro." },
+  ro: { prices: "Prețuri", price_history: "Preț, ultimele 7 zile", run_history: "Funcționare planificată, ultimele 2 zile", details: "Contract", contracts: "Contracte (gol: toate)", show_badges: "Insigne de preț sus", show_card: "Card de prețuri (azi și mâine)", show_price_history: "Prețul din ultimele 7 zile", show_run_history: "Funcționarea planificată din ultimele 2 zile", show_details: "Detalii contract", title: "Titlu", no_contract: "Încă nu există niciun contract Selectra. Adăugați unul din Setări → Dispozitive și servicii → Adăugați integrare → Selectra.", dashboard_description: "Toate contractele Selectra pe o pagină: prețurile de azi și de mâine, cele mai ieftine ore, istoricul prețurilor și funcționarea planificată.", section_description: "Un contract Selectra: prețurile, cele mai ieftine ore, istoricul prețurilor și funcționarea planificată.", badge_description: "Prețul acum, colorat de la ieftin la scump." },
+  sq: { prices: "Çmimet", price_history: "Çmimi, 7 ditët e fundit", run_history: "Funksionimi i planifikuar, 2 ditët e fundit", details: "Kontrata", contracts: "Kontratat (bosh: të gjitha)", show_badges: "Distinktivët e çmimit lart", show_card: "Karta e çmimeve (sot dhe nesër)", show_price_history: "Çmimi i 7 ditëve të fundit", show_run_history: "Funksionimi i planifikuar i 2 ditëve të fundit", show_details: "Detajet e kontratës", title: "Titulli", no_contract: "Ende nuk ka kontratë Selectra. Shtoni një te Cilësimet → Pajisjet dhe shërbimet → Shto integrim → Selectra.", dashboard_description: "Të gjitha kontratat Selectra në një faqe: çmimet e sotme dhe të nesërme, orët më të lira, historiku i çmimeve dhe funksionimi i planifikuar.", section_description: "Një kontratë Selectra: çmimet, orët më të lira, historiku i çmimeve dhe funksionimi i planifikuar.", badge_description: "Çmimi tani, i ngjyrosur nga i lirë në i shtrenjtë." },
+  sr: { prices: "Цене", price_history: "Цена, последњих 7 дана", run_history: "Планирани рад, последња 2 дана", details: "Уговор", contracts: "Уговори (празно: сви)", show_badges: "Беџеви са ценом на врху", show_card: "Картица цена (данас и сутра)", show_price_history: "Цена у последњих 7 дана", show_run_history: "Планирани рад у последња 2 дана", show_details: "Детаљи уговора", title: "Наслов", no_contract: "Још нема Selectra уговора. Додајте га у Подешавања → Уређаји и услуге → Додај интеграцију → Selectra.", dashboard_description: "Сви Selectra уговори на једној страници: данашње и сутрашње цене, најјефтинији сати, историја цена и планирани рад.", section_description: "Један Selectra уговор: његове цене, најјефтинији сати, историја цена и планирани рад.", badge_description: "Цена сада, обојена од јефтине до скупе." },
+  th: { prices: "ราคา", price_history: "ราคา 7 วันล่าสุด", run_history: "การทำงานตามแผน 2 วันล่าสุด", details: "สัญญา", contracts: "สัญญา (ว่าง: ทั้งหมด)", show_badges: "ป้ายราคาด้านบน", show_card: "การ์ดราคา (วันนี้และพรุ่งนี้)", show_price_history: "ราคาใน 7 วันล่าสุด", show_run_history: "การทำงานตามแผนใน 2 วันล่าสุด", show_details: "รายละเอียดสัญญา", title: "ชื่อ", no_contract: "ยังไม่มีสัญญา Selectra เพิ่มได้ที่ การตั้งค่า → อุปกรณ์และบริการ → เพิ่มการผสานรวม → Selectra", dashboard_description: "ทุกสัญญา Selectra ในหน้าเดียว: ราคาวันนี้และพรุ่งนี้ ชั่วโมงที่ถูกที่สุด ประวัติราคา และการทำงานตามแผน", section_description: "สัญญา Selectra หนึ่งรายการ: ราคา ชั่วโมงที่ถูกที่สุด ประวัติราคา และการทำงานตามแผน", badge_description: "ราคาตอนนี้ ไล่สีจากถูกไปแพง" },
+  tr: { prices: "Fiyatlar", price_history: "Fiyat, son 7 gün", run_history: "Planlı çalışma, son 2 gün", details: "Sözleşme", contracts: "Sözleşmeler (boş: tümü)", show_badges: "Üstte fiyat rozetleri", show_card: "Fiyat kartı (bugün ve yarın)", show_price_history: "Son 7 günün fiyatı", show_run_history: "Son 2 günün planlı çalışması", show_details: "Sözleşme ayrıntıları", title: "Başlık", no_contract: "Henüz Selectra sözleşmesi yok. Ayarlar → Cihazlar ve hizmetler → Entegrasyon ekle → Selectra'dan ekleyin.", dashboard_description: "Tüm Selectra sözleşmeleri tek sayfada: bugünün ve yarının fiyatları, en ucuz saatler, fiyat geçmişi ve planlı çalışma.", section_description: "Tek bir Selectra sözleşmesi: fiyatları, en ucuz saatler, fiyat geçmişi ve planlı çalışma.", badge_description: "Şu anki fiyat, ucuzdan pahalıya renklendirilmiş." },
+  vi: { prices: "Giá", price_history: "Giá, 7 ngày qua", run_history: "Vận hành theo kế hoạch, 2 ngày qua", details: "Hợp đồng", contracts: "Hợp đồng (để trống: tất cả)", show_badges: "Huy hiệu giá ở trên cùng", show_card: "Thẻ giá (hôm nay và ngày mai)", show_price_history: "Giá trong 7 ngày qua", show_run_history: "Vận hành theo kế hoạch trong 2 ngày qua", show_details: "Chi tiết hợp đồng", title: "Tiêu đề", no_contract: "Chưa có hợp đồng Selectra nào. Hãy thêm trong Cài đặt → Thiết bị & dịch vụ → Thêm tích hợp → Selectra.", dashboard_description: "Mọi hợp đồng Selectra trên một trang: giá hôm nay và ngày mai, giờ rẻ nhất, lịch sử giá và vận hành theo kế hoạch.", section_description: "Một hợp đồng Selectra: giá, giờ rẻ nhất, lịch sử giá và vận hành theo kế hoạch.", badge_description: "Giá hiện tại, tô màu từ rẻ đến đắt." },
+  zh: { prices: "电价", price_history: "电价（最近 7 天）", run_history: "计划运行（最近 2 天）", details: "合同", contracts: "合同（留空：全部）", show_badges: "顶部电价徽章", show_card: "电价卡片（今天和明天）", show_price_history: "最近 7 天的电价", show_run_history: "最近 2 天的计划运行", show_details: "合同详情", title: "标题", no_contract: "还没有 Selectra 合同。请在 设置 → 设备与服务 → 添加集成 → Selectra 中添加。", dashboard_description: "所有 Selectra 合同集中在一页：今天和明天的电价、最便宜的时段、电价历史和计划运行。", section_description: "一个 Selectra 合同：电价、最便宜的时段、电价历史和计划运行。", badge_description: "当前电价，按便宜到昂贵着色。" },
+};
+
 function text(hass, key) {
   const lang = ((hass && (hass.locale?.language || hass.language)) || "en").slice(0, 2).toLowerCase();
-  return (TEXT[lang] || TEXT.en)[key] || TEXT.en[key];
+  return (TEXT[lang] || TEXT.en)[key] || (EXTRA[lang] || EXTRA.en)[key] || TEXT.en[key] || EXTRA.en[key];
 }
 
 /** The calendar day ("2026-12-16") and clock of a moment, in Home Assistant's time zone. */
@@ -457,7 +488,7 @@ class SelectraCardEditor extends HTMLElement {
     if (!this._hass || !this._config) return;
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (schema) => (schema.name === "entity" ? text(this._hass, "planned_run") : "Title");
+      this._form.computeLabel = (schema) => text(this._hass, schema.name === "entity" ? "planned_run" : "title");
       this._form.addEventListener("value-changed", (event) => {
         this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: event.detail.value }, bubbles: true, composed: true }));
       });
@@ -472,9 +503,308 @@ class SelectraCardEditor extends HTMLElement {
   }
 }
 
+/* ---------------------------------------------------------------------------
+ * The ready-made dashboard, the section and the price badge.
+ *
+ * All three are built from the same blocks per contract. Which blocks show is
+ * the user's choice: Edit dashboard (or Edit section) lists them as switches.
+ * ------------------------------------------------------------------------- */
+
+/** Every block, in the order it appears, and whether it shows by default. */
+const BLOCKS = [
+  { key: "show_card", default: true },
+  { key: "show_price_history", default: true },
+  { key: "show_run_history", default: true },
+  { key: "show_details", default: false },
+];
+
+function shows(config, key) {
+  const block = BLOCKS.find((b) => b.key === key);
+  const value = config ? config[key] : undefined;
+  return value === undefined ? (block ? block.default : true) : Boolean(value);
+}
+
+/** Each Selectra contract, with its entities by what they are. */
+function selectraContracts(hass) {
+  const contracts = new Map();
+  for (const entity of Object.values(hass.entities || {})) {
+    if (entity.platform !== "selectra" || !entity.device_id || !entity.translation_key) continue;
+    if (!contracts.has(entity.device_id)) {
+      const device = hass.devices?.[entity.device_id];
+      contracts.set(entity.device_id, {
+        deviceId: entity.device_id,
+        name: device?.name_by_user || device?.name || "Selectra",
+        provider: device?.manufacturer || "",
+        entities: {},
+      });
+    }
+    contracts.get(entity.device_id).entities[entity.translation_key] = entity.entity_id;
+  }
+  return [...contracts.values()]
+    .filter((c) => c.entities.planned_run)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function pickContracts(hass, deviceIds) {
+  const all = selectraContracts(hass);
+  if (!deviceIds || !deviceIds.length) return all;
+  return all.filter((c) => deviceIds.includes(c.deviceId));
+}
+
+/** An entity row without the contract name in front ("Provider", not "Octopus - Tarifa … Provider"). */
+function row(hass, contract, entityId) {
+  const full = hass.states?.[entityId]?.attributes?.friendly_name || "";
+  const short = full.startsWith(contract.name) ? full.slice(contract.name.length).trim() : "";
+  return short ? { entity: entityId, name: short } : { entity: entityId };
+}
+
+/** The cards of one contract, in the order the user reads them. */
+function contractCards(hass, contract, config) {
+  const t = (key) => text(hass, key);
+  const e = contract.entities;
+  const rows = (ids) => ids.filter(Boolean).map((id) => row(hass, contract, id));
+  const cards = [];
+  if (shows(config, "show_card")) {
+    cards.push({ type: "custom:selectra-card", entity: e.planned_run });
+  } else {
+    cards.push({ type: "heading", heading: contract.name, icon: "mdi:flash" });
+  }
+  if (shows(config, "show_price_history") && e.current_price) {
+    cards.push({
+      type: "history-graph",
+      title: t("price_history"),
+      hours_to_show: 168,
+      entities: rows([e.current_price, e.feed_in_price]),
+    });
+  }
+  if (shows(config, "show_run_history")) {
+    cards.push({
+      type: "history-graph",
+      title: t("run_history"),
+      hours_to_show: 48,
+      entities: rows([e.planned_run]),
+    });
+  }
+  if (shows(config, "show_details")) {
+    cards.push({
+      type: "entities",
+      title: t("details"),
+      entities: rows([e.provider, e.offer, e.option, e.next_planned_run]),
+    });
+  }
+  return cards;
+}
+
+function noContractCard(hass) {
+  return { type: "markdown", content: text(hass, "no_contract") };
+}
+
+/** Settings → Dashboards → Add dashboard → Selectra. */
+class SelectraDashboardStrategy extends HTMLElement {
+  static async generate(config, hass) {
+    const contracts = pickContracts(hass, config.contracts);
+    const badges = config.show_badges === false
+      ? []
+      : contracts.map((c) => ({ type: "custom:selectra-price-badge", entity: c.entities.planned_run }));
+    const sections = contracts.length
+      ? contracts.map((c) => ({ type: "grid", cards: contractCards(hass, c, config) }))
+      : [{ type: "grid", cards: [noContractCard(hass)] }];
+    return {
+      title: config.title || "Selectra",
+      views: [{
+        title: text(hass, "prices"),
+        path: "prices",
+        icon: "mdi:flash",
+        type: "sections",
+        max_columns: 3,
+        badges,
+        sections,
+      }],
+    };
+  }
+
+  static getConfigElement() {
+    return document.createElement("selectra-strategy-editor");
+  }
+}
+
+/** Add section → Selectra: one contract inside any dashboard. */
+class SelectraSectionStrategy extends HTMLElement {
+  static async generate(config, hass) {
+    // The contract is picked by its Planned Run sensor, like the card and the badge.
+    const all = selectraContracts(hass);
+    const contract = all.find((c) => c.entities.planned_run === config.entity) || all[0];
+    return {
+      type: "grid",
+      cards: contract ? contractCards(hass, contract, config) : [noContractCard(hass)],
+    };
+  }
+
+  static getConfigElement() {
+    const editor = document.createElement("selectra-strategy-editor");
+    editor.section = true;
+    return editor;
+  }
+}
+
+/** The switches behind Edit dashboard and Edit section. */
+class SelectraStrategyEditor extends HTMLElement {
+  setConfig(config) {
+    this._config = config;
+    this._render();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    this._render();
+  }
+
+  _render() {
+    if (!this._hass || !this._config) return;
+    if (!this._form) {
+      this._form = document.createElement("ha-form");
+      // The section picks one contract, so its picker is labelled with the singular word ("details" is "Contract").
+      this._form.computeLabel = (schema) => text(this._hass, schema.name === "entity" ? "details" : schema.name);
+      this._form.addEventListener("value-changed", (event) => {
+        const config = { ...this._config, ...event.detail.value };
+        this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
+      });
+      this.appendChild(this._form);
+    }
+    const data = { ...this._config };
+    for (const block of BLOCKS) {
+      data[block.key] = shows(this._config, block.key);
+    }
+    const schema = this.section
+      ? [{ name: "entity", selector: { entity: { integration: "selectra", domain: "binary_sensor" } } }]
+      : [
+        { name: "contracts", selector: { device: { multiple: true, filter: { integration: "selectra" } } } },
+        { name: "show_badges", selector: { boolean: {} } },
+      ];
+    if (!this.section) data.show_badges = this._config.show_badges !== false;
+    for (const block of BLOCKS) {
+      schema.push({ name: block.key, selector: { boolean: {} } });
+    }
+    this._form.hass = this._hass;
+    this._form.data = data;
+    this._form.schema = schema;
+  }
+}
+
+/** A dashboard badge: the price now, coloured by how it compares with the day. */
+class SelectraPriceBadge extends HTMLElement {
+  static getStubConfig(hass) {
+    const contract = selectraContracts(hass)[0];
+    return { type: "custom:selectra-price-badge", entity: contract ? contract.entities.planned_run : "" };
+  }
+
+  static getConfigElement() {
+    return document.createElement("selectra-card-editor");
+  }
+
+  setConfig(config) {
+    if (!config || !config.entity) {
+      throw new Error("Pick the Planned Run sensor of a Selectra contract (entity).");
+    }
+    this._config = config;
+    this._render();
+  }
+
+  set hass(hass) {
+    const previous = this._hass;
+    this._hass = hass;
+    if (!previous || previous.states[this._config?.entity] !== hass.states[this._config?.entity]) {
+      this._render();
+    }
+  }
+
+  connectedCallback() {
+    this._timer = setInterval(() => this._render(), 60 * 1000);
+  }
+
+  disconnectedCallback() {
+    clearInterval(this._timer);
+  }
+
+  _render() {
+    if (!this._config || !this._hass) return;
+    if (!this.shadowRoot) {
+      this.attachShadow({ mode: "open" });
+      this.addEventListener("click", () => {
+        const own = this._hass.entities?.[this._config.entity];
+        const price = own && selectraContracts(this._hass).find((c) => c.deviceId === own.device_id)?.entities.current_price;
+        this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: price || this._config.entity }, bubbles: true, composed: true }));
+      });
+    }
+    const hass = this._hass;
+    const state = hass.states[this._config.entity];
+    const own = hass.entities?.[this._config.entity];
+    const device = own && hass.devices?.[own.device_id];
+    const label = this._config.title || device?.manufacturer || device?.name_by_user || device?.name || "Selectra";
+    let value = "–";
+    let mood = "none";
+    if (state) {
+      const timeZone = hass.config?.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const prices = (state.attributes.prices || []).filter((p) => typeof p.price === "number");
+      const now = new Date();
+      const periods = dayPeriods(prices, localParts(now, timeZone).day, timeZone);
+      const hours = localParts(now, timeZone).hours;
+      const current = periods.find((p) => p.from <= hours && hours < p.to);
+      if (current) {
+        value = SelectraCard.prototype._price.call({ _hass: hass }, current.price, state.attributes.currency);
+        mood = level(current.price, summarize(periods));
+      }
+    }
+    this.shadowRoot.innerHTML = `<style>
+        :host { display: inline-block; cursor: pointer;
+          --selectra-cheap: var(--success-color, #43a047); --selectra-medium: var(--warning-color, #ffa600);
+          --selectra-expensive: var(--error-color, #db4437); --selectra-paid: var(--info-color, #039be5);
+          --selectra-flat: var(--primary-color, #03a9f4); }
+        .badge { display: inline-flex; align-items: center; gap: 8px; height: var(--ha-badge-size, 36px); box-sizing: border-box;
+          padding: 0 16px 0 8px; border-radius: var(--ha-badge-border-radius, 18px);
+          background: var(--ha-card-background, var(--card-background-color, #fff));
+          border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--divider-color, #e0e0e0));
+          box-shadow: var(--ha-card-box-shadow, none); }
+        ha-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); }
+        .cheap ha-icon { color: var(--selectra-cheap); } .medium ha-icon { color: var(--selectra-medium); }
+        .expensive ha-icon { color: var(--selectra-expensive); } .paid ha-icon { color: var(--selectra-paid); }
+        .flat ha-icon { color: var(--selectra-flat); }
+        .text { display: flex; flex-direction: column; line-height: 1.15; }
+        .label { font-size: 10px; color: var(--secondary-text-color); white-space: nowrap; }
+        .value { font-size: 12px; font-weight: 500; color: var(--primary-text-color); white-space: nowrap; }
+      </style>
+      <div class="badge ${mood}" title="${label}">
+        <ha-icon icon="mdi:flash"></ha-icon>
+        <span class="text"><span class="label">${label}</span><span class="value">${value}</span></span>
+      </div>`;
+  }
+}
+
+/** Registered under the language of the browser: Home Assistant shows these names before a dashboard exists. */
+function browserText(key) {
+  const lang = (document.documentElement.lang || navigator.language || "en").slice(0, 2).toLowerCase();
+  return text({ language: lang }, key);
+}
+
 if (!customElements.get("selectra-card")) {
   customElements.define("selectra-card", SelectraCard);
   customElements.define("selectra-card-editor", SelectraCardEditor);
+  customElements.define("ll-strategy-dashboard-selectra", SelectraDashboardStrategy);
+  customElements.define("ll-strategy-section-selectra", SelectraSectionStrategy);
+  customElements.define("selectra-strategy-editor", SelectraStrategyEditor);
+  customElements.define("selectra-price-badge", SelectraPriceBadge);
+  window.customStrategies = window.customStrategies || [];
+  window.customStrategies.push(
+    { type: "selectra", strategyType: "dashboard", name: "Selectra", description: browserText("dashboard_description"), documentationURL: "https://github.com/Selectra-Dev/selectra-ha#-visualization" },
+    { type: "selectra", strategyType: "section", name: "Selectra", description: browserText("section_description"), documentationURL: "https://github.com/Selectra-Dev/selectra-ha#-visualization" },
+  );
+  window.customBadges = window.customBadges || [];
+  window.customBadges.push({
+    type: "selectra-price-badge",
+    name: "Selectra",
+    description: browserText("badge_description"),
+    preview: true,
+  });
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "selectra-card",

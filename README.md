@@ -255,6 +255,37 @@ entity: binary_sensor.edf_tempo_planned_run
 title: My electricity   # optional; defaults to the contract's name
 ```
 
+### A ready-made Selectra dashboard
+
+**Settings → Dashboards → Add dashboard → Selectra** (under *Community dashboards*) builds a page with every contract side by side: a price badge per contract at the top, then for each contract the Selectra card, its price over the last 7 days and Planned Run over the last 2 days. It follows your contracts by itself: add or remove one and the page changes with it.
+
+Open the dashboard and select ✏️ to choose what it shows: which contracts (empty means all of them), and each block on or off — the badges, the card, the price history, the Planned Run history and a list with the contract's provider, offer and option (off by default).
+
+```yaml
+strategy:
+  type: custom:selectra
+  contracts: []              # device IDs; empty = every contract
+  show_badges: true
+  show_card: true
+  show_price_history: true
+  show_run_history: true
+  show_details: false
+```
+
+### A Selectra section
+
+In a dashboard of the *Sections* kind, the same blocks for one contract: edit the dashboard → **Create section** → **Automatic section** → **Selectra**, pick the contract and switch blocks on or off. The price badges are left out, as badges sit at the top of a page, not in a section.
+
+### The price badge
+
+Edit a dashboard → **Add badge** → **By badge** → **Selectra**: a small pill with the price now, its flash icon coloured from cheap to expensive like the card. Tap it for the price history.
+
+```yaml
+type: custom:selectra-price-badge
+entity: binary_sensor.edf_tempo_planned_run
+title: EDF   # optional; defaults to the provider
+```
+
 ### Your own cards
 
 The sensors work in any card. **An Entities card** with the day summary:
