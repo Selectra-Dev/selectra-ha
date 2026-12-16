@@ -23,16 +23,16 @@ The price you really pay for each hour — for your own supplier and offer, with
 - **Feed-in tariffs** — If you have solar panels, track what your exported kWh earn you, right next to what you pay.
 - **Change it later without starting over** — Other hours under **Configure**, a new offer or new solar panels under **Reconfigure**, with only the questions that changed.
 - **Light on the API** — Responses are cached for as long as they stay valid, so restarting Home Assistant costs you nothing against your rate limit.
-- **Massive coverage** — 209 countries and territories, 4,500+ energy providers, and 25,000+ electricity plans supported today.
+- **Massive coverage** — 210 countries and territories, 4,500+ energy providers, and 33,000+ electricity offers supported today.
 - **Always free** — This integration is and will remain free to use. Feedback, bug reports and ideas are welcome: [open an issue](../../issues).
 
 ## 🌍 Coverage
 
-| | Current | Goal (end of 2026) |
-|---|---|---|
-| **Countries** | 209 | Worldwide |
-| **Energy providers** | 4,500+ | All residential providers |
-| **Electricity plans** | 25,000+ | Every residential plan |
+| | Covered today |
+|---|---|
+| **Countries** | 210 |
+| **Energy providers** | 4,500+ |
+| **Electricity offers** | 33,000+ |
 
 Can't find your provider or plan? [Open an issue](../../issues) and we'll look into adding it.
 
@@ -139,8 +139,8 @@ Each contract you add becomes a **device**, named after it (for example *EDF - T
 | **Negative Price** | `binary_sensor` *(dynamic plans)* | `on` while the price is below zero. |
 | **Negative Feed-in Price** | `binary_sensor` *(with a feed-in tariff)* | `on` while exporting costs money: a signal to stop exporting or charge a battery instead. |
 | **Next Planned Run** | `sensor` *(time-of-use and dynamic plans)* | When Planned Run next turns `on`. |
-| **Peak Day Today / Tomorrow** | `sensor` *(offers with a published peak-day calendar)* | The day on your offer's calendar: Tempo `blue` / `white` / `red`, `ejp` or `not_ejp`, a US or Canadian utility's `event` or `no_event` (OG&E: `low` / `standard` / `high` / `critical`), and the other French day types. `unknown` until the day is announced. |
-| **Critical Peak Now** | `binary_sensor` *(US and Canadian critical peak calendars)* | `on` during a critical peak event: a signal to switch heavy devices off. |
+| **Peak Day Today / Tomorrow** | `sensor` *(offers with a published peak-day calendar)* | The day on your offer's calendar, such as a colour, a level, or `event` / `no_event`. `unknown` until the day is announced. |
+| **Critical Peak Now** | `binary_sensor` *(calendars that give event hours)* | `on` during a critical peak event: a signal to switch heavy devices off. |
 | **Provider** | `sensor` *(diagnostic)* | Your electricity provider. |
 | **Offer** | `sensor` *(diagnostic)* | Your offer/plan. Carries rich attributes (category, distributor, off-peak hours, features…). |
 | **Option** | `sensor` *(diagnostic)* | Your pricing option. |
@@ -165,7 +165,7 @@ Each contract you add becomes a **device**, named after it (for example *EDF - T
 
 The day sensors and **`Next Planned Run`** are worked out from the prices the integration already holds: they make no API calls. They move on at midnight.
 
-**`Peak Day Today / Tomorrow`** expose `calendar`, `date` and, for an event, `events` (each with `start`, `end` and `level`). **`Critical Peak Now`** exposes `start` and `end` of the event going on, else the next one announced. Only offers whose calendar is published get them: a utility that tells enrolled customers only has nothing to read. All contracts share one API call, made only when a day can have been announced (tomorrow's day from the afternoon until it is out, or at the published time in France), so about one a day.
+**`Peak Day Today / Tomorrow`** expose `calendar`, `date` and, for an event, `events` (each with `start`, `end` and `level`). **`Critical Peak Now`** exposes `start` and `end` of the event going on, else the next one announced. Only offers whose calendar is published get them: an offer whose customers are only told by email or text message has nothing to read. All contracts share one API call, made only when a day can have been announced (around the time the calendar announces tomorrow), so about one a day.
 
 **`Feed-in Price`** exposes `period_name` plus whatever extras your market defines — grid fees (`feed_in_monthly_fee`, `feed_in_yearly_fee`, `feed_in_yearly_fee_per_kw`), the scheme or band you fall under, and any free-form conditions (`feed_in_extra_text`).
 
@@ -274,7 +274,7 @@ It shows, for today and (once published) tomorrow:
 
 - **the price now**, coloured by how it compares with the rest of the day;
 - **the average**, **the cheapest and most expensive price with their hours**, the **negative-price hours** if there are any, and **the next planned run**;
-- **the peak day**, on an offer with a peak-day calendar: the Tempo colour, the EJP day or a utility's critical peak event with its hours. An event's hours are shaded over the bars, under a red line;
+- **the peak day**, on an offer with a peak-day calendar: the day's colour or status, or a critical peak event with its hours. An event's hours are shaded over the bars, under a red line;
 - **the best time to run**: pick 1, 2, 3 or 4 hours and the card names the cheapest start for that block, with its average price, framed in the graph. On today it looks at the next 24 hours from now (a start tomorrow carries its weekday); on tomorrow, at any start that day. Not shown on a flat price;
 - **a bar per price period**: green for the cheap third of the day, orange in between, red for the expensive third, blue below zero. Planned Run is marked under the bars and a dotted line shows the time now. Tap or hover a bar for its hours and price; a dashed line follows your feed-in rate if you have one.
 
