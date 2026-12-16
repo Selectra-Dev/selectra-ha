@@ -95,13 +95,15 @@ def _fr_answer(today: str, tomorrow: str | None) -> dict[str, Any]:
     }
 
 
-def _entry(hass: HomeAssistant, title: str) -> MockConfigEntry:
+def _entry(
+    hass: HomeAssistant, title: str, inputs: dict[str, Any] | None = None
+) -> MockConfigEntry:
     entry = MockConfigEntry(
         domain=DOMAIN,
         title=title,
         data={
             CONF_TOKEN: "token",
-            CONF_QUALIFICATION_INPUTS: {"country_code": "us", "offer_id": len(title)},
+            CONF_QUALIFICATION_INPUTS: inputs or {"country_code": "us", "offer_id": len(title)},
             CONF_MODE: MODE_FLAT,
             CONF_CATEGORY: "demand_response",
         },
@@ -140,6 +142,18 @@ def test_an_offer_follows_only_a_published_calendar() -> None:
     assert follows_calendar(_details("tempo")) == "tempo"
     assert follows_calendar(_details("critical_peak")) is None
     assert follows_calendar(_details(None)) is None
+
+
+def test_a_french_option_names_its_calendar_when_details_do_not() -> None:
+    # France answers /details in its legacy shape, without the block.
+    tarif_bleu = {"country_code": "fr", "offer_id": 166660, "option_id": 3}
+    assert follows_calendar(_details(None), tarif_bleu) == "tempo"
+    assert follows_calendar(_details(None), {**tarif_bleu, "option_id": "830"}) == "octotempo"
+    # Base, an unknown option, or another country: no calendar.
+    assert follows_calendar(_details(None), {**tarif_bleu, "option_id": 1}) is None
+    assert follows_calendar(_details(None), {**tarif_bleu, "country_code": "be"}) is None
+    # A block, even one naming no published calendar, is the answer.
+    assert follows_calendar(_details("critical_peak"), tarif_bleu) is None
 
 
 async def test_contracts_share_one_call_and_read_their_days(
@@ -187,6 +201,16 @@ async def test_tempo_gets_its_colours_and_no_event_hours(
     # Not announced yet: unknown, not "no event".
     assert _state(hass, entry, "peak_day_tomorrow").state == "unknown"
     assert _state(hass, entry, "critical_peak_now", "binary_sensor") is None
+
+
+async def test_tarif_bleu_tempo_gets_its_colours_from_the_legacy_details(
+    hass: HomeAssistant, prices_without_feed_in: dict[str, Any]
+) -> None:
+    entry = _entry(hass, "Tarif Bleu", {"country_code": "fr", "offer_id": 166660, "option_id": 3})
+    await _setup(hass, _client(_details(None), prices_without_feed_in, _fr_answer("white", "white")))
+
+    assert _state(hass, entry, "peak_day_today").state == "white"
+    assert _state(hass, entry, "peak_day_tomorrow").state == "white"
 
 
 async def test_an_unpublished_calendar_gets_no_sensors_and_no_call(

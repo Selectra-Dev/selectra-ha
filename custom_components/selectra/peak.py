@@ -86,13 +86,41 @@ OPTIONS = sorted(set(STATUSES.values()))
 CALM = {"no_event", "low", "standard", "blue", "white", "not_ejp", "normal", "equilibre", "eco", "bonus"}
 
 
-def follows_calendar(details: dict[str, Any]) -> str | None:
-    """The published calendar an offer follows, from its /details."""
+# France answers /details in its legacy shape, which has no `demand_response`
+# block. Its calendars belong to fixed options, the same list energy-core
+# keeps (FrDemandResponseResolver::SERVICE_BY_OPTION).
+FRENCH_OPTIONS: dict[int, str] = {
+    3: "tempo",
+    4: "ejp",
+    13: "zen_flex",
+    17: "heures_eco_plus",
+    36: "modulo",
+    47: "flexiwatt",
+    830: "octotempo",
+}
+
+
+def follows_calendar(
+    details: dict[str, Any], inputs: dict[str, Any] | None = None
+) -> str | None:
+    """The published calendar an offer follows, from its /details or, in France, its option."""
     block = details.get("demand_response") if details else None
     service = block.get("service") if isinstance(block, dict) else None
+    if service is None and not isinstance(block, dict):
+        service = _french_calendar(inputs)
     if not isinstance(service, str) or not service or service == UNPUBLISHED:
         return None
     return service
+
+
+def _french_calendar(inputs: dict[str, Any] | None) -> str | None:
+    """The calendar of a French option, read from the contract's answers."""
+    if not inputs or str(inputs.get("country_code", "")).lower() != "fr":
+        return None
+    try:
+        return FRENCH_OPTIONS.get(int(inputs.get("option_id")))
+    except (TypeError, ValueError):
+        return None
 
 
 def _calendars(countries: dict[str, Any]) -> dict[str, dict[str, Any]]:

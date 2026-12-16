@@ -157,7 +157,7 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
     @property
     def peak_calendar(self) -> str | None:
         """The published peak-day calendar this contract follows (Tempo, a utility's events)."""
-        return follows_calendar(self._details)
+        return follows_calendar(self._details, self._entry.data.get(CONF_QUALIFICATION_INPUTS))
 
     async def async_peak_day_announced(self) -> None:
         """A peak day was announced: the prices held may predate it, so fetch them again."""
