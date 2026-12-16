@@ -239,6 +239,22 @@ automation:
 
 ## 📊 Visualization
 
+### The Selectra card
+
+The integration comes with its own dashboard card, nothing else to install. Edit a dashboard → **Add card** → search for **Selectra**, and pick your contract's **Planned Run** sensor.
+
+It shows, for today and (once published) tomorrow:
+
+- **the price now**, coloured by how it compares with the rest of the day;
+- **the average**, **the cheapest and most expensive price with their hours**, the **negative-price hours** if there are any, and **the next planned run**;
+- **a bar per price period**: green for the cheap third of the day, orange in between, red for the expensive third, blue below zero. Planned Run is marked under the bars and a dotted line shows the time now. Tap or hover a bar for its hours and price; a dashed line follows your feed-in rate if you have one.
+
+```yaml
+type: custom:selectra-card
+entity: binary_sensor.edf_tempo_planned_run
+title: My electricity   # optional; defaults to the contract's name
+```
+
 ### Your own cards
 
 The sensors work in any card. **An Entities card** with the day summary:

@@ -1,0 +1,71 @@
+"""The dashboard card is served by the integration and loaded once."""
+
+from __future__ import annotations
+
+import asyncio
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, patch
+
+from homeassistant.core import HomeAssistant
+
+from custom_components.selectra.card import (
+    CARD_FILE,
+    CARD_URL,
+    _version,
+    async_register_card,
+)
+
+
+async def test_card_is_served_and_loaded_once(hass: HomeAssistant) -> None:
+    hass.http = SimpleNamespace(async_register_static_paths=AsyncMock())
+    hass.config.components.add("frontend")
+
+    with patch(
+        "homeassistant.components.frontend.add_extra_js_url"
+    ) as add_extra_js_url:
+        await async_register_card(hass)
+        await async_register_card(hass)
+
+    hass.http.async_register_static_paths.assert_awaited_once()
+    (config,) = hass.http.async_register_static_paths.await_args.args[0]
+    assert config.url_path == CARD_URL
+    assert config.path == str(CARD_FILE)
+    add_extra_js_url.assert_called_once()
+    assert add_extra_js_url.call_args.args[1].startswith(f"{CARD_URL}?v=")
+
+
+def test_card_url_changes_with_the_card(tmp_path) -> None:
+    """A changed card gets a new address, so browsers fetch it again."""
+    card = tmp_path / "selectra-card.js"
+    card.write_text("one")
+    with patch("custom_components.selectra.card.CARD_FILE", card):
+        first = _version()
+        card.write_text("two")
+        second = _version()
+
+    assert first != second
+
+
+async def test_no_card_without_a_frontend(hass: HomeAssistant) -> None:
+    """Headless installs and tests have no web server to serve it from."""
+    hass.http = None
+
+    await async_register_card(hass)
+
+
+def test_card_file_ships_with_the_integration() -> None:
+    assert CARD_FILE.is_file()
+    assert 'customElements.define("selectra-card"' in CARD_FILE.read_text(encoding="utf-8")
+
+
+async def test_entries_loading_together_register_the_card_once(
+    hass: HomeAssistant,
+) -> None:
+    """Three contracts set up side by side must not register the path three times."""
+    hass.http = SimpleNamespace(async_register_static_paths=AsyncMock())
+    hass.config.components.add("frontend")
+
+    with patch("homeassistant.components.frontend.add_extra_js_url"):
+        await asyncio.gather(*(async_register_card(hass) for _ in range(3)))
+
+    hass.http.async_register_static_paths.assert_awaited_once()

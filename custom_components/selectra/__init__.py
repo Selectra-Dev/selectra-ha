@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+import logging
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 
 from .cache import SelectraCache
+from .card import async_register_card
 from .const import CONF_QUALIFICATION_INPUTS, DOMAIN
 from .coordinator import SelectraCoordinator, requalification_issue_id
+
+_LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
@@ -34,6 +39,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data[DOMAIN][entry.entry_id] = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    try:
+        await async_register_card(hass)
+    except Exception:  # noqa: BLE001 - the card is extra, the sensors are not
+        _LOGGER.warning("Could not load the Selectra card", exc_info=True)
 
     return True
 
