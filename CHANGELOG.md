@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [1.3.0] - 2026-12-XX
+
+Out of beta. Install it from Home Assistant's Marketplace, follow your costs in the Energy dashboard, and see your prices on a ready-made dashboard.
 
 ### Added
 
@@ -18,7 +20,7 @@
 - **The price in any tile.** A tile feature, **Selectra price today** (edit a tile → Features → Add feature), shows today's prices as a thin bar chart with the price now, under a Selectra tile or any other, such as a washing machine's plug.
 - **A Selectra section** for *Sections* dashboards (Create section → Automatic section → Selectra), with the same blocks for one contract, and a **Selectra price badge** (Add badge → Selectra) with the price now, coloured from cheap to expensive.
 - **Negative prices.** On dynamic plans: a **Negative Price** sensor that is on while the price is below zero, and **Today** / **Tomorrow Negative Hours**, how many hours of the day are below zero, with each stretch as an attribute. With a feed-in tariff, **Negative Feed-in Price** is on while exporting costs money. Planned Run is now also on in every negative hour, even outside the hours the strategy picked; a new option on the strategy screen (and under Configure) turns that off.
-- **Peak days.** Offers that follow a published peak-day calendar get **Peak Day Today** and **Peak Day Tomorrow**: the Tempo colour, the EJP day, the other French day types, or a US or Canadian utility's critical peak event (PG&E SmartRate, NV Energy, OG&E, Hydro-Québec Flex D and others), in your language and `unknown` until announced. The US and Canadian calendars also get **Critical Peak Now**, on during an event. All contracts share one API call, about one a day, and a newly announced day makes the contract fetch its prices again. Offers whose utility tells enrolled customers only get no peak sensors. The Selectra card shows the day, with an event's hours shaded over the bars, and the Selectra dashboard has a **Peak days** block per contract that can be switched off.
+- **Peak days.** Offers that follow a published peak-day calendar get **Peak Day Today** and **Peak Day Tomorrow**: the day's colour, status or level on the offer's calendar, in your language and `unknown` until announced. Calendars that give event hours also get **Critical Peak Now**, on during an event. All contracts share one API call, about one a day, and a newly announced day makes the contract fetch its prices again. Offers whose customers are only told by email or text message get no peak sensors. The Selectra card shows the day, with an event's hours shaded over the bars, and the Selectra dashboard has a **Peak days** block per contract that can be switched off.
 - **Icons for every sensor**, so the device page and dashboards tell prices, lowest, highest, average and the next run apart at a glance.
 - **Re-authenticate.** When the API token stops working, the integration page asks for attention, and its button opens a screen for a new token that keeps every answer. Every contract that used the old token gets the new one, and their own requests to re-authenticate are closed. Before, the button led nowhere and the only way out was to delete and add the contract again.
 - **Errors in your language.** Why a contract failed (token no longer valid, too many requests, API unavailable) shows on the integration page in Home Assistant's language instead of in English.
@@ -27,6 +29,7 @@
 
 ### Changed
 
+- **Out of beta.** The beta notice and badge are gone. The README explains installing from the Marketplace (Settings → Marketplace, or HACS before Home Assistant 2026.11) and has a new **Use it in the Energy dashboard** section: Current Price as the import price and Feed-in Price as the export rate. It also has screenshots of the dashboard, the card and the price bar in a tile.
 - **A contract that can no longer be priced shows up under Settings → Repairs**, named after it, instead of in a notification shared by all contracts. **Submit** opens Reconfigure on Home Assistant 2026.3 and later. The entry goes away by itself once prices are back, and with the contract if it is deleted.
 - **New entity IDs start with the device name**, as is the rule for entities on a device: `sensor.edf_tempo_current_price` rather than `sensor.current_price`. Entities that already exist keep their IDs, so automations keep working; only entities created from now on, the day summary included, carry the device name. The README examples and the Entities card example use the new form.
 
