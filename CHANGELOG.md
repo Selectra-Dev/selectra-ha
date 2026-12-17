@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.3.0] - 2026-12-XX
+## [1.3.0] - 2026-12-17
 
 Out of beta. Install it from Home Assistant's Marketplace, follow your costs in the Energy dashboard, and see your prices on a ready-made dashboard.
 
