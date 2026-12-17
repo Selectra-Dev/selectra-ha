@@ -1,11 +1,11 @@
 """Replay real API exchanges through the whole integration.
 
-tests/fixtures/api/<scenario>.json holds a qualification walk, /details and
-/prices exactly as the Selectra API answered them (recorded by
-scripts/record_api_fixtures.py). Only the HTTP layer is faked: the API
-client, config flow, coordinator and entities all run for real, so the
-integration is checked against what the API sends rather than against what
-it was written to expect.
+tests/fixtures/api/<scenario>.json holds a qualification walk, /details,
+/prices and, for an offer with peak days, /demand-response exactly as the
+Selectra API answered them (recorded by scripts/record_api_fixtures.py).
+Only the HTTP layer is faked: the API client, config flow, coordinator and
+entities all run for real, so the integration is checked against what the
+API sends rather than against what it was written to expect.
 
 For every scenario, a user must be able to finish the setup dialog, and the
 entry must come up with a real provider name and a current price.
@@ -32,6 +32,7 @@ from custom_components.selectra.const import (
     STRATEGY_CHEAPEST_PERCENT,
     resolve_localized_name,
 )
+from custom_components.selectra.peak import DATA_KEY as PEAK_DAYS
 
 FIXTURES = Path(__file__).parent / "fixtures" / "api"
 RECORDINGS = sorted(p for p in FIXTURES.glob("*.json") if p.name != "scenarios.json")
@@ -80,7 +81,9 @@ class _ApiPlayer:
         self._steps = recording["qualification"]
         self._details = recording["details"]["response"]
         self._prices = _current_prices(recording["prices"]["response"])
+        self._peak_days = (recording.get("demand_response") or {}).get("response")
         self.qualification_calls = 0
+        self.peak_day_calls = 0
 
     async def request(
         self,
@@ -106,6 +109,15 @@ class _ApiPlayer:
             return json.loads(json.dumps(self._details))
         if path == "/planning/prices":
             return json.loads(json.dumps(self._prices))
+        if path == "/planning/demand-response":
+            self.peak_day_calls += 1
+            if self._peak_days is None:
+                # The recorder decides from /details whether to ask; it and
+                # the integration no longer agree on which offers have peak days.
+                pytest.fail(
+                    "the integration asks for peak days, which the recording does not hold"
+                )
+            return json.loads(json.dumps(self._peak_days))
         pytest.fail(f"unexpected API call {method} {path}")
 
 
@@ -237,6 +249,17 @@ async def test_recorded_scenario_sets_up(hass: HomeAssistant, path: Path) -> Non
             assert priced & set(selectable), (
                 f"no selectable period {selectable} matches a priced one {priced}"
             )
+
+        calendar = hass.data[DOMAIN][entry.entry_id].peak_calendar
+        if calendar:
+            # One call serves every contract, and the calendar /details (or a
+            # French option) names must be one the API publishes days for.
+            assert player.peak_day_calls == 1
+            assert calendar in hass.data[PEAK_DAYS].data, (
+                f"/demand-response has no {calendar!r} calendar"
+            )
+        else:
+            assert player.peak_day_calls == 0
 
         await hass.config_entries.async_unload(entry.entry_id)
         await hass.async_block_till_done()
