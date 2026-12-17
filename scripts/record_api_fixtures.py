@@ -2,7 +2,8 @@
 
 Each scenario in tests/fixtures/api/scenarios.json walks the qualification
 the way a user would in the setup dialog, then fetches /planning/details and
-/planning/prices. Every request and raw response is written to
+/planning/prices, and /planning/demand-response for an offer with peak days.
+Every request and raw response is written to
 tests/fixtures/api/<scenario>.json, which tests/test_api_replay.py plays back
 through the real config flow, coordinator and entities.
 
@@ -53,18 +54,22 @@ class RecordError(Exception):
     """A scenario could not be walked to the end."""
 
 
-def _post(path: str, payload: dict[str, Any]) -> Any:
+def _call(path: str, payload: dict[str, Any] | None = None) -> Any:
+    """POST `payload` to the API, or GET when there is none."""
     headers = {
-        "Content-Type": "application/json",
         "Accept": "application/json",
         "User-Agent": USER_AGENT,
         "Authorization": f"Bearer {TOKEN}",
     }
+    data = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode()
     request = urllib.request.Request(
         f"{BASE_URL}{path}",
-        data=json.dumps(payload).encode(),
+        data=data,
         headers=headers,
-        method="POST",
+        method="GET" if payload is None else "POST",
     )
     for attempt in range(4):
         try:
@@ -77,6 +82,27 @@ def _post(path: str, payload: dict[str, Any]) -> Any:
             body = err.read().decode(errors="replace")[:500]
             raise RecordError(f"{path} answered {err.code}: {body}") from err
     raise RecordError(f"{path} stayed rate limited")
+
+
+_peak_days: Any = None
+
+
+def _demand_response(details: dict[str, Any]) -> Any:
+    """The peak-day calendars, for an offer the integration asks them for.
+
+    One answer holds every calendar and each call counts against the token's
+    allowance, so a run asks once and every such scenario keeps that answer.
+    France's /details has no `demand_response` block, hence the category.
+    """
+    global _peak_days
+    followed = details.get("category") == "demand_response" or isinstance(
+        details.get("demand_response"), dict
+    )
+    if not followed:
+        return None
+    if _peak_days is None:
+        _peak_days = _call("/planning/demand-response")
+    return _peak_days
 
 
 def _option_values(question: dict[str, Any]) -> list[str]:
@@ -145,7 +171,7 @@ def record(
     feed_in_answer = None
 
     request = {"lang": lang}
-    response = _post("/planning/qualification", request)
+    response = _call("/planning/qualification", request)
     steps.append({"request": request, "response": response})
 
     while not response.get("done"):
@@ -171,7 +197,7 @@ def record(
             feed_in_answer = step_answers["feed_in"]
 
         request = {**inputs, "lang": lang}
-        response = _post("/planning/qualification", request)
+        response = _call("/planning/qualification", request)
         steps[-1]["answers"] = step_answers
         steps.append({"request": request, "response": response})
 
@@ -179,8 +205,8 @@ def record(
     if feed_in_answer is not None:
         final_inputs.setdefault("feed_in", feed_in_answer)
 
-    details = _post("/planning/details", final_inputs)
-    prices = _post("/planning/prices", final_inputs)
+    details = _call("/planning/details", final_inputs)
+    prices = _call("/planning/prices", final_inputs)
     # The integration shows nothing but a requalification error for this, so
     # the recording would test nothing; and upstream, it is worth a look.
     if prices.get("requalification_reason") or not prices.get("prices"):
@@ -192,7 +218,7 @@ def record(
             f"category {details.get('category')!r}, inputs {json.dumps(final_inputs)})"
         )
 
-    return {
+    recording = {
         "scenario": name,
         # Only production is named, so a recording never publishes the
         # address of another instance.
@@ -205,6 +231,10 @@ def record(
         "details": {"request": final_inputs, "response": details},
         "prices": {"request": final_inputs, "response": prices},
     }
+    peak_days = _demand_response(details)
+    if peak_days is not None:
+        recording["demand_response"] = {"response": peak_days}
+    return recording
 
 
 def main(argv: list[str]) -> int:
@@ -241,7 +271,11 @@ def main(argv: list[str]) -> int:
             json.dumps(recording, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         category = recording["details"]["response"].get("category")
-        print(f"ok   {name}: {category}, {len(recording['qualification'])} qualification calls")
+        peak_days = ", peak days" if "demand_response" in recording else ""
+        print(
+            f"ok   {name}: {category}, {len(recording['qualification'])} qualification calls"
+            f"{peak_days}"
+        )
 
     return 1 if failed else 0
 
