@@ -19,6 +19,7 @@ The price you really pay for each hour — for your own supplier and offer, with
 - **A ready-made dashboard** — Today's and tomorrow's prices as coloured bars, the best time to run a device, today's energy cost from your meter, and the price history. Also as a card, a section, a badge and a price bar under any tile. See [Visualization](#-visualization).
 - **Your day at a glance** — Today's and tomorrow's lowest, highest and average price, the hours they apply, and when Planned Run next turns on, on time-of-use and dynamic plans.
 - **Peak days** — On offers with a published peak-day calendar, today's and tomorrow's peak day as soon as it is announced, and a signal during critical peak events. Your prices and Planned Run follow them.
+- **Avoid peak hours in two minutes** — A ready-made automation switches plugs off, turns thermostats down and puts water heaters in eco mode while electricity is expensive, then puts everything back. See [below](#avoid-peak-hours-ready-made).
 - **The Energy dashboard** — Use the price in Home Assistant's own Energy dashboard to see what your electricity costs. See [below](#-use-it-in-the-energy-dashboard).
 - **Feed-in tariffs** — If you have solar panels, track what your exported kWh earn you, right next to what you pay.
 - **Change it later without starting over** — Other hours under **Configure**, a new offer or new solar panels under **Reconfigure**, with only the questions that changed.
@@ -201,6 +202,33 @@ automation:
 ```
 
 ## 🤖 Automation examples
+
+### Avoid peak hours (ready-made)
+
+[![Open your Home Assistant instance and show the blueprint import dialog with this blueprint pre-filled.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FSelectra-Dev%2Fselectra-ha%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fselectra%2Favoid_peak_hours.yaml)
+
+Click the button, then **Create automation** and fill in the form. No YAML needed.
+
+1. **Expensive when** — pick one:
+   - **A peak event is announced** (US and Canada): pick your *Critical peak now* sensor.
+   - **Outside my chosen hours** (every country): pick your *Planned Run* sensor. In another language the sensors have translated names, such as *Gepland gebruik* in Dutch. Expensive is every hour you didn't mark as cheap or OK.
+   - **The price is above an amount**: pick your *Current Price* sensor and enter the amount per kWh.
+2. **What to do** — the devices to handle while it's expensive:
+   - plugs and switches are switched off (EV chargers usually show up as a switch too);
+   - thermostats are turned down by the degrees you choose (up when they're cooling, and on auto their range is widened);
+   - water heaters go to eco mode.
+3. **Message** (optional) — a notify action such as `notify.mobile_app_my_phone` sends a message when the expensive period starts and ends.
+
+When the expensive period ends, every device goes back to how it was.
+
+> **Good to know**
+> - If Home Assistant restarts during an expensive period, the devices are not put back automatically.
+> - It acts when the expensive period starts or ends. An automation you create while it is already expensive waits for the next change.
+> - A device you change by hand during the expensive period is set back to how it was before, once the period ends.
+> - Don't add devices that must never go off, such as a freezer or medical equipment.
+> - Needs Home Assistant 2024.10 or later.
+
+### Write your own
 
 > **Your entity IDs differ from the examples below.** Check the real IDs on your Selectra device under **Settings → Devices & Services → Selectra** and adjust the automations and chart config accordingly.
 

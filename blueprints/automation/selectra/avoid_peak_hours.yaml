@@ -1,0 +1,281 @@
+blueprint:
+  name: Selectra — Avoid peak hours
+  description: >-
+    When electricity becomes expensive, switch plugs off, turn thermostats
+    down and put water heaters in eco mode. When the expensive period ends,
+    everything goes back to how it was.
+
+
+    **Pick what counts as expensive:**
+
+    - **Peak event announced** (US and Canada): your utility declares a
+    critical peak. Pick the *Critical peak now* sensor below.
+
+    - **Outside my chosen hours** (every country): the hours you did not mark
+    as cheap or OK when setting up Selectra. Pick the *Planned Run* sensor below.
+
+    - **Price above an amount**: pick the *Current Price* sensor and enter the
+    amount.
+
+
+    **Good to know:**
+
+    - If Home Assistant restarts during an expensive period, your devices are
+    not put back automatically.
+
+    - Don't add devices that must never go off, such as a freezer or medical
+    equipment.
+  domain: automation
+  source_url: https://github.com/Selectra-Dev/selectra-ha/blob/main/blueprints/automation/selectra/avoid_peak_hours.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    signal_section:
+      name: When is it expensive?
+      icon: mdi:flash-alert
+      input:
+        signal:
+          name: Expensive when
+          default: outside_hours
+          selector:
+            select:
+              mode: list
+              options:
+                - label: A peak event is announced (US and Canada)
+                  value: peak_event
+                - label: Outside my chosen hours
+                  value: outside_hours
+                - label: The price is above an amount
+                  value: price_above
+        peak_sensor:
+          name: Critical peak now sensor
+          description: Only for "A peak event is announced". The Selectra sensor called *Critical peak now*.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - integration: selectra
+                  domain: binary_sensor
+        planned_run_sensor:
+          name: Planned Run sensor
+          description: Only for "Outside my chosen hours". The Selectra sensor called *Planned Run*.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - integration: selectra
+                  domain: binary_sensor
+        price_sensor:
+          name: Current Price sensor
+          description: Only for "The price is above an amount". The Selectra sensor called *Current Price*.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - integration: selectra
+                  domain: sensor
+        price_limit:
+          name: Amount
+          description: Only for "The price is above an amount". Expensive above this price per kWh, in the currency of your contract.
+          default: 0.3
+          selector:
+            number:
+              min: -1
+              max: 10
+              step: 0.01
+              mode: box
+    devices_section:
+      name: What to do
+      icon: mdi:power-plug-off
+      input:
+        switches:
+          name: Plugs and switches to switch off
+          description: EV chargers usually show up as a switch too.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: switch
+        thermostats:
+          name: Thermostats to turn down
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: climate
+        degrees:
+          name: Degrees to turn them down
+          description: When a thermostat is cooling, it is turned up by this much instead. On auto, its range is widened by this much on both sides.
+          default: 2
+          selector:
+            number:
+              min: 0.5
+              max: 10
+              step: 0.5
+              unit_of_measurement: "°"
+        water_heaters:
+          name: Water heaters to put in eco mode
+          description: Water heaters without an eco mode are left alone.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: water_heater
+    notify_section:
+      name: Message (optional)
+      icon: mdi:cellphone-message
+      collapsed: true
+      input:
+        notify_action:
+          name: Notify action
+          description: For example notify.mobile_app_my_phone. Leave empty for no message.
+          default: ""
+          selector:
+            text: {}
+
+mode: queued
+max: 10
+
+trigger_variables:
+  signal: !input signal
+  peak_sensor: !input peak_sensor
+  planned_run_sensor: !input planned_run_sensor
+  price_sensor: !input price_sensor
+  price_limit: !input price_limit
+
+triggers:
+  - trigger: template
+    id: expensive
+    value_template: >-
+      {% if signal == 'peak_event' %}
+        {{ is_state(peak_sensor, 'on') }}
+      {% elif signal == 'outside_hours' %}
+        {{ is_state(planned_run_sensor, 'off') }}
+      {% else %}
+        {{ is_number(states(price_sensor)) and states(price_sensor) | float > price_limit | float }}
+      {% endif %}
+  # The way back needs a known state too: a sensor turning unavailable is
+  # neither expensive nor cheap, and leaves the devices as they are.
+  - trigger: template
+    id: cheap
+    value_template: >-
+      {% if signal == 'peak_event' %}
+        {{ is_state(peak_sensor, 'off') }}
+      {% elif signal == 'outside_hours' %}
+        {{ is_state(planned_run_sensor, 'on') }}
+      {% else %}
+        {{ is_number(states(price_sensor)) and states(price_sensor) | float <= price_limit | float }}
+      {% endif %}
+
+variables:
+  switches: !input switches
+  thermostats: !input thermostats
+  degrees: !input degrees
+  water_heaters: !input water_heaters
+  notify_action: !input notify_action
+  snapshot_id: "selectra_avoid_peak_{{ this.attributes.id | default('automation') }}"
+  snapshot_entity: "scene.{{ snapshot_id }}"
+  devices: "{{ switches + thermostats + water_heaters }}"
+  # A created scene reads "unknown" until it is turned on, so look it up by ID.
+  has_snapshot: "{{ states.scene | selectattr('entity_id', 'eq', snapshot_entity) | list | count > 0 }}"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: expensive
+          - condition: template
+            value_template: "{{ devices | count > 0 }}"
+          # Already in an expensive period: keep the first snapshot, which
+          # holds the settings to go back to.
+          - condition: template
+            value_template: "{{ not has_snapshot }}"
+        sequence:
+          - action: scene.create
+            data:
+              scene_id: "{{ snapshot_id }}"
+              snapshot_entities: "{{ devices }}"
+          - if:
+              - condition: template
+                value_template: "{{ switches | count > 0 }}"
+            then:
+              - action: switch.turn_off
+                target:
+                  entity_id: "{{ switches }}"
+          - repeat:
+              for_each: "{{ thermostats }}"
+              sequence:
+                - variables:
+                    target_temperature: "{{ state_attr(repeat.item, 'temperature') }}"
+                    step: "{{ degrees if is_state(repeat.item, 'cool') else -degrees }}"
+                    range_low: "{{ state_attr(repeat.item, 'target_temp_low') }}"
+                    range_high: "{{ state_attr(repeat.item, 'target_temp_high') }}"
+                - choose:
+                    - conditions:
+                        - condition: template
+                          value_template: "{{ is_number(target_temperature) }}"
+                      sequence:
+                        - action: climate.set_temperature
+                          continue_on_error: true
+                          target:
+                            entity_id: "{{ repeat.item }}"
+                          data:
+                            temperature: "{{ target_temperature | float + step | float }}"
+                    # On auto (a range), heat less and cool less: widen the range.
+                    - conditions:
+                        - condition: template
+                          value_template: "{{ is_number(range_low) and is_number(range_high) }}"
+                      sequence:
+                        - action: climate.set_temperature
+                          continue_on_error: true
+                          target:
+                            entity_id: "{{ repeat.item }}"
+                          data:
+                            target_temp_low: "{{ range_low | float - degrees | float }}"
+                            target_temp_high: "{{ range_high | float + degrees | float }}"
+          - repeat:
+              for_each: "{{ water_heaters }}"
+              sequence:
+                - if:
+                    - condition: template
+                      value_template: "{{ 'eco' in (state_attr(repeat.item, 'operation_list') or []) }}"
+                  then:
+                    - action: water_heater.set_operation_mode
+                      continue_on_error: true
+                      target:
+                        entity_id: "{{ repeat.item }}"
+                      data:
+                        operation_mode: eco
+          - if:
+              - condition: template
+                value_template: "{{ notify_action | trim != '' }}"
+            then:
+              - action: "{{ notify_action | trim }}"
+                continue_on_error: true
+                data:
+                  title: Peak hours started
+                  message: "{{ devices | count }} device(s) switched off or turned down until the price drops."
+      - conditions:
+          - condition: trigger
+            id: cheap
+          - condition: template
+            value_template: "{{ has_snapshot }}"
+        sequence:
+          - action: scene.turn_on
+            target:
+              entity_id: "{{ snapshot_entity }}"
+          - action: scene.delete
+            target:
+              entity_id: "{{ snapshot_entity }}"
+          - if:
+              - condition: template
+                value_template: "{{ notify_action | trim != '' }}"
+            then:
+              - action: "{{ notify_action | trim }}"
+                continue_on_error: true
+                data:
+                  title: Peak hours over
+                  message: Your devices are back to how they were.
