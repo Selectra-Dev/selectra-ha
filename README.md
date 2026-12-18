@@ -211,11 +211,11 @@ Click the button, then **Create automation** and fill in the form. No YAML neede
 
 1. **Expensive when** — pick one:
    - **A peak event is announced** (US and Canada): pick your *Critical peak now* sensor.
-   - **Outside my chosen hours** (every country): pick your *Planned Run* sensor. Expensive is every hour you didn't mark as cheap or OK.
+   - **Outside my chosen hours** (every country): pick your *Planned Run* sensor. In another language the sensors have translated names, such as *Gepland gebruik* in Dutch. Expensive is every hour you didn't mark as cheap or OK.
    - **The price is above an amount**: pick your *Current Price* sensor and enter the amount per kWh.
 2. **What to do** — the devices to handle while it's expensive:
    - plugs and switches are switched off (EV chargers usually show up as a switch too);
-   - thermostats are turned down by the degrees you choose (up, when they're cooling);
+   - thermostats are turned down by the degrees you choose (up when they're cooling, and on auto their range is widened);
    - water heaters go to eco mode.
 3. **Message** (optional) — a notify action such as `notify.mobile_app_my_phone` sends a message when the expensive period starts and ends.
 
@@ -223,6 +223,8 @@ When the expensive period ends, every device goes back to how it was.
 
 > **Good to know**
 > - If Home Assistant restarts during an expensive period, the devices are not put back automatically.
+> - It acts when the expensive period starts or ends. An automation you create while it is already expensive waits for the next change.
+> - A device you change by hand during the expensive period is set back to how it was before, once the period ends.
 > - Don't add devices that must never go off, such as a freezer or medical equipment.
 > - Needs Home Assistant 2024.10 or later.
 

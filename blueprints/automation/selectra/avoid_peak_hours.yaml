@@ -107,7 +107,7 @@ blueprint:
                 - domain: climate
         degrees:
           name: Degrees to turn them down
-          description: When a thermostat is cooling, it is turned up by this much instead.
+          description: When a thermostat is cooling, it is turned up by this much instead. On auto, its range is widened by this much on both sides.
           default: 2
           selector:
             number:
@@ -211,16 +211,31 @@ actions:
                 - variables:
                     target_temperature: "{{ state_attr(repeat.item, 'temperature') }}"
                     step: "{{ degrees if is_state(repeat.item, 'cool') else -degrees }}"
-                - if:
-                    - condition: template
-                      value_template: "{{ is_number(target_temperature) }}"
-                  then:
-                    - action: climate.set_temperature
-                      continue_on_error: true
-                      target:
-                        entity_id: "{{ repeat.item }}"
-                      data:
-                        temperature: "{{ target_temperature | float + step | float }}"
+                    range_low: "{{ state_attr(repeat.item, 'target_temp_low') }}"
+                    range_high: "{{ state_attr(repeat.item, 'target_temp_high') }}"
+                - choose:
+                    - conditions:
+                        - condition: template
+                          value_template: "{{ is_number(target_temperature) }}"
+                      sequence:
+                        - action: climate.set_temperature
+                          continue_on_error: true
+                          target:
+                            entity_id: "{{ repeat.item }}"
+                          data:
+                            temperature: "{{ target_temperature | float + step | float }}"
+                    # On auto (a range), heat less and cool less: widen the range.
+                    - conditions:
+                        - condition: template
+                          value_template: "{{ is_number(range_low) and is_number(range_high) }}"
+                      sequence:
+                        - action: climate.set_temperature
+                          continue_on_error: true
+                          target:
+                            entity_id: "{{ repeat.item }}"
+                          data:
+                            target_temp_low: "{{ range_low | float - degrees | float }}"
+                            target_temp_high: "{{ range_high | float + degrees | float }}"
           - repeat:
               for_each: "{{ water_heaters }}"
               sequence:

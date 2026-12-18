@@ -24,6 +24,7 @@ PRICE = "sensor.edf_tempo_current_price"
 PLUG = "switch.dishwasher"
 HEATING = "climate.living_room"
 COOLING = "climate.bedroom"
+AUTO = "climate.office"
 TANK = "water_heater.tank"
 SNAPSHOT = "scene.selectra_avoid_peak_avoid_peak_test"
 
@@ -43,6 +44,9 @@ async def _set_up(hass: HomeAssistant, **inputs) -> dict[str, list]:
     )
     hass.states.async_set(
         COOLING, "cool", {"temperature": 24, "hvac_modes": ["cool", "off"]}
+    )
+    hass.states.async_set(
+        AUTO, "heat_cool", {"target_temp_low": 20, "target_temp_high": 25}
     )
     hass.states.async_set(
         TANK,
@@ -73,7 +77,7 @@ async def _set_up(hass: HomeAssistant, **inputs) -> dict[str, list]:
                         "planned_run_sensor": PLANNED_RUN,
                         "price_sensor": PRICE,
                         "switches": [PLUG],
-                        "thermostats": [HEATING, COOLING],
+                        "thermostats": [HEATING, COOLING, AUTO],
                         "water_heaters": [TANK],
                         "notify_action": "notify.mobile_app_phone",
                         **inputs,
@@ -96,10 +100,12 @@ async def test_outside_chosen_hours_switches_off_and_puts_everything_back(
 
     assert [c.data["entity_id"] for c in calls["switch_off"]] == [[PLUG]]
     temperatures = {
-        c.data["entity_id"][0]: c.data["temperature"] for c in calls["temperature"]
+        c.data["entity_id"][0]: c.data.get("temperature")
+        or (c.data["target_temp_low"], c.data["target_temp_high"])
+        for c in calls["temperature"]
     }
-    # Heating goes down; a thermostat that is cooling goes up instead.
-    assert temperatures == {HEATING: 19.0, COOLING: 26.0}
+    # Heating goes down, cooling goes up, and on auto the range widens.
+    assert temperatures == {HEATING: 19.0, COOLING: 26.0, AUTO: (18.0, 27.0)}
     assert calls["water_mode"][0].data["operation_mode"] == "eco"
     assert calls["notify"][0].data["title"] == "Peak hours started"
     assert hass.states.get(SNAPSHOT) is not None
@@ -107,16 +113,21 @@ async def test_outside_chosen_hours_switches_off_and_puts_everything_back(
     # What the devices report once they followed the actions.
     hass.states.async_set(PLUG, "off")
     hass.states.async_set(HEATING, "heat", {"temperature": 19})
+    hass.states.async_set(
+        AUTO, "heat_cool", {"target_temp_low": 18, "target_temp_high": 27}
+    )
     calls["temperature"].clear()
 
     hass.states.async_set(PLANNED_RUN, "on")
     await hass.async_block_till_done()
 
     assert [c.data["entity_id"] for c in calls["switch_on"]] == [PLUG]
-    restored = {
-        c.data["entity_id"]: c.data["temperature"] for c in calls["temperature"]
-    }
-    assert restored[HEATING] == 21
+    restored = {c.data["entity_id"]: c.data for c in calls["temperature"]}
+    assert restored[HEATING]["temperature"] == 21
+    assert (restored[AUTO]["target_temp_low"], restored[AUTO]["target_temp_high"]) == (
+        20,
+        25,
+    )
     assert calls["notify"][-1].data["title"] == "Peak hours over"
     assert hass.states.get(SNAPSHOT) is None
 
