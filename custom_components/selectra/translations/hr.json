@@ -272,6 +272,14 @@
           "standard": "Standardno",
           "white": "Bijeli"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Prognoza vršnog dana",
+        "state": {
+          "blue": "Plavi",
+          "white": "Bijeli",
+          "red": "Crveni"
+        }
       }
     }
   },

@@ -272,6 +272,14 @@
           "standard": "Standard",
           "white": "E bardhë"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Parashikimi i ditës së pikut",
+        "state": {
+          "blue": "Blu",
+          "white": "E bardhë",
+          "red": "E kuqe"
+        }
       }
     }
   },

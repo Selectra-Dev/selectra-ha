@@ -272,6 +272,14 @@
           "standard": "Standaard",
           "white": "Wit"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Voorspelling piekdag",
+        "state": {
+          "blue": "Blauw",
+          "white": "Wit",
+          "red": "Rood"
+        }
       }
     }
   },

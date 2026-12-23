@@ -272,6 +272,14 @@
           "standard": "Standard",
           "white": "Weiß"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Prognose Spitzentag",
+        "state": {
+          "blue": "Blau",
+          "white": "Weiß",
+          "red": "Rot"
+        }
       }
     }
   },

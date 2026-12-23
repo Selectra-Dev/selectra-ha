@@ -113,6 +113,10 @@ class DaySummary:
     # The stretches below zero, and how many hours they add up to.
     negative_windows: list[tuple[datetime, datetime]] = field(default_factory=list)
     negative_hours: float = 0.0
+    # Whether any price of the day is an estimate rather than final: a market
+    # price not published yet, or the last known price list standing in for
+    # one not out yet. The figures are still the best we have.
+    estimated: bool = False
 
 
 class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
@@ -153,6 +157,23 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
     @property
     def details(self) -> dict[str, Any]:
         return self._details
+
+    @property
+    def last_checked(self) -> str | None:
+        """When the offer's own prices were last checked against their source.
+
+        `/details` gives it per part; this is the supplier's part (`supply`).
+        v2 countries carry it on the `supply` block, the legacy shape (FR, CH,
+        DE) in a `last_checked_at` map. Details are cached for up to two days,
+        so the date can lag by as much.
+        """
+        supply = self._details.get("supply")
+        if isinstance(supply, dict) and supply.get("last_checked_at"):
+            return str(supply["last_checked_at"])
+        legacy = self._details.get("last_checked_at")
+        if isinstance(legacy, dict) and legacy.get("supply"):
+            return str(legacy["supply"])
+        return None
 
     @property
     def peak_calendar(self) -> str | None:
@@ -584,6 +605,8 @@ def _parse_price_periods(raw_prices: list[dict[str, Any]]) -> list[dict[str, Any
                 "price": p.get("price", 0.0),
                 "start": start,
                 "end": end,
+                # `final` or `estimated`; missing from older answers.
+                **({"price_status": p["price_status"]} if p.get("price_status") else {}),
                 **extract_feed_in_fields(p),
             }
         )
@@ -897,6 +920,7 @@ def _day_summary(
             / 3600,
             2,
         ),
+        estimated=any(p.get("price_status") == "estimated" for p in periods),
     )
 
 

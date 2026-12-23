@@ -272,6 +272,14 @@
           "standard": "มาตรฐาน",
           "white": "ขาว"
         }
+      },
+      "peak_day_forecast": {
+        "name": "พยากรณ์วันพีค",
+        "state": {
+          "blue": "น้ำเงิน",
+          "white": "ขาว",
+          "red": "แดง"
+        }
       }
     }
   },

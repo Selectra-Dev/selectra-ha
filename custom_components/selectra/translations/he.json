@@ -272,6 +272,14 @@
           "standard": "רגיל",
           "white": "לבן"
         }
+      },
+      "peak_day_forecast": {
+        "name": "תחזית יום שיא",
+        "state": {
+          "blue": "כחול",
+          "white": "לבן",
+          "red": "אדום"
+        }
       }
     }
   },

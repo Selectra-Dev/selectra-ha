@@ -272,6 +272,14 @@
           "standard": "표준",
           "white": "흰색"
         }
+      },
+      "peak_day_forecast": {
+        "name": "피크일 예보",
+        "state": {
+          "blue": "파랑",
+          "white": "흰색",
+          "red": "빨강"
+        }
       }
     }
   },

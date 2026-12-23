@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Peak Day Forecast.** Tempo and Octopus Tempo contracts get a sensor with the most likely colour of the next day not announced yet, and the chance of a blue, white or red day for each day up to a week ahead in its attributes. Up to three days ahead it is a forecast, further out a trend. It comes with the peak days' call, so it uses no extra calls.
+- **Final or estimated.** **Current Price** says whether its price is `final` or `estimated` (`price_status`), for example while a market price is not published yet; **Feed-in Price** does the same (`feed_in_price_status`). The day summary sensors say when the day holds an estimated price (`contains_estimated_prices`).
+- **Last checked.** **Current Price** shows when the offer's prices were last checked against their source (`prices_last_checked`). It comes with the offer details the integration already holds, so it uses no extra calls.
+
 ## [1.3.0] - 2026-12-17
 
 Out of beta. Install it from Home Assistant's Marketplace, follow your costs in the Energy dashboard, and see your prices on a ready-made dashboard.

@@ -272,6 +272,14 @@
           "standard": "Standard",
           "white": "Putih"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Ramalan hari puncak",
+        "state": {
+          "blue": "Biru",
+          "white": "Putih",
+          "red": "Merah"
+        }
       }
     }
   },
