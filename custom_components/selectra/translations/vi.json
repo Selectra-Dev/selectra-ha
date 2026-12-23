@@ -272,6 +272,14 @@
           "standard": "Tiêu chuẩn",
           "white": "Trắng"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Dự báo ngày cao điểm",
+        "state": {
+          "blue": "Xanh",
+          "white": "Trắng",
+          "red": "Đỏ"
+        }
       }
     }
   },

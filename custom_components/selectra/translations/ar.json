@@ -272,6 +272,14 @@
           "standard": "عادي",
           "white": "أبيض"
         }
+      },
+      "peak_day_forecast": {
+        "name": "توقع يوم الذروة",
+        "state": {
+          "blue": "أزرق",
+          "white": "أبيض",
+          "red": "أحمر"
+        }
       }
     }
   },

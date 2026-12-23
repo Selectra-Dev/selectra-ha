@@ -29,7 +29,7 @@ from .const import (
 )
 from .coordinator import DaySummary, SelectraCoordinator, SelectraData
 from .entity import selectra_device_info
-from .peak import OPTIONS, PeakDays
+from .peak import FORECAST_OPTIONS, FORECASTS, OPTIONS, PeakDays
 
 
 async def async_setup_entry(
@@ -82,6 +82,9 @@ async def async_setup_entry(
         entities.extend(
             SelectraPeakDaySensor(peak_days, coordinator, entry, offset) for offset in (0, 1)
         )
+        # Blue, white and red days are forecast a week ahead; no extra call.
+        if coordinator.peak_calendar in FORECASTS:
+            entities.append(SelectraPeakDayForecastSensor(peak_days, coordinator, entry))
 
     async_add_entities(entities)
 
@@ -125,6 +128,58 @@ class SelectraPeakDaySensor(CoordinatorEntity[PeakDays], SensorEntity):
                     {"start": e.get("start"), "end": e.get("end"), "level": e.get("level")}
                     for e in found["events"]
                 ]
+        return attrs
+
+
+class SelectraPeakDayForecastSensor(CoordinatorEntity[PeakDays], SensorEntity):
+    """The next day not announced yet: its most likely colour, and the days after.
+
+    From the same answer as the peak-day sensors, so it costs no call. The
+    state is the nearest day still to be announced (tomorrow in the morning,
+    the day after once tomorrow is out); `days` holds each forecast day with
+    the chance of every colour.
+    """
+
+    _attr_has_entity_name = True
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = FORECAST_OPTIONS
+    _attr_translation_key = "peak_day_forecast"
+    _attr_icon = "mdi:calendar-question"
+
+    def __init__(
+        self,
+        peak_days: PeakDays,
+        coordinator: SelectraCoordinator,
+        entry: ConfigEntry,
+    ) -> None:
+        super().__init__(peak_days)
+        self._calendar = coordinator.peak_calendar
+        self._attr_unique_id = f"{entry.entry_id}_peak_day_forecast"
+        self._attr_device_info = selectra_device_info(coordinator, entry)
+
+    @property
+    def native_value(self) -> str | None:
+        """Unknown while there is no forecast."""
+        days = self.coordinator.forecast(self._calendar)
+        return days[0]["most_likely"] if days else None
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        days = self.coordinator.forecast(self._calendar)
+        attrs: dict = {"calendar": self._calendar}
+        if days:
+            first = days[0]
+            attrs.update(
+                date=first["date"],
+                chance_blue=first["chance_blue"],
+                chance_white=first["chance_white"],
+                chance_red=first["chance_red"],
+                reliability=first["reliability"],
+                days=days,
+            )
+        updated = self.coordinator.forecast_updated(self._calendar)
+        if updated:
+            attrs["updated_at"] = updated
         return attrs
 
 
@@ -206,6 +261,13 @@ class SelectraCurrentPriceSensor(SelectraBaseSensor):
 
         if data.next_update:
             attrs["next_update"] = data.next_update.isoformat()
+
+        # Whether this price is final or an estimate, and when the offer's
+        # prices were last checked: both only when the API gives them.
+        if data.current_period.get("price_status"):
+            attrs["price_status"] = data.current_period["price_status"]
+        if self.coordinator.last_checked:
+            attrs["prices_last_checked"] = self.coordinator.last_checked
 
         return attrs
 
@@ -397,6 +459,13 @@ class SelectraDaySummarySensor(SelectraBaseSensor):
             return None
         return f"{data.currency}/kWh"
 
+    @property
+    def extra_state_attributes(self) -> dict:
+        """Whether the day holds estimated prices, so a dashboard can say so."""
+        summary = self._summary()
+        if summary is None:
+            return {}
+        return {"contains_estimated_prices": summary.estimated}
 
 
 # Which price's hours each sensor lists, by the name in its translation key.

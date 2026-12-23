@@ -82,6 +82,13 @@ STATUSES: dict[str, str] = {
 }
 OPTIONS = sorted(set(STATUSES.values()))
 
+# Calendars that follow the French grid's blue, white and red days. The API
+# forecasts those days (`forecast` on its `tempo` calendar), up to seven days
+# ahead, so a contract on either gets the same forecast.
+FORECAST_SOURCE = "tempo"
+FORECASTS = {"tempo", "octotempo"}
+FORECAST_OPTIONS = ["blue", "white", "red"]
+
 # A day without a price jump: Critical Peak Now never turns on on these.
 CALM = {"no_event", "low", "standard", "blue", "white", "not_ejp", "normal", "equilibre", "eco", "bonus"}
 
@@ -159,6 +166,7 @@ def _calendars(countries: dict[str, Any]) -> dict[str, dict[str, Any]]:
                     },
                     "next_update_at": dt_util.parse_datetime(str(service.get("next_update_at") or "")),
                     "events": False,
+                    "forecast": service.get("forecast") if isinstance(service.get("forecast"), dict) else None,
                 }
     return calendars
 
@@ -220,6 +228,53 @@ class PeakDays(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
     def state(self, calendar: str, offset: int) -> str | None:
         found = self.day(calendar, offset)
         return STATUSES.get(found["status"]) if found else None
+
+    def forecast(self, calendar: str, now: datetime | None = None) -> list[dict[str, Any]]:
+        """The days still to be announced, most likely colour and chances, nearest first.
+
+        Only for the blue-white-red calendars. A day already announced, or
+        past, is left out: the peak-day sensors give it for sure.
+        """
+        if calendar not in FORECASTS:
+            return []
+        held = self.data.get(FORECAST_SOURCE) or self.data.get(calendar)
+        forecast = (held or {}).get("forecast") or {}
+        days = forecast.get("days") if isinstance(forecast, dict) else None
+        if not held or not isinstance(days, list):
+            return []
+        today = self._today(held, now)
+        announced = {
+            day for day, found in held["days"].items() if found.get("status") is not None
+        }
+        upcoming: list[dict[str, Any]] = []
+        for day in days:
+            if not isinstance(day, dict) or not isinstance(day.get("day"), str):
+                continue
+            try:
+                on = date.fromisoformat(day["day"])
+            except ValueError:
+                continue
+            if on <= today or day["day"] in announced or day.get("most_likely") not in FORECAST_OPTIONS:
+                continue
+            chances = day.get("chances") if isinstance(day.get("chances"), dict) else {}
+            upcoming.append({
+                "date": day["day"],
+                "most_likely": day["most_likely"],
+                "chance_blue": chances.get("blue"),
+                "chance_white": chances.get("white"),
+                "chance_red": chances.get("red"),
+                # `forecast` up to three days ahead, `trend` beyond.
+                "reliability": day.get("reliability"),
+            })
+        return sorted(upcoming, key=lambda found: found["date"])
+
+    def forecast_updated(self, calendar: str) -> str | None:
+        """When the forecast was last worked out."""
+        if calendar not in FORECASTS:
+            return None
+        held = self.data.get(FORECAST_SOURCE) or self.data.get(calendar) or {}
+        forecast = held.get("forecast")
+        return forecast.get("updated_at") if isinstance(forecast, dict) else None
 
     def has_events(self, calendar: str) -> bool:
         """Whether the calendar gives event hours (US, Canada) or whole days (France)."""
@@ -289,6 +344,9 @@ class PeakDays(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
             # Keep yesterday's answer for a day the new one does not hold yet.
             kept = merged.get(name, {}).get("days", {})
             calendar["days"] = {**kept, **{k: v for k, v in calendar["days"].items() if v.get("status") is not None or k not in kept}}
+            # The forecast is extra: an answer without one keeps the last.
+            if calendar.get("forecast") is None and merged.get(name, {}).get("forecast"):
+                calendar["forecast"] = merged[name]["forecast"]
             merged[name] = calendar
         self.data = merged
         self._tell_followers(previous, known)

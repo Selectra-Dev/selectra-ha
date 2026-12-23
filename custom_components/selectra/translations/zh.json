@@ -272,6 +272,14 @@
           "standard": "标准",
           "white": "白"
         }
+      },
+      "peak_day_forecast": {
+        "name": "高峰日预报",
+        "state": {
+          "blue": "蓝",
+          "white": "白",
+          "red": "红"
+        }
       }
     }
   },

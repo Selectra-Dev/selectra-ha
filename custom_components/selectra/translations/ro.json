@@ -272,6 +272,14 @@
           "standard": "Standard",
           "white": "Albă"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Prognoza zilei de vârf",
+        "state": {
+          "blue": "Albastră",
+          "white": "Albă",
+          "red": "Roșie"
+        }
       }
     }
   },

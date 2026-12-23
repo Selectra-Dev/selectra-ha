@@ -272,6 +272,14 @@
           "standard": "Standardowy",
           "white": "Biały"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Prognoza dnia szczytowego",
+        "state": {
+          "blue": "Niebieski",
+          "white": "Biały",
+          "red": "Czerwony"
+        }
       }
     }
   },

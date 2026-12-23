@@ -141,6 +141,7 @@ Each contract you add becomes a **device**, named after it (for example *EDF - T
 | **Negative Feed-in Price** | `binary_sensor` *(with a feed-in tariff)* | `on` while exporting costs money: a signal to stop exporting or charge a battery instead. |
 | **Next Planned Run** | `sensor` *(time-of-use and dynamic plans)* | When Planned Run next turns `on`. |
 | **Peak Day Today / Tomorrow** | `sensor` *(offers with a published peak-day calendar)* | The day on your offer's calendar, such as a colour, a level, or `event` / `no_event`. `unknown` until the day is announced. |
+| **Peak Day Forecast** | `sensor` *(Tempo and Octopus Tempo)* | The most likely colour of the next day not announced yet: `blue`, `white` or `red`. The days after are in the `days` attribute, up to a week ahead. |
 | **Critical Peak Now** | `binary_sensor` *(calendars that give event hours)* | `on` during a critical peak event: a signal to switch heavy devices off. |
 | **Provider** | `sensor` *(diagnostic)* | Your electricity provider. |
 | **Offer** | `sensor` *(diagnostic)* | Your offer/plan. Carries rich attributes (category, distributor, off-peak hours, features…). |
@@ -160,13 +161,17 @@ Each contract you add becomes a **device**, named after it (for example *EDF - T
 - `next_change` — when the sensor will next switch on/off
 - `prices` — the full list of upcoming price periods, each with `name`, `price`, `start`, `end`, and `is_active`. Ideal for building charts (see [Visualization](#-visualization)). Periods also carry `feed_in_price` when you have a feed-in tariff.
 
-**`Current Price`** exposes `period_name`, `period_start`, `period_end`, and `next_update`.
+**`Current Price`** exposes `period_name`, `period_start`, `period_end`, `next_update`, `price_status` (`final`, or `estimated` when the price stands in for one not published yet, such as a market price not out yet) and `prices_last_checked`, the date your offer's prices were last checked against their source. **`Feed-in Price`** has `feed_in_price_status` the same way.
+
+**`Today` / `Tomorrow Lowest, Highest and Average Price`** expose `contains_estimated_prices`: `true` when the day holds an estimated price. The figures are still the best known.
 
 **`Cheapest Hours`** and **`Most Expensive Hours`** expose `windows`: each stretch as a `start` and `end` timestamp, for templates and automations.
 
 The day sensors and **`Next Planned Run`** are worked out from the prices the integration already holds: they make no API calls. They move on at midnight.
 
 **`Peak Day Today / Tomorrow`** expose `calendar`, `date` and, for an event, `events` (each with `start`, `end` and `level`). **`Critical Peak Now`** exposes `start` and `end` of the event going on, else the next one announced. Only offers whose calendar is published get them: an offer whose customers are only told by email or text message has nothing to read. All contracts share one API call, made only when a day can have been announced (around the time the calendar announces tomorrow), so about one a day.
+
+**`Peak Day Forecast`** exposes, for the day in its state, `date`, `chance_blue`, `chance_white`, `chance_red` and `reliability` (`forecast` up to three days ahead, `trend` further out), plus `days` with the same for every day forecast and `updated_at`. It comes with the peak days' call, so it costs nothing extra. Once tomorrow is announced, the forecast moves on to the day after.
 
 **`Feed-in Price`** exposes `period_name` plus whatever extras your market defines — grid fees (`feed_in_monthly_fee`, `feed_in_yearly_fee`, `feed_in_yearly_fee_per_kw`), the scheme or band you fall under, and any free-form conditions (`feed_in_extra_text`).
 

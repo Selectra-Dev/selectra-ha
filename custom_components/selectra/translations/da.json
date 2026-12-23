@@ -272,6 +272,14 @@
           "standard": "Standard",
           "white": "Hvid"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Prognose for spidsdag",
+        "state": {
+          "blue": "Blå",
+          "white": "Hvid",
+          "red": "Rød"
+        }
       }
     }
   },

@@ -272,6 +272,14 @@
           "standard": "Standart",
           "white": "Beyaz"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Zirve günü tahmini",
+        "state": {
+          "blue": "Mavi",
+          "white": "Beyaz",
+          "red": "Kırmızı"
+        }
       }
     }
   },

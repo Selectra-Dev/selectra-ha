@@ -272,6 +272,14 @@
           "standard": "Standard",
           "white": "White"
         }
+      },
+      "peak_day_forecast": {
+        "name": "Peak day forecast",
+        "state": {
+          "blue": "Blue",
+          "white": "White",
+          "red": "Red"
+        }
       }
     }
   },

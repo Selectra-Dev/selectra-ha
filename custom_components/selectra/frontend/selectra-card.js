@@ -993,7 +993,7 @@ function contractCards(hass, contract, config) {
     cards.push({
       type: "entities",
       title: t("peak_days"),
-      entities: rows([e.peak_day_today, e.peak_day_tomorrow, e.critical_peak_now]),
+      entities: rows([e.peak_day_today, e.peak_day_tomorrow, e.peak_day_forecast, e.critical_peak_now]),
     });
   }
   if (shows(config, contract, "show_details")) {
