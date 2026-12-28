@@ -22,7 +22,7 @@ PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Selectra from a config entry."""
-    # Migration : renommer custom_off_peak_hours -> off_peak_hours
+    # Older entries hold the custom hours under the name of their question.
     inputs = entry.data.get(CONF_QUALIFICATION_INPUTS, {})
     if "custom_off_peak_hours" in inputs and "off_peak_hours" not in inputs:
         new_inputs = dict(inputs)
@@ -58,7 +58,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     try:
         await async_register_card(hass)
-    except Exception:  # noqa: BLE001 - the card is extra, the sensors are not
+    except Exception:
         _LOGGER.warning("Could not load the Selectra card", exc_info=True)
 
     return True

@@ -20,9 +20,9 @@ by its date and read on the calendar's own clock.
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
-import logging
 from typing import Any
 from zoneinfo import ZoneInfo
 

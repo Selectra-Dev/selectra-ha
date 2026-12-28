@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
 
@@ -58,9 +58,9 @@ def _parse_retry_after(header_value: str | None) -> int | None:
         return None
 
     if retry_at.tzinfo is None:
-        retry_at = retry_at.replace(tzinfo=timezone.utc)
+        retry_at = retry_at.replace(tzinfo=UTC)
 
-    delta = (retry_at - datetime.now(timezone.utc)).total_seconds()
+    delta = (retry_at - datetime.now(UTC)).total_seconds()
     return max(0, int(delta))
 
 

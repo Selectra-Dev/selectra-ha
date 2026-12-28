@@ -18,10 +18,10 @@ misses the cache instead of serving the previous one's data.
 
 from __future__ import annotations
 
-from datetime import datetime
 import hashlib
 import json
 import logging
+from datetime import datetime
 from typing import Any
 
 from homeassistant.core import HomeAssistant

@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
 import logging
+from collections.abc import Mapping
 from typing import Any
 
 import voluptuous as vol
-
 from homeassistant.config_entries import (
     SOURCE_REAUTH,
     ConfigEntry,
@@ -34,15 +33,20 @@ from homeassistant.helpers.selector import (
 )
 from homeassistant.helpers.translation import async_get_translations
 
-from .api import SelectraApiClient, SelectraApiError, SelectraAuthError, SelectraRateLimitError
+from .api import (
+    SelectraApiClient,
+    SelectraApiError,
+    SelectraAuthError,
+    SelectraRateLimitError,
+)
 from .const import (
     CATEGORY_DYNAMIC,
     CATEGORY_FLAT_RATE,
     CONF_CATEGORY,
     CONF_MODE,
     CONF_QUALIFICATION_INPUTS,
-    CONF_SELECTED_PERIODS,
     CONF_RUN_WHEN_NEGATIVE,
+    CONF_SELECTED_PERIODS,
     CONF_STRATEGY,
     CONF_STRATEGY_VALUE,
     CONF_TOKEN,
@@ -55,6 +59,7 @@ from .const import (
     STRATEGY_CHEAPEST_CONSECUTIVE,
     STRATEGY_CHEAPEST_PERCENT,
     contract_unique_id,
+    ha_language,
     resolve_localized_name,
 )
 
@@ -155,14 +160,6 @@ def _inputs_for_feed_in_change(inputs: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _get_ha_language(hass: HomeAssistant) -> str:
-    """Get the 2-letter language code from HA config."""
-    lang = hass.config.language
-    if lang and len(lang) >= 2:
-        return lang[:2].lower()
-    return "en"
-
-
 def _collect_off_peak_ranges(
     user_input: dict[str, Any],
 ) -> list[dict[str, str]] | None:
@@ -182,17 +179,18 @@ def _collect_off_peak_ranges(
     return ranges if ranges else None
 
 
+def _with_line_breaks(text: str) -> str:
+    """The API's HTML line breaks as real ones."""
+    return text.replace("<br>", "\n").replace("<br/>", "\n").replace("<br />", "\n")
+
+
 def _clean_question_label(question: dict[str, Any]) -> str | None:
     """Normalize an API label for display in HA."""
     raw_label = question.get("label")
     if not raw_label:
         return None
 
-    cleaned_label = (
-        raw_label.replace("<br>", "\n")
-        .replace("<br/>", "\n")
-        .replace("<br />", "\n")
-    )
+    cleaned_label = _with_line_breaks(raw_label)
     api_placeholder = question.get("placeholder")
     if api_placeholder:
         # The API words its example itself, in the user's language ("e.g. 1010").
@@ -208,14 +206,7 @@ def _clean_question_hint(question: dict[str, Any]) -> str | None:
     the text is shown under the label in the step description.
     """
     raw_hint = question.get("hint")
-    if not raw_hint:
-        return None
-
-    return (
-        raw_hint.replace("<br>", "\n")
-        .replace("<br/>", "\n")
-        .replace("<br />", "\n")
-    )
+    return _with_line_breaks(raw_hint) if raw_hint else None
 
 
 def _make_unique_schema_key(base_key: str, used_keys: set[str]) -> str:
@@ -286,17 +277,10 @@ def _build_schema_from_questions(
                             SelectOptionDict(value=str(opt), label=str(opt))
                         )
 
+            config = SelectSelectorConfig(options=select_options)
             if field in LIST_RENDERED_FIELDS:
-                schema[vol.Required(schema_key)] = SelectSelector(
-                    SelectSelectorConfig(
-                        options=select_options,
-                        mode=SelectSelectorMode.LIST,
-                    )
-                )
-            else:
-                schema[vol.Required(schema_key)] = SelectSelector(
-                    SelectSelectorConfig(options=select_options)
-                )
+                config["mode"] = SelectSelectorMode.LIST
+            schema[vol.Required(schema_key)] = SelectSelector(config)
 
         elif q_type == "checkbox":
             schema[vol.Optional(schema_key, default=False)] = BooleanSelector()
@@ -457,6 +441,24 @@ async def _async_strategy_value_form(
     return schema, {"value_description": value_description}
 
 
+TOKEN_SCHEMA = vol.Schema(
+    {vol.Required(CONF_TOKEN): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
+)
+TOKEN_LINKS = {
+    "register_url": "https://api.selectra.com/ha/register",
+    "support_email": "support.home-assistant@selectra.info",
+}
+
+
+def _token_error(err: SelectraApiError) -> str:
+    """The error key for a token the API could not check or did not accept."""
+    if isinstance(err, SelectraAuthError):
+        return "invalid_auth"
+    if isinstance(err, SelectraRateLimitError):
+        return "rate_limited"
+    return "cannot_connect"
+
+
 class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Selectra."""
 
@@ -471,6 +473,7 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         self._consumption_features: list[dict[str, Any]] = []
         self._details: dict[str, Any] = {}
         self._strategy: str = ""
+        self._run_when_negative: bool = True
         self._pending_qualification_input: dict[str, Any] = {}
         self._field_key_mapping: dict[str, str] = {}
         self._feed_in_answer: str | None = None
@@ -496,15 +499,11 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             self._token = user_input[CONF_TOKEN]
             client = self._get_client()
-            lang = _get_ha_language(self.hass)
+            lang = ha_language(self.hass)
             try:
                 result = await client.qualify({}, lang=lang)
-            except SelectraAuthError:
-                errors["base"] = "invalid_auth"
-            except SelectraRateLimitError:
-                errors["base"] = "rate_limited"
-            except SelectraApiError:
-                errors["base"] = "cannot_connect"
+            except SelectraApiError as err:
+                errors["base"] = _token_error(err)
             else:
                 self._qualification_inputs = result.get("inputs", {})
                 self._questions = result.get("questions", [])
@@ -516,14 +515,9 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
-                {vol.Required(CONF_TOKEN): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
-            ),
+            data_schema=TOKEN_SCHEMA,
             errors=errors,
-            description_placeholders={
-                "register_url": "https://api.selectra.com/ha/register",
-                "support_email": "support.home-assistant@selectra.info",
-            },
+            description_placeholders=TOKEN_LINKS,
         )
 
     async def async_step_qualification(
@@ -555,7 +549,7 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._qualification_inputs.update(casted)
 
                 client = self._get_client()
-                lang = _get_ha_language(self.hass)
+                lang = ha_language(self.hass)
                 result = await client.qualify(self._qualification_inputs, lang=lang)
 
                 if not isinstance(result, dict):
@@ -648,22 +642,10 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
 
         schema: dict = {}
         for i in range(1, MAX_OFF_PEAK_SLOTS + 1):
-            start_key = f"off_peak_start_{i}"
-            end_key = f"off_peak_end_{i}"
-            if i == 1:
-                schema[vol.Required(start_key)] = TimeSelector(
-                    TimeSelectorConfig()
-                )
-                schema[vol.Required(end_key)] = TimeSelector(
-                    TimeSelectorConfig()
-                )
-            else:
-                schema[vol.Optional(start_key)] = TimeSelector(
-                    TimeSelectorConfig()
-                )
-                schema[vol.Optional(end_key)] = TimeSelector(
-                    TimeSelectorConfig()
-                )
+            # One range is needed; the others are for more than one a day.
+            marker = vol.Required if i == 1 else vol.Optional
+            for key in (f"off_peak_start_{i}", f"off_peak_end_{i}"):
+                schema[marker(key)] = TimeSelector(TimeSelectorConfig())
 
         return self.async_show_form(
             step_id="custom_off_peak",
@@ -688,17 +670,16 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         if category == CATEGORY_FLAT_RATE:
             self._mode = MODE_FLAT
             return await self._create_entry()
-        elif category == CATEGORY_DYNAMIC:
+        if category == CATEGORY_DYNAMIC:
             self._mode = MODE_DYNAMIC
             return await self.async_step_strategy()
-        else:
-            # time_of_use, demand_response, or unknown — classic mode with period selection
-            self._mode = MODE_CLASSIC
-            features = self._details.get("features", [])
-            self._consumption_features = [
-                f for f in features if f.get("type") == "consumption"
-            ]
-            return await self.async_step_select_periods()
+
+        # time_of_use, demand_response, or unknown — classic mode with period selection
+        self._mode = MODE_CLASSIC
+        self._consumption_features = [
+            f for f in self._details.get("features", []) if f.get("type") == "consumption"
+        ]
+        return await self.async_step_select_periods()
 
     async def async_step_select_periods(
         self, user_input: dict[str, Any] | None = None
@@ -740,9 +721,7 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            value = user_input.get("strategy_value", 0)
-            if isinstance(value, float):
-                value = int(value)
+            value = int(user_input.get("strategy_value", 0))
             error = _strategy_value_error(self._strategy, value)
             if error is None:
                 return await self._create_entry(strategy_value=value)
@@ -781,11 +760,11 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         elif self._mode == MODE_DYNAMIC:
             data[CONF_STRATEGY] = self._strategy
             data[CONF_STRATEGY_VALUE] = strategy_value or 0
-            data[CONF_RUN_WHEN_NEGATIVE] = getattr(self, "_run_when_negative", True)
+            data[CONF_RUN_WHEN_NEGATIVE] = self._run_when_negative
         # MODE_FLAT: no additional config needed
 
         # Build title from offer details
-        lang = _get_ha_language(self.hass)
+        lang = ha_language(self.hass)
         offer = self._details.get("offer", {})
         provider = resolve_localized_name(offer.get("provider_name", "Selectra"), lang)
         offer_name = resolve_localized_name(offer.get("name", ""), lang)
@@ -851,13 +830,9 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             self._token = user_input[CONF_TOKEN]
             try:
-                await self._get_client().qualify({}, lang=_get_ha_language(self.hass))
-            except SelectraAuthError:
-                errors["base"] = "invalid_auth"
-            except SelectraRateLimitError:
-                errors["base"] = "rate_limited"
-            except SelectraApiError:
-                errors["base"] = "cannot_connect"
+                await self._get_client().qualify({}, lang=ha_language(self.hass))
+            except SelectraApiError as err:
+                errors["base"] = _token_error(err)
             else:
                 self._share_new_token(entry, self._token)
                 return self.async_update_reload_and_abort(
@@ -866,15 +841,9 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema(
-                {vol.Required(CONF_TOKEN): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
-            ),
+            data_schema=TOKEN_SCHEMA,
             errors=errors,
-            description_placeholders={
-                "title": entry.title,
-                "register_url": "https://api.selectra.com/ha/register",
-                "support_email": "support.home-assistant@selectra.info",
-            },
+            description_placeholders={"title": entry.title, **TOKEN_LINKS},
         )
 
     def _share_new_token(self, entry: ConfigEntry, token: str) -> None:
@@ -929,7 +898,7 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Send the answers kept and carry on from the first question left."""
         client = self._get_client()
-        lang = _get_ha_language(self.hass)
+        lang = ha_language(self.hass)
         try:
             result = await client.qualify(inputs, lang=lang)
         except SelectraRateLimitError:
@@ -973,6 +942,7 @@ class SelectraOptionsFlow(OptionsFlowWithReload):
     def __init__(self) -> None:
         """Initialize the options flow."""
         self._strategy: str = ""
+        self._run_when_negative: bool = True
 
     def _setting(self, key: str, default: Any = None) -> Any:
         """The current value: from this screen if saved, else from setup."""
@@ -1044,9 +1014,7 @@ class SelectraOptionsFlow(OptionsFlowWithReload):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            value = user_input.get("strategy_value", 0)
-            if isinstance(value, float):
-                value = int(value)
+            value = int(user_input.get("strategy_value", 0))
             error = _strategy_value_error(self._strategy, value)
             if error is None:
                 return self.async_create_entry(
