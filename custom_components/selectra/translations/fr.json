@@ -107,7 +107,8 @@
       "rate_limited": "Trop de requêtes vers l'API Selectra. Veuillez patienter et réessayer plus tard.",
       "reconfigure_successful": "Configuration mise à jour avec succès.",
       "feed_in_not_available": "Les tarifs de rachat ne sont pas encore disponibles pour votre pays ou votre jeton : il n'y a rien à modifier. Votre configuration reste inchangée.",
-      "reauth_successful": "Votre nouvelle clé API est enregistrée."
+      "reauth_successful": "Votre nouvelle clé API est enregistrée.",
+      "already_configured": "Ce contrat est déjà configuré."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "X% les moins chers de la journée",
         "cheapest_consecutive": "X heures consécutives les moins chères"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Pourcentage de la journée à couvrir avec les heures les moins chères (1–100).",
+        "cheapest_consecutive": "Nombre d'heures consécutives les moins chères à sélectionner (1–24)."
       }
     }
   },

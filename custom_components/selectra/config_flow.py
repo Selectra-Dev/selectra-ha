@@ -32,6 +32,7 @@ from homeassistant.helpers.selector import (
     TimeSelector,
     TimeSelectorConfig,
 )
+from homeassistant.helpers.translation import async_get_translations
 
 from .api import SelectraApiClient, SelectraApiError, SelectraAuthError, SelectraRateLimitError
 from .const import (
@@ -53,6 +54,7 @@ from .const import (
     MODE_FLAT,
     STRATEGY_CHEAPEST_CONSECUTIVE,
     STRATEGY_CHEAPEST_PERCENT,
+    contract_unique_id,
     resolve_localized_name,
 )
 
@@ -193,7 +195,8 @@ def _clean_question_label(question: dict[str, Any]) -> str | None:
     )
     api_placeholder = question.get("placeholder")
     if api_placeholder:
-        cleaned_label += f" Ex : {api_placeholder}"
+        # The API words its example itself, in the user's language ("e.g. 1010").
+        cleaned_label += f" ({api_placeholder})"
     return cleaned_label
 
 
@@ -418,26 +421,23 @@ def _strategy_value_error(strategy: str, value: int) -> str | None:
     return None if 1 <= value <= 24 else "invalid_hours"
 
 
-def _strategy_value_form(
-    strategy: str, lang: str, default: int | None = None
+async def _async_strategy_value_form(
+    hass: HomeAssistant, strategy: str, default: int | None = None
 ) -> tuple[vol.Schema, dict[str, str]]:
     """The value field for the strategy, and the text that explains it."""
     if strategy == STRATEGY_CHEAPEST_PERCENT:
         max_val = 100
         default_val = 30
-        value_description = (
-            "Pourcentage de la journ\u00e9e \u00e0 couvrir avec les heures les moins ch\u00e8res (1\u2013100)."
-            if lang == "fr"
-            else "Percentage of the day to cover with the cheapest hours (1\u2013100)."
-        )
     else:
         max_val = 24
         default_val = 6
-        value_description = (
-            "Nombre d'heures cons\u00e9cutives les moins ch\u00e8res \u00e0 s\u00e9lectionner (1\u201324)."
-            if lang == "fr"
-            else "Number of consecutive cheapest hours to select (1\u201324)."
-        )
+    # Both strategies share one step, so its text comes in as a placeholder.
+    translations = await async_get_translations(
+        hass, hass.config.language, "selector", {DOMAIN}
+    )
+    value_description = translations.get(
+        f"component.{DOMAIN}.selector.strategy_value.options.{strategy}", ""
+    )
 
     if default is not None and 1 <= default <= max_val:
         default_val = default
@@ -753,8 +753,8 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
             if self._strategy == self._reconfigure_setting(CONF_STRATEGY)
             else None
         )
-        schema, placeholders = _strategy_value_form(
-            self._strategy, _get_ha_language(self.hass), default
+        schema, placeholders = await _async_strategy_value_form(
+            self.hass, self._strategy, default
         )
         return self.async_show_form(
             step_id="strategy_value",
@@ -791,21 +791,24 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
         offer_name = resolve_localized_name(offer.get("name", ""), lang)
         title = f"{provider} - {offer_name}" if offer_name else provider
 
-        # Build unique ID
-        unique_id_parts = [
-            str(self._qualification_inputs.get("country_code", "")),
-            str(self._qualification_inputs.get("provider_id", "")),
-            str(self._qualification_inputs.get("offer_id", "")),
-            str(self._qualification_inputs.get("option_id", "")),
-            str(self._qualification_inputs.get("power_id", "")),
-        ]
-        unique_id = "_".join(unique_id_parts)
+        unique_id = contract_unique_id(self._qualification_inputs)
 
         if self._is_reconfigure:
+            entry = self._get_reconfigure_entry()
+            holder = self.hass.config_entries.async_entry_for_domain_unique_id(
+                DOMAIN, unique_id
+            )
+            if holder is not None and holder.entry_id != entry.entry_id:
+                # Someone who already has this contract twice can still change
+                # its other answers; switching to one set up elsewhere cannot.
+                if unique_id != contract_unique_id(entry.data[CONF_QUALIFICATION_INPUTS]):
+                    return self.async_abort(reason="already_configured")
+                unique_id = entry.unique_id
             # A new setup brings its own periods or strategy: whatever the
             # Configure screen saved for the old contract must not override it.
             return self.async_update_reload_and_abort(
-                self._get_reconfigure_entry(),
+                entry,
+                unique_id=unique_id,
                 title=title,
                 data=data,
                 options={},
@@ -1062,8 +1065,8 @@ class SelectraOptionsFlow(OptionsFlowWithReload):
             if self._strategy == self._setting(CONF_STRATEGY)
             else None
         )
-        schema, placeholders = _strategy_value_form(
-            self._strategy, _get_ha_language(self.hass), default
+        schema, placeholders = await _async_strategy_value_form(
+            self.hass, self._strategy, default
         )
         return self.async_show_form(
             step_id="strategy_value",

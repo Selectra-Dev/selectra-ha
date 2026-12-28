@@ -107,7 +107,8 @@
       "reconfigure_successful": "Yapılandırma başarıyla güncellendi.",
       "feed_in_not_available": "Şebekeye satış tarifeleri ülkeniz veya anahtarınız için henüz mevcut değil, bu yüzden değiştirilecek bir şey yok. Kurulumunuz olduğu gibi kalır.",
       "reauth_successful": "Yeni API anahtarınız kaydedildi.",
-      "rate_limited": "Selectra API'ye çok fazla istek gönderildi. Bekleyip daha sonra yeniden deneyin."
+      "rate_limited": "Selectra API'ye çok fazla istek gönderildi. Bekleyip daha sonra yeniden deneyin.",
+      "already_configured": "Bu sözleşme zaten kurulmuş."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "Günün en ucuz %X'i",
         "cheapest_consecutive": "En ucuz ardışık X saat"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Günün en ucuz saatlerle karşılanacak yüzdesi (1–100).",
+        "cheapest_consecutive": "Seçilecek art arda en ucuz saat sayısı (1–24)."
       }
     }
   },

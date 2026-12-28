@@ -79,6 +79,14 @@ def extract_feed_in_fields(source: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def contract_unique_id(inputs: dict[str, Any]) -> str:
+    """What makes two entries the same contract: its offer, option and power."""
+    return "_".join(
+        str(inputs.get(field, ""))
+        for field in ("country_code", "provider_id", "offer_id", "option_id", "power_id")
+    )
+
+
 def resolve_localized_name(value: Any, lang: str = "en") -> str:
     """Resolve a localized name field.
 

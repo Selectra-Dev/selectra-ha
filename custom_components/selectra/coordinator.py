@@ -461,7 +461,8 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         strategy = self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
         value = self._setting(CONF_STRATEGY_VALUE, 30)
         if strategy == STRATEGY_CHEAPEST_PERCENT:
-            active = _compute_cheapest_percent(day_periods, value)
+            day_start = dt_util.start_of_local_day(dt_util.as_local(day_periods[0]["start"]))
+            active = _compute_cheapest_percent(day_periods, value, _day_seconds(day_start))
         else:
             active = _compute_cheapest_consecutive(day_periods, value)
         if self._setting(CONF_RUN_WHEN_NEGATIVE, True):
@@ -692,15 +693,20 @@ def _compute_classic_active(
 def _get_day_periods(
     periods: list[dict[str, Any]], now: datetime, local_tz: Any
 ) -> list[dict[str, Any]]:
-    """Get all price periods within the current day (midnight to midnight local)."""
-    local_now = now.astimezone(local_tz)
-    day_start = local_now.replace(hour=0, minute=0, second=0, microsecond=0)
-    day_end = day_start + timedelta(days=1)
+    """Get all price periods within the current day (midnight to midnight local).
+
+    Cut to the day and given in UTC: Python compares and subtracts two times
+    of one time zone by their clock, which makes an hour count as two or as
+    none on the days the clock changes.
+    """
+    local_day = now.astimezone(local_tz).replace(hour=0, minute=0, second=0, microsecond=0)
+    day_start = local_day.astimezone(dt_util.UTC)
+    day_end = _next_local_midnight(local_day).astimezone(dt_util.UTC)
 
     day_periods = []
     for p in periods:
-        p_start = p["start"].astimezone(local_tz) if p["start"].tzinfo else p["start"]
-        p_end = p["end"].astimezone(local_tz) if p["end"].tzinfo else p["end"]
+        p_start = p["start"].astimezone(dt_util.UTC)
+        p_end = p["end"].astimezone(dt_util.UTC)
 
         # Include periods that overlap with the day window
         if p_start < day_end and p_end > day_start:
@@ -720,10 +726,10 @@ def _get_day_periods(
 
 
 def _compute_cheapest_percent(
-    periods: list[dict[str, Any]], percent: int
+    periods: list[dict[str, Any]], percent: int, day_seconds: float = 24 * 3600
 ) -> list[dict[str, Any]]:
     """Find periods that fill the cheapest X% of the day."""
-    target_seconds = 24 * 3600 * percent / 100.0
+    target_seconds = day_seconds * percent / 100.0
 
     sorted_periods = sorted(periods, key=lambda p: p["price"])
 
@@ -869,15 +875,16 @@ def _next_local_midnight(day_start: datetime) -> datetime:
     )
 
 
+def _day_seconds(day_start: datetime) -> float:
+    """How long a local day lasts: 23 or 25 hours when the clock changes."""
+    day_end = _next_local_midnight(day_start)
+    return (day_end.astimezone(dt_util.UTC) - day_start.astimezone(dt_util.UTC)).total_seconds()
+
+
 def _covers_day(day_periods: list[dict[str, Any]], day_start: datetime) -> bool:
     """Whether the clamped periods price the whole local day."""
-    day_end = _next_local_midnight(day_start)
-    length = (day_end.astimezone(dt_util.UTC) - day_start.astimezone(dt_util.UTC)).total_seconds()
-    covered = sum(
-        (p["end"].astimezone(dt_util.UTC) - p["start"].astimezone(dt_util.UTC)).total_seconds()
-        for p in day_periods
-    )
-    return covered >= length * 0.99
+    covered = sum((p["end"] - p["start"]).total_seconds() for p in day_periods)
+    return covered >= _day_seconds(day_start) * 0.99
 
 
 def _day_summary(
@@ -896,9 +903,7 @@ def _day_summary(
     total = 0.0
     seconds = 0.0
     for p in periods:
-        duration = (
-            p["end"].astimezone(dt_util.UTC) - p["start"].astimezone(dt_util.UTC)
-        ).total_seconds()
+        duration = (p["end"] - p["start"]).total_seconds()
         total += p["price"] * duration
         seconds += duration
 
@@ -938,7 +943,7 @@ def _windows_at(
 def _windows_where(
     periods: list[dict[str, Any]], matches: Callable[[float], bool]
 ) -> list[tuple[datetime, datetime]]:
-    """The stretches of time whose price matches, back-to-back periods joined."""
+    """The stretches of time whose price matches, back-to-back periods joined, in local time."""
     windows: list[tuple[datetime, datetime]] = []
     for p in sorted(periods, key=lambda p: p["start"]):
         if not matches(p["price"]):
@@ -947,7 +952,7 @@ def _windows_where(
             windows[-1] = (windows[-1][0], p["end"])
         else:
             windows.append((p["start"], p["end"]))
-    return windows
+    return [(dt_util.as_local(start), dt_util.as_local(end)) for start, end in windows]
 
 
 def _find_next_run(

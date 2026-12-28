@@ -107,7 +107,8 @@
       "reconfigure_successful": "Konfiguration erfolgreich aktualisiert.",
       "feed_in_not_available": "Einspeisetarife sind für Ihr Land oder Ihren Token noch nicht verfügbar, daher gibt es nichts zu ändern. Ihre Einrichtung bleibt unverändert.",
       "reauth_successful": "Dein neues API-Token ist gespeichert.",
-      "rate_limited": "Zu viele Anfragen an die Selectra API. Warte und versuche es später erneut."
+      "rate_limited": "Zu viele Anfragen an die Selectra API. Warte und versuche es später erneut.",
+      "already_configured": "Dieser Vertrag ist bereits eingerichtet."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "Günstigste X% des Tages",
         "cheapest_consecutive": "Günstigste X aufeinanderfolgende Stunden"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Prozentsatz des Tages, der mit den günstigsten Stunden abgedeckt werden soll (1–100).",
+        "cheapest_consecutive": "Anzahl der günstigsten aufeinanderfolgenden Stunden (1–24)."
       }
     }
   },

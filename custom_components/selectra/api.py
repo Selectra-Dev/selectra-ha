@@ -154,8 +154,10 @@ class SelectraApiClient:
                     raise SelectraApiError(message, status=resp.status)
                 resp.raise_for_status()
                 return data
-        except aiohttp.ClientError as err:
-            raise SelectraApiError(f"API request failed: {err}") from err
+        except (aiohttp.ClientError, TimeoutError, ValueError) as err:
+            # A timeout or an answer that is not JSON is no client error to
+            # aiohttp, but it is a failed request all the same.
+            raise SelectraApiError(f"API request failed: {str(err) or type(err).__name__}") from err
 
     async def qualify(
         self, inputs: dict[str, Any], lang: str | None = None

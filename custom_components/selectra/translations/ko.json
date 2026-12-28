@@ -107,7 +107,8 @@
       "reconfigure_successful": "설정이 성공적으로 업데이트되었습니다.",
       "feed_in_not_available": "해당 국가 또는 토큰에서는 아직 잉여 전력 판매 요금을 사용할 수 없어 바꿀 항목이 없습니다. 설정은 그대로 유지됩니다.",
       "reauth_successful": "새 API 토큰이 저장되었습니다.",
-      "rate_limited": "Selectra API 요청이 너무 많습니다. 잠시 후 다시 시도하세요."
+      "rate_limited": "Selectra API 요청이 너무 많습니다. 잠시 후 다시 시도하세요.",
+      "already_configured": "이 계약은 이미 설정되어 있습니다."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "하루 중 가장 저렴한 X%",
         "cheapest_consecutive": "가장 저렴한 연속 X시간"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "가장 저렴한 시간으로 채울 하루의 비율(1–100).",
+        "cheapest_consecutive": "선택할 가장 저렴한 연속 시간 수(1–24)."
       }
     }
   },

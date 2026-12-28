@@ -107,7 +107,8 @@
       "reconfigure_successful": "設定が正常に更新されました。",
       "rate_limited": "Selectra APIへのリクエストが多すぎます。しばらく待ってから、もう一度お試しください。",
       "feed_in_not_available": "お住まいの国またはトークンでは売電価格にまだ対応していないため、変更する項目はありません。設定はそのままです。",
-      "reauth_successful": "新しい API トークンを保存しました。"
+      "reauth_successful": "新しい API トークンを保存しました。",
+      "already_configured": "この契約はすでに設定されています。"
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "1日の最安X%",
         "cheapest_consecutive": "最安の連続X時間"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "最も安い時間帯でカバーする1日の割合（1～100%）。",
+        "cheapest_consecutive": "選択する最も安い連続時間数（1～24）。"
       }
     }
   },
