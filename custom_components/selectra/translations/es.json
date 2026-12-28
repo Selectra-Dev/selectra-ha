@@ -107,7 +107,8 @@
       "reconfigure_successful": "Configuración actualizada correctamente.",
       "feed_in_not_available": "Las tarifas de compensación aún no están disponibles para su país o su token, así que no hay nada que cambiar. Su configuración queda igual.",
       "reauth_successful": "Tu nuevo token de API se ha guardado.",
-      "rate_limited": "Demasiadas solicitudes a la API de Selectra. Espera y vuelve a intentarlo más tarde."
+      "rate_limited": "Demasiadas solicitudes a la API de Selectra. Espera y vuelve a intentarlo más tarde.",
+      "already_configured": "Este contrato ya está configurado."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "X% más baratos del día",
         "cheapest_consecutive": "X horas consecutivas más baratas"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Porcentaje del día que se cubrirá con las horas más baratas (1–100).",
+        "cheapest_consecutive": "Número de horas consecutivas más baratas que se seleccionarán (1–24)."
       }
     }
   },

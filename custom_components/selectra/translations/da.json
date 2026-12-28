@@ -107,7 +107,8 @@
       "reconfigure_successful": "Konfigurationen er opdateret.",
       "feed_in_not_available": "Afregning for solcellestrøm er endnu ikke tilgængelig for dit land eller dit token, så der er intet at ændre. Din opsætning forbliver som før.",
       "reauth_successful": "Dit nye API-token er gemt.",
-      "rate_limited": "For mange forespørgsler til Selectra API. Vent, og prøv igen senere."
+      "rate_limited": "For mange forespørgsler til Selectra API. Vent, og prøv igen senere.",
+      "already_configured": "Denne kontrakt er allerede konfigureret."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "Billigste X% af dagen",
         "cheapest_consecutive": "Billigste X sammenhængende timer"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Procentdel af dagen, der skal dækkes af de billigste timer (1–100).",
+        "cheapest_consecutive": "Antal billigste sammenhængende timer, der skal vælges (1–24)."
       }
     }
   },

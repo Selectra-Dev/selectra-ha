@@ -107,7 +107,8 @@
       "reconfigure_successful": "Cấu hình đã được cập nhật thành công.",
       "feed_in_not_available": "Giá bán điện lên lưới chưa có cho quốc gia hoặc mã của bạn, nên không có gì để thay đổi. Cài đặt của bạn vẫn giữ nguyên.",
       "reauth_successful": "Đã lưu mã API mới.",
-      "rate_limited": "Quá nhiều yêu cầu tới Selectra API. Hãy đợi rồi thử lại sau."
+      "rate_limited": "Quá nhiều yêu cầu tới Selectra API. Hãy đợi rồi thử lại sau.",
+      "already_configured": "Hợp đồng này đã được thiết lập."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "X% rẻ nhất trong ngày",
         "cheapest_consecutive": "X giờ liên tiếp rẻ nhất"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Tỷ lệ phần trăm trong ngày được bao phủ bởi các giờ rẻ nhất (1–100).",
+        "cheapest_consecutive": "Số giờ rẻ nhất liên tiếp cần chọn (1–24)."
       }
     }
   },

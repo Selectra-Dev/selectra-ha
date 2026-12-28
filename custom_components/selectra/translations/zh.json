@@ -107,7 +107,8 @@
       "reconfigure_successful": "配置已成功更新。",
       "feed_in_not_available": "您所在的国家或您的令牌尚不支持上网电价，因此无需更改。您的设置保持不变。",
       "reauth_successful": "新的 API 令牌已保存。",
-      "rate_limited": "对 Selectra API 的请求过多。请稍后再试。"
+      "rate_limited": "对 Selectra API 的请求过多。请稍后再试。",
+      "already_configured": "此合同已设置。"
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "当天最便宜的 X%",
         "cheapest_consecutive": "最便宜的连续 X 小时"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "用最便宜的时段覆盖一天的百分比（1–100）。",
+        "cheapest_consecutive": "要选择的最便宜连续小时数（1–24）。"
       }
     }
   },

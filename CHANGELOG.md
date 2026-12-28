@@ -8,6 +8,13 @@
 - **Final or estimated.** **Current Price** says whether its price is `final` or `estimated` (`price_status`), for example while a market price is not published yet; **Feed-in Price** does the same (`feed_in_price_status`). The day summary sensors say when the day holds an estimated price (`contains_estimated_prices`).
 - **Last checked.** **Current Price** shows when the offer's prices were last checked against their source (`prices_last_checked`). It comes with the offer details the integration already holds, so it uses no extra calls.
 
+### Fixed
+
+- **Peak days after a slow answer.** When the API took too long twice in a row, the peak-day sensors stopped updating until Home Assistant restarted. They now ask again an hour later. During setup, a slow answer shows "cannot connect" instead of an unknown error.
+- **Planned Run when the clock changes.** On the last Sunday of March and of October one hour counted double or not at all, so a dynamic plan's Planned Run could pick the wrong number of hours.
+- **Changing your contract.** After Reconfigure moved an entry to another contract, the old one could not be added again and the new one could be added twice. Entries changed earlier are put right by themselves. Moving an entry to a contract that is already set up is now refused.
+- **Setup texts in your language.** The explanation of the strategy value was only in English and French; it is now in all 27 languages. Examples after a question no longer start with the French "Ex :".
+
 ## [1.3.0] - 2026-12-17
 
 Out of beta. Install it from Home Assistant's Marketplace, follow your costs in the Energy dashboard, and see your prices on a ready-made dashboard.

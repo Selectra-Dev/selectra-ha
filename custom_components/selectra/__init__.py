@@ -11,7 +11,7 @@ from homeassistant.helpers import issue_registry as ir
 
 from .cache import SelectraCache
 from .card import async_register_card
-from .const import CONF_QUALIFICATION_INPUTS, CONF_TOKEN, DOMAIN
+from .const import CONF_QUALIFICATION_INPUTS, CONF_TOKEN, DOMAIN, contract_unique_id
 from .coordinator import SelectraCoordinator, requalification_issue_id
 from .peak import DATA_KEY, PeakDays
 
@@ -22,7 +22,7 @@ PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Selectra from a config entry."""
-    # Migration : renommer custom_off_peak_hours -> off_peak_hours
+    # Older entries hold the custom hours under the name of their question.
     inputs = entry.data.get(CONF_QUALIFICATION_INPUTS, {})
     if "custom_off_peak_hours" in inputs and "off_peak_hours" not in inputs:
         new_inputs = dict(inputs)
@@ -31,6 +31,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             entry,
             data={**entry.data, CONF_QUALIFICATION_INPUTS: new_inputs},
         )
+
+    # Up to 1.3.0 Reconfigure left the old contract's ID on the entry, so the
+    # old contract could not be added again and the new one could be twice.
+    unique_id = contract_unique_id(entry.data.get(CONF_QUALIFICATION_INPUTS, {}))
+    if entry.unique_id != unique_id and not hass.config_entries.async_entry_for_domain_unique_id(
+        DOMAIN, unique_id
+    ):
+        hass.config_entries.async_update_entry(entry, unique_id=unique_id)
 
     coordinator = SelectraCoordinator(hass, entry)
 
@@ -50,7 +58,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     try:
         await async_register_card(hass)
-    except Exception:  # noqa: BLE001 - the card is extra, the sensors are not
+    except Exception:
         _LOGGER.warning("Could not load the Selectra card", exc_info=True)
 
     return True

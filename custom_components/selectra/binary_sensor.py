@@ -12,16 +12,9 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .const import (
-    CONF_QUALIFICATION_INPUTS,
-    DOMAIN,
-    FEED_IN_PRICE_KEY,
-    MODE_DYNAMIC,
-    extract_feed_in_fields,
-    has_feed_in_opt_in,
-)
+from .const import DOMAIN, FEED_IN_PRICE_KEY, MODE_DYNAMIC, extract_feed_in_fields
 from .coordinator import SelectraCoordinator, SelectraData
-from .entity import selectra_device_info
+from .entity import SelectraEntity, entry_has_feed_in, selectra_device_info
 from .peak import PeakDays
 
 
@@ -42,10 +35,7 @@ async def async_setup_entry(
         )
     # Exporting in a negative feed-in hour costs money, whatever the
     # consumption price does: worth a signal to stop exporting on.
-    data: SelectraData | None = coordinator.data
-    if has_feed_in_opt_in(entry.data.get(CONF_QUALIFICATION_INPUTS, {})) or (
-        data is not None and data.has_feed_in
-    ):
+    if entry_has_feed_in(coordinator, entry):
         entities.append(
             SelectraNegativePriceSensor(
                 coordinator, entry, "negative_feed_in_price", FEED_IN_PRICE_KEY
@@ -93,14 +83,10 @@ class SelectraCriticalPeakNowSensor(CoordinatorEntity[PeakDays], BinarySensorEnt
         return {"start": start.isoformat(), "end": end.isoformat()}
 
 
-class SelectraPlannedRunSensor(
-    CoordinatorEntity[SelectraCoordinator], BinarySensorEntity
-):
+class SelectraPlannedRunSensor(SelectraEntity, BinarySensorEntity):
     """Binary sensor indicating whether now is a good time to run devices."""
 
     _attr_device_class = BinarySensorDeviceClass.POWER
-    _attr_has_entity_name = True
-    _attr_translation_key = "planned_run"
     # The price series runs well past the Recorder's 16 KB attribute cap,
     # which then drops every attribute from history, and its `is_active`
     # flags would write a fresh copy at each period boundary anyway. It stays
@@ -110,9 +96,7 @@ class SelectraPlannedRunSensor(
     def __init__(
         self, coordinator: SelectraCoordinator, entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator)
-        self._attr_unique_id = f"{entry.entry_id}_planned_run"
-        self._attr_device_info = selectra_device_info(coordinator, entry)
+        super().__init__(coordinator, entry, "planned_run")
 
     @property
     def is_on(self) -> bool | None:
@@ -121,14 +105,6 @@ class SelectraPlannedRunSensor(
         if data is None or data.requalification:
             return None
         return data.binary_state
-
-    @property
-    def available(self) -> bool:
-        """Return False if requalification is needed."""
-        data: SelectraData | None = self.coordinator.data
-        if data is not None and data.requalification:
-            return False
-        return super().available
 
     @property
     def extra_state_attributes(self) -> dict:
@@ -153,37 +129,26 @@ class SelectraPlannedRunSensor(
         if data.next_change:
             attrs["next_change"] = data.next_change.isoformat()
 
-        # Build prices list for attribute
-        prices_attr = []
-        for p in data.prices:
-            # Feed-in keys are only present when the contract qualified with
-            # an injection tariff, so charts can plot both series at once.
-            prices_attr.append(
-                {
-                    "name": p.get("name", ""),
-                    "key": p.get("key"),
-                    "price": p.get("price", 0.0),
-                    "start": p["start"].isoformat()
-                    if hasattr(p["start"], "isoformat")
-                    else p["start"],
-                    "end": p["end"].isoformat()
-                    if hasattr(p["end"], "isoformat")
-                    else p["end"],
-                    "is_active": p.get("is_active", False),
-                    **extract_feed_in_fields(p),
-                }
-            )
-        attrs["prices"] = prices_attr
+        # Feed-in keys are only present when the contract qualified with an
+        # injection tariff, so charts can plot both series at once.
+        attrs["prices"] = [
+            {
+                "name": p["name"],
+                "key": p.get("key"),
+                "price": p["price"],
+                "start": p["start"].isoformat(),
+                "end": p["end"].isoformat(),
+                "is_active": p.get("is_active", False),
+                **extract_feed_in_fields(p),
+            }
+            for p in data.prices
+        ]
 
         return attrs
 
 
-class SelectraNegativePriceSensor(
-    CoordinatorEntity[SelectraCoordinator], BinarySensorEntity
-):
+class SelectraNegativePriceSensor(SelectraEntity, BinarySensorEntity):
     """On while the current price, or feed-in rate, is below zero."""
-
-    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -192,11 +157,8 @@ class SelectraNegativePriceSensor(
         key: str,
         price_key: str,
     ) -> None:
-        super().__init__(coordinator)
+        super().__init__(coordinator, entry, key)
         self._price_key = price_key
-        self._attr_translation_key = key
-        self._attr_unique_id = f"{entry.entry_id}_{key}"
-        self._attr_device_info = selectra_device_info(coordinator, entry)
 
     @property
     def is_on(self) -> bool | None:
@@ -207,10 +169,3 @@ class SelectraNegativePriceSensor(
         if price is None:
             return None
         return price < 0
-
-    @property
-    def available(self) -> bool:
-        data: SelectraData | None = self.coordinator.data
-        if data is not None and data.requalification:
-            return False
-        return super().available

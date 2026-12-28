@@ -386,6 +386,16 @@ function formatMoney(hass, value, currency) {
   }
 }
 
+/** What a Planned Run sensor says of today: its periods, and the one going on now. */
+function pricesToday(hass, state) {
+  const timeZone = hass.config?.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const prices = (state.attributes.prices || []).filter((p) => typeof p.price === "number");
+  const { day: today, hours: nowHours } = localParts(new Date(), timeZone);
+  const periods = dayPeriods(prices, today, timeZone);
+  const current = periods.find((p) => p.from <= nowHours && nowHours < p.to);
+  return { timeZone, prices, currency: state.attributes.currency, today, nowHours, periods, current };
+}
+
 class SelectraCard extends HTMLElement {
   static getConfigElement() {
     return document.createElement("selectra-card-editor");
@@ -504,25 +514,18 @@ class SelectraCard extends HTMLElement {
       return;
     }
 
-    const timeZone = hass.config?.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const prices = (state.attributes.prices || []).filter((p) => typeof p.price === "number");
-    const currency = state.attributes.currency;
-    const now = new Date();
-    const today = localParts(now, timeZone).day;
+    const { timeZone, prices, currency, today, nowHours, periods: todayPeriods, current } = pricesToday(hass, state);
     // The calendar day after today; noon avoids any daylight-saving edge.
     const [year, month, date] = today.split("-").map(Number);
     const tomorrow = localParts(new Date(Date.UTC(year, month - 1, date + 1, 12)), timeZone).day;
 
-    const days = { today: dayPeriods(prices, today, timeZone) };
-    days.tomorrow = dayPeriods(prices, tomorrow, timeZone);
+    const days = { today: todayPeriods, tomorrow: dayPeriods(prices, tomorrow, timeZone) };
     const summaries = { today: summarize(days.today), tomorrow: summarize(days.tomorrow) };
     const tomorrowReady = summaries.tomorrow && summaries.tomorrow.complete;
     const day = this._day === "tomorrow" && !tomorrowReady ? "today" : this._day;
     const periods = days[day];
     const summary = summaries[day];
 
-    const nowHours = localParts(now, timeZone).hours;
-    const current = days.today.find((p) => p.from <= nowHours && nowHours < p.to);
     const selected = this._selected !== null ? periods[this._selected] : day === "today" ? current : null;
     const siblings = this._siblings();
     const nextRunState = siblings.next_planned_run && hass.states[siblings.next_planned_run];
@@ -729,7 +732,6 @@ class SelectraCard extends HTMLElement {
       ? `<line class="nowline" x1="${x(nowHours)}" x2="${x(nowHours)}" y1="${top - 4}" y2="${bottom}"></line>`
       : "";
 
-
     // The chart in one sentence, for screen readers.
     const described = summary.highest - summary.lowest > 1e-9
       ? `${t("cheapest")} ${windowsText(summary.lowestWindows)} ${this._price(summary.lowest, currency)}; ${t("most_expensive")} ${windowsText(summary.highestWindows)} ${this._price(summary.highest, currency)}`
@@ -885,8 +887,7 @@ class SelectraCardEditor extends HTMLElement {
  * the user's choice: Edit dashboard (or Edit section) lists them as switches.
  * ------------------------------------------------------------------------- */
 
-/** Every block, in the order it appears, and whether it shows by default. */
-/** The blocks of one contract, and whether each shows when nobody chose. */
+/** The blocks of one contract, in the order they appear, and whether each shows when nobody chose. */
 const BLOCKS = [
   { key: "show_card", default: () => true },
   // A flat or time-of-use price repeats itself day after day; only a dynamic one changes.
@@ -1238,14 +1239,9 @@ class SelectraPriceBadge extends HTMLElement {
     let value = "–";
     let mood = "none";
     if (state) {
-      const timeZone = hass.config?.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const prices = (state.attributes.prices || []).filter((p) => typeof p.price === "number");
-      const now = new Date();
-      const periods = dayPeriods(prices, localParts(now, timeZone).day, timeZone);
-      const hours = localParts(now, timeZone).hours;
-      const current = periods.find((p) => p.from <= hours && hours < p.to);
+      const { currency, periods, current } = pricesToday(hass, state);
       if (current) {
-        value = formatPrice(hass, current.price, state.attributes.currency, this._config.price_unit);
+        value = formatPrice(hass, current.price, currency, this._config.price_unit);
         mood = level(current.price, summarize(periods));
       }
     }
@@ -1335,16 +1331,9 @@ class SelectraPriceBarFeature extends HTMLElement {
     const state = hass.states[this._entityId()];
     let body = `<span class="value">–</span>`;
     if (state) {
-      const timeZone = hass.config?.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const prices = (state.attributes.prices || []).filter((p) => typeof p.price === "number");
-      const currency = state.attributes.currency;
-      const now = new Date();
-      const today = localParts(now, timeZone).day;
-      const nowHours = localParts(now, timeZone).hours;
-      const periods = dayPeriods(prices, today, timeZone);
+      const { currency, nowHours, periods, current } = pricesToday(hass, state);
       const summary = summarize(periods);
       if (summary) {
-        const current = periods.find((p) => p.from <= nowHours && nowHours < p.to);
         const price = (value) => formatPrice(hass, value, currency, this._config.price_unit);
         const t = (key) => text(hass, key);
         const min = Math.min(summary.lowest, 0);

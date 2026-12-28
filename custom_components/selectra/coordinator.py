@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry, ConfigEntryAuthFailed
@@ -29,7 +29,6 @@ from .api import (
     normalize_details,
 )
 from .cache import SelectraCache
-from .peak import follows_calendar
 from .const import (
     CACHE_DETAILS,
     CACHE_PRICES,
@@ -51,6 +50,7 @@ from .const import (
     STRATEGY_CHEAPEST_PERCENT,
     extract_feed_in_fields,
 )
+from .peak import follows_calendar
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -282,73 +282,18 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
 
         try:
             # Parse price periods
-            raw_prices = price_data.get("prices", [])
             data.currency = price_data.get("currency")
-            data.prices = _parse_price_periods(raw_prices)
-            data.has_feed_in = any(
-                FEED_IN_PRICE_KEY in p for p in data.prices
-            )
+            data.prices = _parse_price_periods(price_data.get("prices", []))
+            data.has_feed_in = any(FEED_IN_PRICE_KEY in p for p in data.prices)
 
             # Name each slot after the /details line it is priced by
-            features = self._details.get("features", [])
-            _match_lines(data.prices, features)
+            _match_lines(data.prices, self._details.get("features", []))
 
             # Adjust the poll interval to the API's own deadline
             data.next_update = next_update
             self._update_poll_interval(data.next_update)
 
-            # Compute binary sensor state
-            now = dt_util.now()
-            data.current_period = _find_current_period(data.prices, now)
-
-            if self.mode == MODE_FLAT:
-                data.binary_state = True
-                data.active_periods = list(data.prices)
-            elif self.mode == MODE_CLASSIC:
-                selected = self._selected_keys(features)
-                data.active_periods = _compute_classic_active(data.prices, selected)
-                if data.current_period:
-                    data.binary_state = _is_selected(data.current_period, selected)
-                else:
-                    data.binary_state = False
-            else:
-                local_tz = dt_util.get_default_time_zone()
-
-                today_periods = _get_day_periods(data.prices, now, local_tz)
-
-                if not today_periods:
-                    _LOGGER.debug(
-                        "No price data available for today. Binary sensor set to unknown"
-                    )
-                    data.binary_state = None
-                    data.active_periods = []
-                else:
-                    data.active_periods = self._plan_day(today_periods)
-                    data.binary_state = _is_in_active_periods(now, data.active_periods)
-
-            # Mark active flag on prices list
-            # Normalize to UTC to avoid isoformat mismatch between timezones
-            # (e.g. "2026-02-26T03:00:00+01:00" vs "2026-02-26T02:00:00+00:00")
-            active_starts = {
-                p.get("_original_start", p["start"]).astimezone(dt_util.UTC)
-                for p in data.active_periods
-                if isinstance(p.get("_original_start", p["start"]), datetime)
-            }
-            for p in data.prices:
-                if isinstance(p["start"], datetime):
-                    p["is_active"] = p["start"].astimezone(dt_util.UTC) in active_starts
-                else:
-                    p["is_active"] = False
-
-            # Calculate next state change
-            data.next_change = _find_next_change(
-                data.prices, now, data.binary_state
-            )
-            self._summarize(data, now)
-
-            # Programmer un timer local sur la prochaine frontiere de periode
-            next_boundary = _find_next_period_boundary(data.prices, now)
-            self._schedule_next_change_timer(next_boundary)
+            self._work_out_state(data)
 
         except Exception as err:
             raise _failed("processing_error", error=str(err)) from err
@@ -411,7 +356,7 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         self.update_interval = timedelta(seconds=interval)
 
     async def async_shutdown(self) -> None:
-        """Cleanup a l'unload de l'entree."""
+        """Stop the timers when the entry is unloaded."""
         self._cancel_next_change_timer()
         if self._midnight_unsub is not None:
             self._midnight_unsub()
@@ -461,7 +406,8 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         strategy = self._setting(CONF_STRATEGY, STRATEGY_CHEAPEST_PERCENT)
         value = self._setting(CONF_STRATEGY_VALUE, 30)
         if strategy == STRATEGY_CHEAPEST_PERCENT:
-            active = _compute_cheapest_percent(day_periods, value)
+            day_start = dt_util.start_of_local_day(dt_util.as_local(day_periods[0]["start"]))
+            active = _compute_cheapest_percent(day_periods, value, _day_seconds(day_start))
         else:
             active = _compute_cheapest_consecutive(day_periods, value)
         if self._setting(CONF_RUN_WHEN_NEGATIVE, True):
@@ -473,13 +419,13 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         return active
 
     def _cancel_next_change_timer(self) -> None:
-        """Annule le timer de transition local."""
+        """Cancel the timer for the next period."""
         if self._next_change_unsub is not None:
             self._next_change_unsub()
             self._next_change_unsub = None
 
     def _schedule_next_change_timer(self, next_change: datetime | None) -> None:
-        """Programme un timer local au moment de la prochaine transition."""
+        """Work the state out again at `next_change`."""
         self._cancel_next_change_timer()
         if next_change is None:
             return
@@ -489,7 +435,7 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         )
 
     async def _handle_next_change(self, _now: datetime) -> None:
-        """Callback du timer : recalcule l'etat sans appel API."""
+        """The next period began: work the state out again, without an API call."""
         _LOGGER.debug("Timer fired, recalculating local state")
         self._next_change_unsub = None
         try:
@@ -505,60 +451,51 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
             _LOGGER.exception("Error in local state recalculation")
 
     def _recalculate_local_state(self) -> None:
-        """Recalcule l'etat a partir des prix en memoire, sans appel API."""
+        """Work the state out again from the prices held, without an API call."""
         if self.data is None or not self.data.prices:
             return
 
-        now = dt_util.now()
-        data = self.data
+        self._work_out_state(self.data)
+        self.async_update_listeners()
 
+    def _work_out_state(self, data: SelectraData) -> None:
+        """Everything that follows from the prices held and the time now."""
+        now = dt_util.now()
         data.current_period = _find_current_period(data.prices, now)
 
         if self.mode == MODE_FLAT:
             data.binary_state = True
+            data.active_periods = list(data.prices)
         elif self.mode == MODE_CLASSIC:
             selected = self._selected_keys(self._details.get("features", []))
-            if data.current_period:
-                data.binary_state = _is_selected(data.current_period, selected)
-            else:
-                data.binary_state = False
+            data.active_periods = _compute_classic_active(data.prices, selected)
+            data.binary_state = data.current_period is not None and _is_selected(
+                data.current_period, selected
+            )
         else:
-            # Mode dynamique : recalculer active_periods pour le jour courant
-            local_tz = dt_util.get_default_time_zone()
-            today_periods = _get_day_periods(data.prices, now, local_tz)
-
-            if not today_periods:
-                data.binary_state = None
-                data.active_periods = []
-            else:
+            today_periods = _get_day_periods(data.prices, now, dt_util.get_default_time_zone())
+            if today_periods:
                 data.active_periods = self._plan_day(today_periods)
                 data.binary_state = _is_in_active_periods(now, data.active_periods)
+            else:
+                _LOGGER.debug("No prices for today: Planned Run is unknown")
+                data.active_periods = []
+                data.binary_state = None
 
-            # Mettre a jour les flags is_active sur les prix
-            active_starts = {
-                p.get("_original_start", p["start"]).astimezone(dt_util.UTC)
-                for p in data.active_periods
-                if isinstance(p.get("_original_start", p["start"]), datetime)
-            }
-            for p in data.prices:
-                if isinstance(p["start"], datetime):
-                    p["is_active"] = p["start"].astimezone(dt_util.UTC) in active_starts
-                else:
-                    p["is_active"] = False
+        # The active periods of a day are cut to it: matched by the start of
+        # the slot they come from, in UTC as the time zones can differ.
+        active_starts = {
+            p.get("_original_start", p["start"]).astimezone(dt_util.UTC)
+            for p in data.active_periods
+        }
+        for p in data.prices:
+            p["is_active"] = p["start"].astimezone(dt_util.UTC) in active_starts
 
         data.next_change = _find_next_change(data.prices, now, data.binary_state)
         self._summarize(data, now)
 
-        self.async_update_listeners()
-
-        next_boundary = _find_next_period_boundary(data.prices, now)
-        _LOGGER.debug(
-            "Recalculated: period=%s, binary_state=%s, next_boundary=%s",
-            data.current_period.get("name") if data.current_period else None,
-            data.binary_state,
-            next_boundary,
-        )
-        self._schedule_next_change_timer(next_boundary)
+        # Work it out again at the end of this period, without an API call.
+        self._schedule_next_change_timer(_find_next_period_boundary(data.prices, now))
 
 
 def _parse_api_datetime(value: Any) -> datetime | None:
@@ -692,15 +629,20 @@ def _compute_classic_active(
 def _get_day_periods(
     periods: list[dict[str, Any]], now: datetime, local_tz: Any
 ) -> list[dict[str, Any]]:
-    """Get all price periods within the current day (midnight to midnight local)."""
-    local_now = now.astimezone(local_tz)
-    day_start = local_now.replace(hour=0, minute=0, second=0, microsecond=0)
-    day_end = day_start + timedelta(days=1)
+    """Get all price periods within the current day (midnight to midnight local).
+
+    Cut to the day and given in UTC: Python compares and subtracts two times
+    of one time zone by their clock, which makes an hour count as two or as
+    none on the days the clock changes.
+    """
+    local_day = now.astimezone(local_tz).replace(hour=0, minute=0, second=0, microsecond=0)
+    day_start = local_day.astimezone(dt_util.UTC)
+    day_end = _next_local_midnight(local_day).astimezone(dt_util.UTC)
 
     day_periods = []
     for p in periods:
-        p_start = p["start"].astimezone(local_tz) if p["start"].tzinfo else p["start"]
-        p_end = p["end"].astimezone(local_tz) if p["end"].tzinfo else p["end"]
+        p_start = p["start"].astimezone(dt_util.UTC)
+        p_end = p["end"].astimezone(dt_util.UTC)
 
         # Include periods that overlap with the day window
         if p_start < day_end and p_end > day_start:
@@ -720,10 +662,10 @@ def _get_day_periods(
 
 
 def _compute_cheapest_percent(
-    periods: list[dict[str, Any]], percent: int
+    periods: list[dict[str, Any]], percent: int, day_seconds: float = 24 * 3600
 ) -> list[dict[str, Any]]:
     """Find periods that fill the cheapest X% of the day."""
-    target_seconds = 24 * 3600 * percent / 100.0
+    target_seconds = day_seconds * percent / 100.0
 
     sorted_periods = sorted(periods, key=lambda p: p["price"])
 
@@ -812,10 +754,7 @@ def _is_in_active_periods(
     now: datetime, active_periods: list[dict[str, Any]]
 ) -> bool:
     """Check if now falls within any active period."""
-    for p in active_periods:
-        if p["start"] <= now < p["end"]:
-            return True
-    return False
+    return any(p["start"] <= now < p["end"] for p in active_periods)
 
 
 def _find_next_change(
@@ -825,40 +764,20 @@ def _find_next_change(
     if current_state is None:
         return None
 
-    future_periods = [p for p in prices if p["end"] > now]
-    future_periods.sort(key=lambda p: p["start"])
-
-    for p in future_periods:
-        if p["start"] <= now < p["end"]:
-            # We're inside this period
-            is_active = p.get("is_active", False)
-            if is_active == current_state:
-                # State matches — the change happens at the end of this period
-                # But only if the next period has a different state
-                continue
-            else:
-                return p["start"]
-        elif p["start"] > now:
-            is_active = p.get("is_active", False)
-            if is_active != current_state:
-                return p["start"]
-
+    for p in sorted(prices, key=lambda p: p["start"]):
+        if p["end"] > now and p.get("is_active", False) != current_state:
+            return p["start"]
     return None
 
 
 def _find_next_period_boundary(
     prices: list[dict[str, Any]], now: datetime
 ) -> datetime | None:
-    """Retourne la fin de la periode courante (prochaine frontiere)."""
+    """When the current period ends or, between periods, when the next one starts."""
     for p in prices:
         if p["start"] <= now < p["end"]:
             return p["end"]
-    # Pas dans une periode : retourner le debut de la prochaine
-    future = [p for p in prices if p["start"] > now]
-    if future:
-        future.sort(key=lambda p: p["start"])
-        return future[0]["start"]
-    return None
+    return min((p["start"] for p in prices if p["start"] > now), default=None)
 
 
 def _next_local_midnight(day_start: datetime) -> datetime:
@@ -869,15 +788,16 @@ def _next_local_midnight(day_start: datetime) -> datetime:
     )
 
 
+def _day_seconds(day_start: datetime) -> float:
+    """How long a local day lasts: 23 or 25 hours when the clock changes."""
+    day_end = _next_local_midnight(day_start)
+    return (day_end.astimezone(dt_util.UTC) - day_start.astimezone(dt_util.UTC)).total_seconds()
+
+
 def _covers_day(day_periods: list[dict[str, Any]], day_start: datetime) -> bool:
     """Whether the clamped periods price the whole local day."""
-    day_end = _next_local_midnight(day_start)
-    length = (day_end.astimezone(dt_util.UTC) - day_start.astimezone(dt_util.UTC)).total_seconds()
-    covered = sum(
-        (p["end"].astimezone(dt_util.UTC) - p["start"].astimezone(dt_util.UTC)).total_seconds()
-        for p in day_periods
-    )
-    return covered >= length * 0.99
+    covered = sum((p["end"] - p["start"]).total_seconds() for p in day_periods)
+    return covered >= _day_seconds(day_start) * 0.99
 
 
 def _day_summary(
@@ -896,9 +816,7 @@ def _day_summary(
     total = 0.0
     seconds = 0.0
     for p in periods:
-        duration = (
-            p["end"].astimezone(dt_util.UTC) - p["start"].astimezone(dt_util.UTC)
-        ).total_seconds()
+        duration = (p["end"] - p["start"]).total_seconds()
         total += p["price"] * duration
         seconds += duration
 
@@ -938,7 +856,7 @@ def _windows_at(
 def _windows_where(
     periods: list[dict[str, Any]], matches: Callable[[float], bool]
 ) -> list[tuple[datetime, datetime]]:
-    """The stretches of time whose price matches, back-to-back periods joined."""
+    """The stretches of time whose price matches, back-to-back periods joined, in local time."""
     windows: list[tuple[datetime, datetime]] = []
     for p in sorted(periods, key=lambda p: p["start"]):
         if not matches(p["price"]):
@@ -947,7 +865,7 @@ def _windows_where(
             windows[-1] = (windows[-1][0], p["end"])
         else:
             windows.append((p["start"], p["end"]))
-    return windows
+    return [(dt_util.as_local(start), dt_util.as_local(end)) for start, end in windows]
 
 
 def _find_next_run(

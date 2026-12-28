@@ -107,7 +107,8 @@
       "reconfigure_successful": "Configurazione aggiornata con successo.",
       "feed_in_not_available": "Le tariffe di immissione non sono ancora disponibili per il tuo paese o il tuo token, quindi non c'è nulla da cambiare. La configurazione resta invariata.",
       "reauth_successful": "Il nuovo token API è stato salvato.",
-      "rate_limited": "Troppe richieste all'API Selectra. Attendi e riprova più tardi."
+      "rate_limited": "Troppe richieste all'API Selectra. Attendi e riprova più tardi.",
+      "already_configured": "Questo contratto è già configurato."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "X% più economico della giornata",
         "cheapest_consecutive": "X ore consecutive più economiche"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Percentuale della giornata da coprire con le ore più economiche (1–100).",
+        "cheapest_consecutive": "Numero di ore consecutive più economiche da selezionare (1–24)."
       }
     }
   },

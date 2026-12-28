@@ -107,7 +107,8 @@
       "reconfigure_successful": "ההגדרות עודכנו בהצלחה.",
       "feed_in_not_available": "תעריפי הזנה לרשת עדיין אינם זמינים למדינה או לאסימון שלך, ולכן אין מה לשנות. ההגדרה נשארת כפי שהייתה.",
       "reauth_successful": "אסימון ה-API החדש נשמר.",
-      "rate_limited": "יותר מדי בקשות ל-Selectra API. המתינו ונסו שוב מאוחר יותר."
+      "rate_limited": "יותר מדי בקשות ל-Selectra API. המתינו ונסו שוב מאוחר יותר.",
+      "already_configured": "חוזה זה כבר מוגדר."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "X% הזולים ביותר ביום",
         "cheapest_consecutive": "X השעות הרצופות הזולות ביותר"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "אחוז היממה שיכוסה בשעות הזולות ביותר (1–100).",
+        "cheapest_consecutive": "מספר השעות הרצופות הזולות ביותר לבחירה (1–24)."
       }
     }
   },

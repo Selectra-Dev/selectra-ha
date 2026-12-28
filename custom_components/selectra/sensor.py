@@ -18,17 +18,16 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
 from .const import (
-    CONF_QUALIFICATION_INPUTS,
     DOMAIN,
     FEED_IN_PRICE_KEY,
     MODE_DYNAMIC,
     MODE_FLAT,
     extract_feed_in_fields,
-    has_feed_in_opt_in,
+    ha_language,
     resolve_localized_name,
 )
 from .coordinator import DaySummary, SelectraCoordinator, SelectraData
-from .entity import selectra_device_info
+from .entity import SelectraEntity, entry_has_feed_in, selectra_device_info
 from .peak import FORECAST_OPTIONS, FORECASTS, OPTIONS, PeakDays
 
 
@@ -48,10 +47,8 @@ async def async_setup_entry(
     ]
 
     # Feed-in tariffs are optional: the sensor is only worth creating for a
-    # contract that qualified with an injection tariff. Reading the opt-in
-    # from the stored inputs (rather than from the current payload alone)
-    # keeps the entity stable across restarts and days without a rate.
-    if _entry_has_feed_in(coordinator, entry):
+    # contract that qualified with an injection tariff.
+    if entry_has_feed_in(coordinator, entry):
         entities.append(SelectraFeedInPriceSensor(coordinator, entry))
 
     # A flat offer has one price all day and Planned Run always on, so a
@@ -183,46 +180,26 @@ class SelectraPeakDayForecastSensor(CoordinatorEntity[PeakDays], SensorEntity):
         return attrs
 
 
-def _entry_has_feed_in(
-    coordinator: SelectraCoordinator, entry: ConfigEntry
-) -> bool:
-    """Tell whether this entry carries a feed-in tariff."""
-    if has_feed_in_opt_in(entry.data.get(CONF_QUALIFICATION_INPUTS, {})):
-        return True
-    data: SelectraData | None = coordinator.data
-    return data is not None and data.has_feed_in
-
-
-class SelectraBaseSensor(CoordinatorEntity[SelectraCoordinator], SensorEntity):
-    """Base class for Selectra sensors."""
-
-    _attr_has_entity_name = True
-
-    def __init__(
-        self, coordinator: SelectraCoordinator, entry: ConfigEntry
-    ) -> None:
-        super().__init__(coordinator)
-        self._attr_device_info = selectra_device_info(coordinator, entry)
+class SelectraPriceSensor(SelectraEntity, SensorEntity):
+    """A sensor whose value is a price per kWh, in the contract's currency."""
 
     @property
-    def available(self) -> bool:
+    def native_unit_of_measurement(self) -> str | None:
         data: SelectraData | None = self.coordinator.data
-        if data is not None and data.requalification:
-            return False
-        return super().available
+        if data is None or not data.currency:
+            return None
+        return f"{data.currency}/kWh"
 
 
-class SelectraCurrentPriceSensor(SelectraBaseSensor):
+class SelectraCurrentPriceSensor(SelectraPriceSensor):
     """Sensor showing the current electricity price per kWh."""
 
     _attr_state_class = SensorStateClass.MEASUREMENT
-    _attr_translation_key = "current_price"
 
     def __init__(
         self, coordinator: SelectraCoordinator, entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._attr_unique_id = f"{entry.entry_id}_current_price"
+        super().__init__(coordinator, entry, "current_price")
 
     @property
     def native_value(self) -> float | None:
@@ -232,32 +209,16 @@ class SelectraCurrentPriceSensor(SelectraBaseSensor):
         return data.current_period.get("price")
 
     @property
-    def native_unit_of_measurement(self) -> str | None:
-        data: SelectraData | None = self.coordinator.data
-        if data is None or not data.currency:
-            return None
-        return f"{data.currency}/kWh"
-
-    @property
     def extra_state_attributes(self) -> dict:
         data: SelectraData | None = self.coordinator.data
         if data is None or data.current_period is None:
             return {}
 
         attrs: dict = {
-            "period_name": data.current_period.get("name"),
+            "period_name": data.current_period["name"],
+            "period_start": data.current_period["start"].isoformat(),
+            "period_end": data.current_period["end"].isoformat(),
         }
-
-        start = data.current_period.get("start")
-        end = data.current_period.get("end")
-        if start:
-            attrs["period_start"] = (
-                start.isoformat() if hasattr(start, "isoformat") else start
-            )
-        if end:
-            attrs["period_end"] = (
-                end.isoformat() if hasattr(end, "isoformat") else end
-            )
 
         if data.next_update:
             attrs["next_update"] = data.next_update.isoformat()
@@ -272,46 +233,40 @@ class SelectraCurrentPriceSensor(SelectraBaseSensor):
         return attrs
 
 
-class SelectraProviderSensor(SelectraBaseSensor):
+class SelectraProviderSensor(SelectraEntity, SensorEntity):
     """Diagnostic sensor showing the electricity provider name."""
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _attr_translation_key = "provider"
 
     def __init__(
         self, coordinator: SelectraCoordinator, entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._attr_unique_id = f"{entry.entry_id}_provider"
+        super().__init__(coordinator, entry, "provider")
 
     @property
     def native_value(self) -> str | None:
         details = self.coordinator.details
         if not details:
             return None
-        lang = self.hass.config.language[:2].lower() if self.hass.config.language else "en"
-        return resolve_localized_name(details.get("offer", {}).get("provider_name"), lang)
+        return resolve_localized_name(details.get("offer", {}).get("provider_name"), ha_language(self.hass))
 
 
-class SelectraOfferSensor(SelectraBaseSensor):
+class SelectraOfferSensor(SelectraEntity, SensorEntity):
     """Diagnostic sensor showing the electricity offer name."""
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _attr_translation_key = "offer"
 
     def __init__(
         self, coordinator: SelectraCoordinator, entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._attr_unique_id = f"{entry.entry_id}_offer"
+        super().__init__(coordinator, entry, "offer")
 
     @property
     def native_value(self) -> str | None:
         details = self.coordinator.details
         if not details:
             return None
-        lang = self.hass.config.language[:2].lower() if self.hass.config.language else "en"
-        return resolve_localized_name(details.get("offer", {}).get("name"), lang)
+        return resolve_localized_name(details.get("offer", {}).get("name"), ha_language(self.hass))
 
     @property
     def extra_state_attributes(self) -> dict:
@@ -343,17 +298,15 @@ class SelectraOfferSensor(SelectraBaseSensor):
         return attrs
 
 
-class SelectraOptionSensor(SelectraBaseSensor):
+class SelectraOptionSensor(SelectraEntity, SensorEntity):
     """Diagnostic sensor showing the electricity option name."""
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _attr_translation_key = "option"
 
     def __init__(
         self, coordinator: SelectraCoordinator, entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._attr_unique_id = f"{entry.entry_id}_option"
+        super().__init__(coordinator, entry, "option")
 
     @property
     def native_value(self) -> str | None:
@@ -363,17 +316,15 @@ class SelectraOptionSensor(SelectraBaseSensor):
         return details.get("option", {}).get("name")
 
 
-class SelectraFeedInPriceSensor(SelectraBaseSensor):
+class SelectraFeedInPriceSensor(SelectraPriceSensor):
     """Sensor showing the current feed-in (injection) tariff per kWh."""
 
     _attr_state_class = SensorStateClass.MEASUREMENT
-    _attr_translation_key = "feed_in_price"
 
     def __init__(
         self, coordinator: SelectraCoordinator, entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._attr_unique_id = f"{entry.entry_id}_feed_in_price"
+        super().__init__(coordinator, entry, "feed_in_price")
 
     @property
     def native_value(self) -> float | None:
@@ -381,13 +332,6 @@ class SelectraFeedInPriceSensor(SelectraBaseSensor):
         if data is None or data.current_period is None:
             return None
         return data.current_period.get(FEED_IN_PRICE_KEY)
-
-    @property
-    def native_unit_of_measurement(self) -> str | None:
-        data: SelectraData | None = self.coordinator.data
-        if data is None or not data.currency:
-            return None
-        return f"{data.currency}/kWh"
 
     @property
     def extra_state_attributes(self) -> dict:
@@ -415,7 +359,30 @@ DAYS: dict[str, Callable[[SelectraData], DaySummary | None]] = {
 SUMMARY_KINDS = ("lowest", "highest", "average")
 
 
-class SelectraDaySummarySensor(SelectraBaseSensor):
+class SelectraDaySensor(SelectraEntity, SensorEntity):
+    """A sensor about the whole of today or tomorrow."""
+
+    def __init__(
+        self, coordinator: SelectraCoordinator, entry: ConfigEntry, day: str, kind: str
+    ) -> None:
+        super().__init__(coordinator, entry, f"{day}_{kind}")
+        self._day = day
+
+    def _summary(self) -> DaySummary | None:
+        data: SelectraData | None = self.coordinator.data
+        if data is None:
+            return None
+        return DAYS[self._day](data)
+
+
+def _windows_attribute(windows: list[tuple[datetime, datetime]]) -> dict:
+    """Each window of the day with full timestamps, for templates and automations."""
+    return {
+        "windows": [{"start": start.isoformat(), "end": end.isoformat()} for start, end in windows]
+    }
+
+
+class SelectraDaySummarySensor(SelectraDaySensor, SelectraPriceSensor):
     """Lowest, highest or average price of today or tomorrow.
 
     Unknown until that whole day is priced: a dynamic offer's tomorrow stays
@@ -433,17 +400,8 @@ class SelectraDaySummarySensor(SelectraBaseSensor):
         day: str,
         kind: str,
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._day = day
+        super().__init__(coordinator, entry, day, f"{kind}_price")
         self._kind = kind
-        self._attr_translation_key = f"{day}_{kind}_price"
-        self._attr_unique_id = f"{entry.entry_id}_{day}_{kind}_price"
-
-    def _summary(self) -> DaySummary | None:
-        data: SelectraData | None = self.coordinator.data
-        if data is None:
-            return None
-        return DAYS[self._day](data)
 
     @property
     def native_value(self) -> float | None:
@@ -451,13 +409,6 @@ class SelectraDaySummarySensor(SelectraBaseSensor):
         if summary is None:
             return None
         return getattr(summary, self._kind)
-
-    @property
-    def native_unit_of_measurement(self) -> str | None:
-        data: SelectraData | None = self.coordinator.data
-        if data is None or not data.currency:
-            return None
-        return f"{data.currency}/kWh"
 
     @property
     def extra_state_attributes(self) -> dict:
@@ -475,7 +426,7 @@ HOURS_KINDS = {"cheapest": "lowest", "most_expensive": "highest"}
 MAX_STATE_LENGTH = 255
 
 
-class SelectraHoursSensor(SelectraBaseSensor):
+class SelectraHoursSensor(SelectraDaySensor):
     """When today's or tomorrow's lowest or highest price applies.
 
     Text such as "00:00–08:00, 22:00–24:00", to be read next to the price
@@ -490,20 +441,12 @@ class SelectraHoursSensor(SelectraBaseSensor):
         day: str,
         kind: str,
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._day = day
+        super().__init__(coordinator, entry, day, f"{kind}_hours")
         self._price = HOURS_KINDS[kind]
-        self._attr_translation_key = f"{day}_{kind}_hours"
-        self._attr_unique_id = f"{entry.entry_id}_{day}_{kind}_hours"
 
     def _windows(self) -> list[tuple[datetime, datetime]] | None:
-        data: SelectraData | None = self.coordinator.data
-        if data is None:
-            return None
-        summary = DAYS[self._day](data)
-        if summary is None:
-            return None
-        return getattr(summary, f"{self._price}_windows")
+        summary = self._summary()
+        return None if summary is None else getattr(summary, f"{self._price}_windows")
 
     @property
     def native_value(self) -> str | None:
@@ -522,14 +465,7 @@ class SelectraHoursSensor(SelectraBaseSensor):
     @property
     def extra_state_attributes(self) -> dict:
         windows = self._windows()
-        if not windows:
-            return {}
-        return {
-            "windows": [
-                {"start": start.isoformat(), "end": end.isoformat()}
-                for start, end in windows
-            ]
-        }
+        return _windows_attribute(windows) if windows else {}
 
 
 def _clock(moment: datetime, is_end: bool = False) -> str:
@@ -540,7 +476,7 @@ def _clock(moment: datetime, is_end: bool = False) -> str:
     return local.strftime("%H:%M")
 
 
-class SelectraNegativeHoursSensor(SelectraBaseSensor):
+class SelectraNegativeHoursSensor(SelectraDaySensor):
     """How many hours of today or tomorrow have a negative price.
 
     0 on a day without any; unknown until the day is priced. The stretches
@@ -553,16 +489,7 @@ class SelectraNegativeHoursSensor(SelectraBaseSensor):
     def __init__(
         self, coordinator: SelectraCoordinator, entry: ConfigEntry, day: str
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._day = day
-        self._attr_translation_key = f"{day}_negative_hours"
-        self._attr_unique_id = f"{entry.entry_id}_{day}_negative_hours"
-
-    def _summary(self) -> DaySummary | None:
-        data: SelectraData | None = self.coordinator.data
-        if data is None:
-            return None
-        return DAYS[self._day](data)
+        super().__init__(coordinator, entry, day, "negative_hours")
 
     @property
     def native_value(self) -> float | None:
@@ -572,27 +499,18 @@ class SelectraNegativeHoursSensor(SelectraBaseSensor):
     @property
     def extra_state_attributes(self) -> dict:
         summary = self._summary()
-        if summary is None:
-            return {}
-        return {
-            "windows": [
-                {"start": start.isoformat(), "end": end.isoformat()}
-                for start, end in summary.negative_windows
-            ]
-        }
+        return {} if summary is None else _windows_attribute(summary.negative_windows)
 
 
-class SelectraNextRunSensor(SelectraBaseSensor):
+class SelectraNextRunSensor(SelectraEntity, SensorEntity):
     """When Planned Run next turns on."""
 
     _attr_device_class = SensorDeviceClass.TIMESTAMP
-    _attr_translation_key = "next_planned_run"
 
     def __init__(
         self, coordinator: SelectraCoordinator, entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, entry)
-        self._attr_unique_id = f"{entry.entry_id}_next_planned_run"
+        super().__init__(coordinator, entry, "next_planned_run")
 
     @property
     def native_value(self) -> datetime | None:

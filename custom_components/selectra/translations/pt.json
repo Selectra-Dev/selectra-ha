@@ -107,7 +107,8 @@
       "reconfigure_successful": "Configuração atualizada com sucesso.",
       "feed_in_not_available": "As tarifas de injeção ainda não estão disponíveis para o seu país ou token, por isso não há nada a alterar. A configuração fica como estava.",
       "reauth_successful": "O seu novo token de API foi guardado.",
-      "rate_limited": "Demasiados pedidos à API da Selectra. Aguarde e tente mais tarde."
+      "rate_limited": "Demasiados pedidos à API da Selectra. Aguarde e tente mais tarde.",
+      "already_configured": "Este contrato já está configurado."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "X% mais barato do dia",
         "cheapest_consecutive": "X horas consecutivas mais baratas"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Percentagem do dia a cobrir com as horas mais baratas (1–100).",
+        "cheapest_consecutive": "Número de horas consecutivas mais baratas a selecionar (1–24)."
       }
     }
   },

@@ -107,7 +107,8 @@
       "reconfigure_successful": "Konfigurasi berjaya dikemas kini.",
       "feed_in_not_available": "Tarif eksport elektrik belum tersedia untuk negara atau token anda, jadi tiada apa yang perlu diubah. Tetapan anda kekal seperti sebelum ini.",
       "reauth_successful": "Token API baharu anda telah disimpan.",
-      "rate_limited": "Terlalu banyak permintaan ke Selectra API. Tunggu dan cuba lagi kemudian."
+      "rate_limited": "Terlalu banyak permintaan ke Selectra API. Tunggu dan cuba lagi kemudian.",
+      "already_configured": "Kontrak ini sudah disediakan."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "X% termurah dalam sehari",
         "cheapest_consecutive": "X jam berturut-turut termurah"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Peratusan hari yang diliputi oleh jam termurah (1–100).",
+        "cheapest_consecutive": "Bilangan jam termurah berturut-turut untuk dipilih (1–24)."
       }
     }
   },

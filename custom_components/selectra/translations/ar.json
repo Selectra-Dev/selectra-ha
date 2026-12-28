@@ -107,7 +107,8 @@
       "reconfigure_successful": "تم تحديث الإعدادات بنجاح.",
       "feed_in_not_available": "تعريفات التغذية غير متاحة بعد لبلدك أو لرمزك، لذا لا يوجد ما يمكن تغييره. يبقى الإعداد كما كان.",
       "reauth_successful": "تم حفظ رمز API الجديد.",
-      "rate_limited": "طلبات كثيرة جدًا إلى Selectra API. انتظر وحاول لاحقًا."
+      "rate_limited": "طلبات كثيرة جدًا إلى Selectra API. انتظر وحاول لاحقًا.",
+      "already_configured": "هذا العقد معدّ بالفعل."
     }
   },
   "options": {
@@ -152,6 +153,12 @@
       "options": {
         "cheapest_percent": "أرخص X% من اليوم",
         "cheapest_consecutive": "أرخص X ساعات متتالية"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "النسبة المئوية من اليوم التي يجب تغطيتها بأرخص الساعات (1–100).",
+        "cheapest_consecutive": "عدد الساعات المتتالية الأرخص المراد اختيارها (1–24)."
       }
     }
   },

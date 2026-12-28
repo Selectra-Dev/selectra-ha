@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
 
@@ -58,9 +58,9 @@ def _parse_retry_after(header_value: str | None) -> int | None:
         return None
 
     if retry_at.tzinfo is None:
-        retry_at = retry_at.replace(tzinfo=timezone.utc)
+        retry_at = retry_at.replace(tzinfo=UTC)
 
-    delta = (retry_at - datetime.now(timezone.utc)).total_seconds()
+    delta = (retry_at - datetime.now(UTC)).total_seconds()
     return max(0, int(delta))
 
 
@@ -154,8 +154,10 @@ class SelectraApiClient:
                     raise SelectraApiError(message, status=resp.status)
                 resp.raise_for_status()
                 return data
-        except aiohttp.ClientError as err:
-            raise SelectraApiError(f"API request failed: {err}") from err
+        except (aiohttp.ClientError, TimeoutError, ValueError) as err:
+            # A timeout or an answer that is not JSON is no client error to
+            # aiohttp, but it is a failed request all the same.
+            raise SelectraApiError(f"API request failed: {str(err) or type(err).__name__}") from err
 
     async def qualify(
         self, inputs: dict[str, Any], lang: str | None = None
