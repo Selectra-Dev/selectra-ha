@@ -4,7 +4,11 @@
     "lang": "fr",
     "time_zone": "Europe/Paris",
     "answers": {
-      "postcode": "75001"
+      "postcode": "75001",
+      "provider_id": "16",
+      "offer_id": "7",
+      "option_id": "1",
+      "power_id": "1"
     },
     "expect": {
       "category": "flat_rate"
@@ -42,7 +46,10 @@
     "lang": "de",
     "time_zone": "Europe/Berlin",
     "answers": {
-      "postcode": "10115"
+      "postcode": "10115",
+      "provider_id": "10839",
+      "offer_id": "242689",
+      "network_module": "none"
     },
     "expect": {
       "category": "flat_rate"
@@ -53,7 +60,9 @@
     "lang": "de",
     "time_zone": "Europe/Zurich",
     "answers": {
-      "postcode": "8001"
+      "postcode": "8001",
+      "offer_id": "201247",
+      "peak_power": "small"
     },
     "expect": {
       "category": "time_of_use"
@@ -90,7 +99,10 @@
     "lang": "es",
     "time_zone": "Europe/Madrid",
     "answers": {
-      "postcode": "28001"
+      "postcode": "28001",
+      "province_id": "112",
+      "provider_id": "7838",
+      "offer_id": "83430"
     },
     "expect": {
       "category": "flat_rate"
@@ -101,7 +113,9 @@
     "lang": "it",
     "time_zone": "Europe/Rome",
     "answers": {
-      "postcode": "00118"
+      "postcode": "00118",
+      "provider_id": "302",
+      "offer_id": "7191"
     },
     "expect": {
       "category": "flat_rate"
@@ -112,7 +126,11 @@
     "lang": "nl",
     "time_zone": "Europe/Amsterdam",
     "answers": {
-      "postcode": "1011"
+      "postcode": "1011",
+      "provider_id": "769",
+      "offer_id": "199122",
+      "metering_system": "15_minute",
+      "power_id": "2245"
     },
     "expect": {
       "category": "dynamic"
@@ -123,7 +141,9 @@
     "lang": "da",
     "time_zone": "Europe/Copenhagen",
     "answers": {
-      "postcode": "1050"
+      "postcode": "1050",
+      "provider_id": "55677",
+      "metering_system": "hourly"
     },
     "expect": {
       "category": "dynamic"
@@ -134,7 +154,11 @@
     "lang": "sv",
     "time_zone": "Europe/Stockholm",
     "answers": {
-      "postcode": "11120"
+      "postcode": "11120",
+      "distributor_id": "4768",
+      "power_id": "115",
+      "provider_id": "10996",
+      "offer_id": "280296"
     },
     "expect": {
       "category": "flat_rate"
@@ -173,7 +197,10 @@
     "lang": "en",
     "time_zone": "Europe/London",
     "answers": {
-      "postcode": "SW1A 1AA"
+      "postcode": "SW1A 1AA",
+      "provider_id": "9346",
+      "offer_id": "204330",
+      "option_id": "61"
     },
     "expect": {
       "category": "flat_rate"
