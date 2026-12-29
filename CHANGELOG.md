@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [1.4.0] - 2026-12-29
+
+The French peak-day forecast, final or estimated prices, and when your prices were last checked.
 
 ### Added
 
