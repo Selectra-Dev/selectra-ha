@@ -8,7 +8,7 @@
  * Home Assistant loads this file as it is.
  */
 
-const CARD_VERSION = "1.3.0";
+const CARD_VERSION = "1.4.0";
 
 const TEXT = {
   en: { today: "Today", tomorrow: "Tomorrow", now: "Now", average: "Average", cheapest: "Cheapest", most_expensive: "Most expensive", next_run: "Next planned run", negative_hours: "Negative price", not_published: "Tomorrow's prices are not published yet.", planned_run: "Planned Run", feed_in: "Feed-in", no_data: "No prices for this day.", hours: "h", pick: "Pick the Planned Run sensor of a Selectra contract." },
