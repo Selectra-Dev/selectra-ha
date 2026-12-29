@@ -46,7 +46,7 @@ VERSION = json.loads(
 USER_AGENT = f"selectra-ha/{VERSION} (contract recorder)"
 
 # Questions a user answers "no" to, so the walk stays on the plain path.
-DECLINED_FIELDS = ("feed_in", "custom_off_peak_hours")
+DECLINED_FIELDS = ("feed_in", "custom_off_peak_hours", "custom_prices")
 MAX_STEPS = 25
 
 
