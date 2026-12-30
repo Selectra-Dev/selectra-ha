@@ -1,0 +1,326 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Selectran API-tunnus",
+        "description": "Aloita syöttämällä Selectran API-tunnuksesi.\n\nEikö sinulla ole vielä tunnusta? Rekisteröidy osoitteessa {register_url} ja saat maksuttoman API-avaimen.\n\nTarvitsetko apua? Ota yhteyttä: {support_email}",
+        "data": {
+          "token": "API-tunnus"
+        }
+      },
+      "reconfigure": {
+        "title": "Mikä on muuttunut?",
+        "description": "API-tunnuksesi säilyy. Jokainen kysymyssivu käyttää yhden kuukausittaisista API-kutsuistasi, joten vain muuttuneet asiat kysytään uudelleen.",
+        "menu_options": {
+          "change_offer": "Sopimukseni (sama koti: maa ja osoite säilyvät)",
+          "change_feed_in": "Vain aurinkopaneelini (sopimus säilyy)",
+          "start_over": "Kaikki (aloita uudelleen maasta)"
+        }
+      },
+      "qualification": {
+        "title": "Sähkösopimuksesi",
+        "description": "Syötä sähkösopimuksesi tiedot.\n\n{question_labels}",
+        "data": {
+          "country_code": "Maa",
+          "postcode": "Postinumero",
+          "provider_id": "Sähkönmyyjä",
+          "offer_id": "Sopimus",
+          "option_id": "Hinnoittelutapa",
+          "province_id": "Maakunta / Alue",
+          "off_peak_hours_id": "Edulliset tunnit",
+          "power_id": "Tilausteho",
+          "custom_off_peak_hours": "Omat edulliset tunnit",
+          "feed_in": "Aurinkosähkön hyvitys",
+          "feed_in_year": "Käyttöönottovuosi",
+          "feed_in_month": "Käyttöönottokuukausi",
+          "feed_in_kwp": "Huipputeho (kWp)",
+          "feed_in_plant_type": "Laitteiston tyyppi",
+          "feed_in_value_type": "Hyvitysmalli",
+          "feed_in_mode": "Syöttötapa",
+          "feed_in_basis": "Hyvityksen peruste",
+          "feed_in_production": "Vuosituotanto (kWh)",
+          "feed_in_price": "Syöttöhinta",
+          "feed_in_tariff_id": "Syöttötariffi",
+          "feed_in_grid_id": "Syöttötariffin jakso",
+          "zipcode": "Postinumero"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Omat edulliset tunnit",
+        "description": "Syötä edullisten tuntien aikavälit. Aikaväli 1 on pakollinen, aikavälit 2 ja 3 ovat valinnaisia.",
+        "data": {
+          "off_peak_start_1": "Aikaväli 1 — Alku",
+          "off_peak_end_1": "Aikaväli 1 — Loppu",
+          "off_peak_start_2": "Aikaväli 2 — Alku (valinnainen)",
+          "off_peak_end_2": "Aikaväli 2 — Loppu (valinnainen)",
+          "off_peak_start_3": "Aikaväli 3 — Alku (valinnainen)",
+          "off_peak_end_3": "Aikaväli 3 — Loppu (valinnainen)"
+        }
+      },
+      "select_periods": {
+        "title": "Valitse aktiiviset jaksot",
+        "description": "Valitse jaksot, joiden aikana laitteidesi pitäisi käydä. Anturi ”Suunniteltu käyttö” on aktiivinen näiden jaksojen aikana.",
+        "data": {
+          "selected_periods": "Aktiiviset jaksot"
+        }
+      },
+      "strategy": {
+        "title": "Optimointistrategia",
+        "description": "Valitse, miten paras aika käyttää laitteitasi määritetään.",
+        "data": {
+          "strategy": "Strategia",
+          "run_when_negative": "Käytä myös, kun hinta on negatiivinen"
+        },
+        "data_description": {
+          "run_when_negative": "Suunniteltu käyttö on päällä myös jokaisena tuntina, jolloin hinta on negatiivinen, vaikka strategia ei olisi valinnut sitä."
+        }
+      },
+      "strategy_value": {
+        "title": "Strategian asetukset",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Arvo"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Uusi API-tunnuksesi",
+        "description": "Sopimuksen {title} API-tunnus ei enää toimi. Syötä uusi: vastauksesi säilyvät, ja kaikki vanhaa tunnusta käyttäneet sopimukset saavat uuden.\n\nEikö sinulla ole tunnusta? Hanki se osoitteesta {register_url}. Tarvitsetko apua? Ota yhteyttä: {support_email}.",
+        "data": {
+          "token": "API-tunnus"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API-avain puuttuu tai on virheellinen. Rekisteröidy osoitteessa {register_url} saadaksesi maksuttoman avaimen tai pyydä apua osoitteesta {support_email}.",
+      "cannot_connect": "Selectran API:in ei saada yhteyttä. Yritä myöhemmin uudelleen.",
+      "invalid_percent": "Syötä arvo väliltä 1–100.",
+      "invalid_hours": "Syötä arvo väliltä 1–24.",
+      "qualification_error": "Valittu vaihtoehto ei ole käytettävissä. Kokeile toista valintaa.",
+      "incomplete_off_peak_range": "Jokaiselle edullisten tuntien aikavälille on annettava sekä alku- että loppuaika.",
+      "rate_limited": "Liian monta pyyntöä Selectran API:in. Odota muutama minuutti ja yritä uudelleen.",
+      "question_error": "{question_error}",
+      "invalid_answer": "Vastausta ei hyväksytty. Tarkista se ja yritä uudelleen."
+    },
+    "abort": {
+      "api_error": "Yhteydessä Selectran API:in tapahtui virhe.",
+      "no_questions": "API ei lähettänyt kysymyksiä.",
+      "rate_limited": "Liian monta pyyntöä Selectran API:in. Odota ja yritä myöhemmin uudelleen.",
+      "reconfigure_successful": "Asetukset on päivitetty.",
+      "feed_in_not_available": "Aurinkosähkön hyvitys ei ole vielä saatavilla maassasi tai tunnuksellasi, joten muutettavaa ei ole. Asetuksesi pysyivät ennallaan.",
+      "reauth_successful": "Uusi API-tunnuksesi on tallennettu.",
+      "already_configured": "Tämä sopimus on jo lisätty."
+    }
+  },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Valitse aktiiviset jaksot",
+        "description": "Valitse jaksot, joiden aikana laitteidesi pitäisi käydä. Anturi ”Suunniteltu käyttö” on aktiivinen näiden jaksojen aikana.",
+        "data": {
+          "selected_periods": "Aktiiviset jaksot"
+        }
+      },
+      "strategy": {
+        "title": "Optimointistrategia",
+        "description": "Valitse, miten paras aika käyttää laitteitasi määritetään.",
+        "data": {
+          "strategy": "Strategia",
+          "run_when_negative": "Käytä myös, kun hinta on negatiivinen"
+        },
+        "data_description": {
+          "run_when_negative": "Suunniteltu käyttö on päällä myös jokaisena tuntina, jolloin hinta on negatiivinen, vaikka strategia ei olisi valinnut sitä."
+        }
+      },
+      "strategy_value": {
+        "title": "Strategian asetukset",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Arvo"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Syötä arvo väliltä 1–100.",
+      "invalid_hours": "Syötä arvo väliltä 1–24."
+    },
+    "abort": {
+      "nothing_to_configure": "Sopimuksessasi on yksi kiinteä hinta, joten säädettävää ei ole: Suunniteltu käyttö on aina päällä.",
+      "not_loaded": "Integraatio ei ole vielä ladannut tietojaan. Odota hetki ja yritä uudelleen."
+    }
+  },
+  "selector": {
+    "strategy": {
+      "options": {
+        "cheapest_percent": "Vuorokauden edullisimmat X %",
+        "cheapest_consecutive": "Edullisimmat X peräkkäistä tuntia"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Osuus vuorokaudesta, joka katetaan edullisimmilla tunneilla (1–100).",
+        "cheapest_consecutive": "Valittavien edullisimpien peräkkäisten tuntien määrä (1–24)."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "planned_run": {
+        "name": "Suunniteltu käyttö"
+      },
+      "negative_price": {
+        "name": "Negatiivinen hinta"
+      },
+      "negative_feed_in_price": {
+        "name": "Negatiivinen syöttöhinta"
+      },
+      "critical_peak_now": {
+        "name": "Kriittinen huippu nyt"
+      }
+    },
+    "sensor": {
+      "current_price": {
+        "name": "Nykyinen hinta"
+      },
+      "provider": {
+        "name": "Sähkönmyyjä"
+      },
+      "offer": {
+        "name": "Sopimus"
+      },
+      "option": {
+        "name": "Hinnoittelutapa"
+      },
+      "feed_in_price": {
+        "name": "Syöttöhinta"
+      },
+      "today_lowest_price": {
+        "name": "Tämän päivän alin hinta"
+      },
+      "today_highest_price": {
+        "name": "Tämän päivän ylin hinta"
+      },
+      "today_average_price": {
+        "name": "Tämän päivän keskihinta"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Huomisen alin hinta"
+      },
+      "tomorrow_highest_price": {
+        "name": "Huomisen ylin hinta"
+      },
+      "tomorrow_average_price": {
+        "name": "Huomisen keskihinta"
+      },
+      "next_planned_run": {
+        "name": "Seuraava suunniteltu käyttö"
+      },
+      "today_cheapest_hours": {
+        "name": "Tämän päivän edullisimmat tunnit"
+      },
+      "today_most_expensive_hours": {
+        "name": "Tämän päivän kalleimmat tunnit"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Huomisen edullisimmat tunnit"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Huomisen kalleimmat tunnit"
+      },
+      "today_negative_hours": {
+        "name": "Negatiivisen hinnan tunnit tänään"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Negatiivisen hinnan tunnit huomenna"
+      },
+      "peak_day_today": {
+        "name": "Huippupäivä tänään",
+        "state": {
+          "blue": "Sininen",
+          "bonus": "Bonus",
+          "critical": "Kriittinen",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-päivä",
+          "equilibre": "Équilibre",
+          "event": "Tapahtuma",
+          "high": "Korkea",
+          "low": "Matala",
+          "no_event": "Ei tapahtumaa",
+          "normal": "Normaali",
+          "not_ejp": "Normaali päivä",
+          "peak": "Huippu",
+          "red": "Punainen",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Vakio",
+          "white": "Valkoinen"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Huippupäivä huomenna",
+        "state": {
+          "blue": "Sininen",
+          "bonus": "Bonus",
+          "critical": "Kriittinen",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-päivä",
+          "equilibre": "Équilibre",
+          "event": "Tapahtuma",
+          "high": "Korkea",
+          "low": "Matala",
+          "no_event": "Ei tapahtumaa",
+          "normal": "Normaali",
+          "not_ejp": "Normaali päivä",
+          "peak": "Huippu",
+          "red": "Punainen",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Vakio",
+          "white": "Valkoinen"
+        }
+      },
+      "peak_day_forecast": {
+        "name": "Huippupäivien ennuste",
+        "state": {
+          "blue": "Sininen",
+          "white": "Valkoinen",
+          "red": "Punainen"
+        }
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} tarvitsee uudet vastaukset",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Vastaa kysymyksiin uudelleen",
+            "description": "Selectra ei voi enää laskea sopimuksen {title} hintaa: {reason}\n\nSeuraavaksi avautuu Määritä uudelleen: vastaat vain siihen, mikä on muuttunut."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Avaa Asetukset → Laitteet ja palvelut → Selectra, valitse ⋮ sopimuksen {title} vierestä ja sitten Määritä uudelleen."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "API-tunnuksesi ei enää toimi. Syötä uusi Selectra-integraation sivulla."
+    },
+    "rate_limited": {
+      "message": "Liian monta pyyntöä Selectran API:in. Uusi yritys tehdään automaattisesti."
+    },
+    "server_error": {
+      "message": "Selectran API ei ole nyt käytettävissä (virhe {status}). Uusi yritys tehdään automaattisesti."
+    },
+    "api_error": {
+      "message": "Selectran API ei voinut vastata: {error}"
+    },
+    "processing_error": {
+      "message": "Selectran API:n vastausta ei voitu lukea: {error}"
+    }
+  }
+}

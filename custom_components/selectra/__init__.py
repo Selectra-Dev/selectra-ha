@@ -34,6 +34,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Up to 1.3.0 Reconfigure left the old contract's ID on the entry, so the
     # old contract could not be added again and the new one could be twice.
+    # Up to 1.4.0 the ID left out where the household lives.
     unique_id = contract_unique_id(entry.data.get(CONF_QUALIFICATION_INPUTS, {}))
     if entry.unique_id != unique_id and not hass.config_entries.async_entry_for_domain_unique_id(
         DOMAIN, unique_id

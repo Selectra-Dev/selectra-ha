@@ -12,7 +12,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .const import DOMAIN, FEED_IN_PRICE_KEY, MODE_DYNAMIC, extract_feed_in_fields
+from .const import DOMAIN, FEED_IN_PRICE_KEY, extract_feed_in_fields
 from .coordinator import SelectraCoordinator, SelectraData
 from .entity import SelectraEntity, entry_has_feed_in, selectra_device_info
 from .peak import PeakDays
@@ -29,7 +29,7 @@ async def async_setup_entry(
 
     # Only a dynamic price follows the market below zero; a flat or
     # time-of-use price never does.
-    if coordinator.mode == MODE_DYNAMIC:
+    if coordinator.follows_market:
         entities.append(
             SelectraNegativePriceSensor(coordinator, entry, "negative_price", "price")
         )

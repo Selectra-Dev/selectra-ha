@@ -32,6 +32,7 @@ from .cache import SelectraCache
 from .const import (
     CACHE_DETAILS,
     CACHE_PRICES,
+    CATEGORY_FLAT_RATE,
     CONF_CATEGORY,
     CONF_MODE,
     CONF_QUALIFICATION_INPUTS,
@@ -42,10 +43,12 @@ from .const import (
     CONF_TOKEN,
     DEFAULT_POLL_INTERVAL_SECONDS,
     DETAILS_CACHE_TTL,
+    DETAILS_RETRY_INTERVAL,
     DOMAIN,
     FEED_IN_PRICE_KEY,
     MIN_POLL_INTERVAL_SECONDS,
     MODE_CLASSIC,
+    MODE_DYNAMIC,
     MODE_FLAT,
     STRATEGY_CHEAPEST_PERCENT,
     extract_feed_in_fields,
@@ -133,6 +136,7 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         self._cache = SelectraCache(hass, entry.entry_id)
         self._next_change_unsub: CALLBACK_TYPE | None = None
         self._midnight_unsub: CALLBACK_TYPE | None = None
+        self._details_retry_at: datetime | None = None
 
         super().__init__(
             hass,
@@ -155,6 +159,15 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         return self._entry.data.get(CONF_CATEGORY)
 
     @property
+    def follows_market(self) -> bool:
+        """Whether the price itself follows the market, and so can fall below zero.
+
+        A flat supply price on a network that charges by the hour picks its
+        hours like a dynamic plan, but never falls below zero.
+        """
+        return self.mode == MODE_DYNAMIC and self.category != CATEGORY_FLAT_RATE
+
+    @property
     def details(self) -> dict[str, Any]:
         return self._details
 
@@ -164,8 +177,8 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
 
         `/details` gives it per part; this is the supplier's part (`supply`).
         v2 countries carry it on the `supply` block, the legacy shape (FR, CH,
-        DE) in a `last_checked_at` map. Details are cached for up to two days,
-        so the date can lag by as much.
+        DE) in a `last_checked_at` map. Details are read once a day, so the
+        date can lag by as much.
         """
         supply = self._details.get("supply")
         if isinstance(supply, dict) and supply.get("last_checked_at"):
@@ -218,12 +231,39 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
             CACHE_DETAILS, inputs, self._details, dt_util.utcnow() + DETAILS_CACHE_TTL
         )
 
+    async def _async_refresh_details(self, inputs: dict[str, Any]) -> None:
+        """Read the offer's details again once a day.
+
+        They were read at startup only, so names, price lines and the date the
+        prices were last checked stayed as they were until a restart. Prices do
+        not wait for this: when it fails, the details held stay in use.
+        """
+        now = dt_util.utcnow()
+        if self._cache.get(CACHE_DETAILS, inputs) is not None:
+            return
+        if self._details_retry_at is not None and now < self._details_retry_at:
+            return
+
+        try:
+            details = await self._client.get_details(inputs)
+        except SelectraApiError as err:
+            _LOGGER.debug("Could not refresh the offer details: %s", err)
+            self._details_retry_at = now + DETAILS_RETRY_INTERVAL
+            return
+
+        self._details = details
+        self._details_retry_at = None
+        await self._cache.async_store(
+            CACHE_DETAILS, inputs, details, now + DETAILS_CACHE_TTL
+        )
+
     async def _async_update_data(self) -> SelectraData:
         """Fetch price data and compute binary sensor state."""
         inputs = self._entry.data[CONF_QUALIFICATION_INPUTS]
         data = SelectraData()
 
         await self._cache.async_load()
+        await self._async_refresh_details(inputs)
         price_data = self._cached_prices(inputs)
         from_cache = price_data is not None
 
@@ -345,11 +385,17 @@ class SelectraCoordinator(DataUpdateCoordinator[SelectraData]):
         return cached
 
     def _update_poll_interval(self, next_update: datetime | None) -> None:
-        """Dynamically adjust the polling interval based on next_update."""
+        """Dynamically adjust the polling interval based on next_update.
+
+        At least once a day, for the offer's details: a price list can hold
+        for months. The prices held then come from the cache, not the API.
+        """
         now = dt_util.now()
         if next_update and next_update > now:
             seconds = (next_update - now).total_seconds()
-            interval = max(seconds, MIN_POLL_INTERVAL_SECONDS)
+            interval = min(
+                max(seconds, MIN_POLL_INTERVAL_SECONDS), DETAILS_CACHE_TTL.total_seconds()
+            )
         else:
             interval = DEFAULT_POLL_INTERVAL_SECONDS
 

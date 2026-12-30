@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Five more languages.** Czech, Finnish, Hungarian, Norwegian and Swedish, in the setup, the sensors and the Selectra card and dashboard.
+
+### Fixed
+
+- **Planned Run on a flat price with network hours.** With a flat-rate offer in a place where the network charges more at certain hours (Denmark and Slovenia, for example), Planned Run was always on. The setup now asks for a strategy, as on a dynamic plan, and Planned Run waits for the cheapest hours; the day's lowest, highest and average price and the cheapest hours are there too. Contracts already set up keep working as they do now: choose Reconfigure → My offer to switch.
+- **The same offer at a second address.** It was refused as "already set up", because the address was not looked at. Contracts already set up need nothing.
+- **Offer details stay up to date.** Names, price lines and the date the prices were last checked were only read when Home Assistant started. They are now read once a day, which is one API call a day per contract. If that call fails, the prices are not affected.
+- **Names in English when your language has none.** An offer or provider name without a translation could show up in another language, such as Arabic.
+
 ## [1.4.0] - 2026-12-29
 
 The French peak-day forecast, final or estimated prices, and when your prices were last checked.

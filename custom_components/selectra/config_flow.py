@@ -60,6 +60,7 @@ from .const import (
     STRATEGY_CHEAPEST_PERCENT,
     contract_unique_id,
     ha_language,
+    has_network_hours,
     resolve_localized_name,
 )
 
@@ -667,10 +668,15 @@ class SelectraConfigFlow(ConfigFlow, domain=DOMAIN):
 
         category = self._details.get("category")
 
-        if category == CATEGORY_FLAT_RATE:
+        # One price from the supplier, but the network charges by the hour: the
+        # household still has cheap hours to wait for. A strategy picks them
+        # from the prices; the network's hours are no periods to choose from.
+        network_hours = has_network_hours(self._details)
+
+        if category == CATEGORY_FLAT_RATE and not network_hours:
             self._mode = MODE_FLAT
             return await self._create_entry()
-        if category == CATEGORY_DYNAMIC:
+        if category == CATEGORY_DYNAMIC or network_hours:
             self._mode = MODE_DYNAMIC
             return await self.async_step_strategy()
 

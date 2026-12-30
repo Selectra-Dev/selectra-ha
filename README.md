@@ -95,7 +95,7 @@ Everything is configured through the Home Assistant UI — no YAML required. Aft
    - **pick the active periods** (classic plans, e.g. peak / off-peak), or
    - **choose an optimization strategy** (dynamic plans).
 
-   **Flat-rate plans skip this step** — the integration is ready as soon as qualification is done.
+   **Flat-rate plans skip this step** — the integration is ready as soon as qualification is done. Where the network charges more at certain hours, as in Denmark, your price still changes during the day: you then choose a strategy too.
 
 > **Only want different hours?** Select the integration → **Configure**. On a classic plan you pick your active periods again, on a dynamic one your strategy. Nothing else is asked, it uses none of your API calls, and Planned Run follows straight away.
 >
@@ -112,9 +112,9 @@ The integration adapts to your tariff. The **Planned Run** binary sensor turns `
 
 | Mode | For which plans | When `Planned Run` is `on` |
 |---|---|---|
-| **Flat** | Single flat-rate tariffs | Always `on` (the price never changes). |
+| **Flat** | Single flat-rate tariffs, without network hours | Always `on` (the price never changes). |
 | **Classic** | Multi-period plans (e.g. peak / off-peak) | During the **periods you selected** at setup. |
-| **Dynamic** | Dynamic / spot-price plans | During the cheapest hours, based on your chosen **strategy**. |
+| **Dynamic** | Dynamic / spot-price plans, and flat-rate plans on a network that charges by the hour | During the cheapest hours, based on your chosen **strategy**. |
 
 For **dynamic** plans, two strategies are available:
 
@@ -462,7 +462,7 @@ Check the entity ID. IDs are generated from the device name and the entity name 
 Polling is dynamic: the integration follows the API's `next_update` hint (at most once a minute, ~every 15 minutes by default) and recalculates the `Planned Run` state locally at each period boundary — so transitions are on time without hammering the API.
 
 **Does it re-download everything when I restart Home Assistant?**
-No. Responses are cached on disk: your contract details for 48 hours, and prices until the `next_update` the API returns with them. A restart reuses what is still valid, so restarting often costs you nothing against your rate limit. Reconfiguring, or removing the integration, clears the cache.
+No. Responses are cached on disk: your contract details for a day, and prices until the `next_update` the API returns with them. A restart reuses what is still valid, so restarting often costs you nothing against your rate limit. Reconfiguring, or removing the integration, clears the cache.
 
 ## 🤝 Contributing
 

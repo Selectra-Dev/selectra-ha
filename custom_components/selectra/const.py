@@ -15,10 +15,13 @@ MIN_POLL_INTERVAL_SECONDS = 60
 DEFAULT_POLL_INTERVAL_SECONDS = 900  # 15 minutes
 
 # Cached responses, keyed by endpoint. Details describe the contract and
-# barely move; prices carry their own deadline in `next_update`.
+# barely move, so once a day is enough; prices carry their own deadline in
+# `next_update`.
 CACHE_DETAILS = "details"
 CACHE_PRICES = "prices"
-DETAILS_CACHE_TTL = timedelta(hours=48)
+DETAILS_CACHE_TTL = timedelta(hours=24)
+# How long the details held stay in use after a refresh failed.
+DETAILS_RETRY_INTERVAL = timedelta(hours=1)
 
 MODE_CLASSIC = "classic"
 MODE_DYNAMIC = "dynamic"
@@ -86,26 +89,66 @@ def ha_language(hass: HomeAssistant) -> str:
     return (hass.config.language or "en")[:2].lower()
 
 
+def has_network_hours(details: dict[str, Any]) -> bool:
+    """Tell whether a flat supply price still changes with the network's hours.
+
+    `category` describes the supplier's price alone. In Denmark, Finland or
+    Slovenia the network can charge by the hour on top of it, which
+    `network_category` says: the household's price then moves during the day.
+    """
+    return (
+        details.get("category") == CATEGORY_FLAT_RATE
+        and details.get("network_category") not in (None, "", CATEGORY_FLAT_RATE)
+    )
+
+
+# Where the household lives, whatever the country asks for it.
+LOCATION_FIELDS = (
+    "postcode",
+    "zipcode",
+    "province_id",
+    "province",
+    "region_id",
+    "city_id",
+    "city",
+    "district",
+    "area_id",
+    "area",
+    "zone",
+    "distributor_id",
+    "pdl",
+)
+
+
 def contract_unique_id(inputs: dict[str, Any]) -> str:
-    """What makes two entries the same contract: its offer, option and power."""
-    return "_".join(
+    """What makes two entries the same contract: offer, option, power and place.
+
+    The same offer at a second address is another contract: its network, and
+    so its price, can differ.
+    """
+    contract = "_".join(
         str(inputs.get(field, ""))
         for field in ("country_code", "provider_id", "offer_id", "option_id", "power_id")
     )
+    place = "_".join(
+        f"{field}={inputs[field]}"
+        for field in LOCATION_FIELDS
+        if inputs.get(field) not in (None, "")
+    )
+    return f"{contract}_{place}" if place else contract
 
 
 def resolve_localized_name(value: Any, lang: str = "en") -> str:
     """Resolve a localized name field.
 
-    If value is a dict like {"fr": "Nom"}, return the entry for lang,
-    or fall back to the first available value. If value is already a
-    string, return it as-is.
+    If value is a dict like {"fr": "Nom"}, return the entry for lang, else
+    the English one, else the first that is filled in. If value is already
+    a string, return it as-is.
     """
     if isinstance(value, dict):
-        if lang in value:
-            return value[lang]
-        if value:
-            return next(iter(value.values()))
+        for name in (value.get(lang), value.get("en"), *value.values()):
+            if name:
+                return name
         return ""
     if isinstance(value, str):
         return value

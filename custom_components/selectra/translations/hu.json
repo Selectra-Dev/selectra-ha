@@ -1,0 +1,326 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Selectra API-token",
+        "description": "A kezdéshez adja meg a Selectra API-tokenjét.\n\nMég nincs tokenje? Regisztráljon itt: {register_url}, és ingyenes API-kulcsot kap.\n\nSegítségre van szüksége? Írjon ide: {support_email}",
+        "data": {
+          "token": "API-token"
+        }
+      },
+      "reconfigure": {
+        "title": "Mi változott?",
+        "description": "Az API-tokenje megmarad. Minden kérdéses oldal egy havi API-hívást használ el, ezért csak a változásokra kérdezünk rá újra.",
+        "menu_options": {
+          "change_offer": "Az ajánlatom (ugyanaz az otthon: az ország és a cím megmarad)",
+          "change_feed_in": "Csak a napelemeim (a szerződés megmarad)",
+          "start_over": "Minden (újrakezdés az országtól)"
+        }
+      },
+      "qualification": {
+        "title": "Az Ön áramszerződése",
+        "description": "Adja meg az áramszerződése adatait.\n\n{question_labels}",
+        "data": {
+          "country_code": "Ország",
+          "postcode": "Irányítószám",
+          "provider_id": "Áramszolgáltató",
+          "offer_id": "Ajánlat",
+          "option_id": "Díjszabás típusa",
+          "province_id": "Megye / Terület",
+          "off_peak_hours_id": "Völgyidőszaki órák",
+          "power_id": "Lekötött teljesítmény",
+          "custom_off_peak_hours": "Egyéni völgyidőszaki órák",
+          "feed_in": "Napelemes betáplálás díja",
+          "feed_in_year": "Üzembe helyezés éve",
+          "feed_in_month": "Üzembe helyezés hónapja",
+          "feed_in_kwp": "Csúcsteljesítmény (kWp)",
+          "feed_in_plant_type": "A rendszer típusa",
+          "feed_in_value_type": "Elszámolási modell",
+          "feed_in_mode": "Betáplálás módja",
+          "feed_in_basis": "Az elszámolás alapja",
+          "feed_in_production": "Éves termelés (kWh)",
+          "feed_in_price": "Betáplálási ár",
+          "feed_in_tariff_id": "Betáplálási tarifa",
+          "feed_in_grid_id": "A betáplálási tarifa időszaka",
+          "zipcode": "Irányítószám"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Egyéni völgyidőszaki órák",
+        "description": "Adja meg a völgyidőszakokat. Az 1. időszak kötelező, a 2. és a 3. nem.",
+        "data": {
+          "off_peak_start_1": "1. időszak — Kezdete",
+          "off_peak_end_1": "1. időszak — Vége",
+          "off_peak_start_2": "2. időszak — Kezdete (nem kötelező)",
+          "off_peak_end_2": "2. időszak — Vége (nem kötelező)",
+          "off_peak_start_3": "3. időszak — Kezdete (nem kötelező)",
+          "off_peak_end_3": "3. időszak — Vége (nem kötelező)"
+        }
+      },
+      "select_periods": {
+        "title": "Aktív időszakok kiválasztása",
+        "description": "Jelölje be azokat az időszakokat, amikor a készülékeinek működniük kell. A „Tervezett működés” érzékelő ezekben az időszakokban aktív.",
+        "data": {
+          "selected_periods": "Aktív időszakok"
+        }
+      },
+      "strategy": {
+        "title": "Optimalizálási stratégia",
+        "description": "Válassza ki, hogyan határozzuk meg a készülékei működtetésének legjobb idejét.",
+        "data": {
+          "strategy": "Stratégia",
+          "run_when_negative": "Működés negatív ár esetén is"
+        },
+        "data_description": {
+          "run_when_negative": "A Tervezett működés minden negatív árú órában is bekapcsol, a stratégia által választott órákon kívül is."
+        }
+      },
+      "strategy_value": {
+        "title": "A stratégia beállítása",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Érték"
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-token megújítása",
+        "description": "A(z) {title} API-tokenje már nem működik. Adjon meg egy újat: a válaszai megmaradnak, és minden szerződés, amely a régi tokent használta, megkapja az újat.\n\nNincs tokenje? Itt kérhet: {register_url}. Segítségre van szüksége? Írjon ide: {support_email}.",
+        "data": {
+          "token": "API-token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Az API-kulcs hiányzik vagy érvénytelen. Regisztráljon itt az ingyenes kulcsért: {register_url}, vagy kérjen segítséget itt: {support_email}.",
+      "cannot_connect": "Nem sikerült kapcsolódni a Selectra API-hoz. Próbálja újra később.",
+      "invalid_percent": "Adjon meg egy 1 és 100 közötti értéket.",
+      "invalid_hours": "Adjon meg egy 1 és 24 közötti értéket.",
+      "qualification_error": "A kiválasztott lehetőség nem érhető el. Válasszon másikat.",
+      "incomplete_off_peak_range": "Minden völgyidőszaknál meg kell adni a kezdetet és a véget is.",
+      "rate_limited": "Túl sok kérés érkezett a Selectra API-hoz. Várjon néhány percet, majd próbálja újra.",
+      "question_error": "{question_error}",
+      "invalid_answer": "A válasz nem fogadható el. Ellenőrizze, majd próbálja újra."
+    },
+    "abort": {
+      "api_error": "Hiba történt a Selectra API-val folytatott kommunikáció során.",
+      "no_questions": "Az API nem küldött kérdéseket.",
+      "rate_limited": "Túl sok kérés érkezett a Selectra API-hoz. Várjon, majd próbálja újra később.",
+      "reconfigure_successful": "A beállítások frissültek.",
+      "feed_in_not_available": "A napelemes betáplálás díja az Ön országában vagy tokenjével még nem érhető el, ezért nincs mit módosítani. A beállításai változatlanok maradtak.",
+      "reauth_successful": "Az új API-token mentve.",
+      "already_configured": "Ez a szerződés már hozzá van adva."
+    }
+  },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Aktív időszakok kiválasztása",
+        "description": "Jelölje be azokat az időszakokat, amikor a készülékeinek működniük kell. A „Tervezett működés” érzékelő ezekben az időszakokban aktív.",
+        "data": {
+          "selected_periods": "Aktív időszakok"
+        }
+      },
+      "strategy": {
+        "title": "Optimalizálási stratégia",
+        "description": "Válassza ki, hogyan határozzuk meg a készülékei működtetésének legjobb idejét.",
+        "data": {
+          "strategy": "Stratégia",
+          "run_when_negative": "Működés negatív ár esetén is"
+        },
+        "data_description": {
+          "run_when_negative": "A Tervezett működés minden negatív árú órában is bekapcsol, a stratégia által választott órákon kívül is."
+        }
+      },
+      "strategy_value": {
+        "title": "A stratégia beállítása",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Érték"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Adjon meg egy 1 és 100 közötti értéket.",
+      "invalid_hours": "Adjon meg egy 1 és 24 közötti értéket."
+    },
+    "abort": {
+      "nothing_to_configure": "Az ajánlatának egyetlen állandó ára van, ezért nincs mit beállítani: a Tervezett működés mindig be van kapcsolva.",
+      "not_loaded": "Az integráció még nem töltötte be az adatait. Várjon egy kicsit, majd próbálja újra."
+    }
+  },
+  "selector": {
+    "strategy": {
+      "options": {
+        "cheapest_percent": "A nap legolcsóbb X%-a",
+        "cheapest_consecutive": "A legolcsóbb X egymást követő óra"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "A nap hány százalékát fedjék le a legolcsóbb órák (1–100).",
+        "cheapest_consecutive": "A kiválasztandó legolcsóbb egymást követő órák száma (1–24)."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "planned_run": {
+        "name": "Tervezett működés"
+      },
+      "negative_price": {
+        "name": "Negatív ár"
+      },
+      "negative_feed_in_price": {
+        "name": "Negatív betáplálási ár"
+      },
+      "critical_peak_now": {
+        "name": "Kritikus csúcs most"
+      }
+    },
+    "sensor": {
+      "current_price": {
+        "name": "Jelenlegi ár"
+      },
+      "provider": {
+        "name": "Szolgáltató"
+      },
+      "offer": {
+        "name": "Ajánlat"
+      },
+      "option": {
+        "name": "Díjszabás típusa"
+      },
+      "feed_in_price": {
+        "name": "Betáplálási ár"
+      },
+      "today_lowest_price": {
+        "name": "Mai legalacsonyabb ár"
+      },
+      "today_highest_price": {
+        "name": "Mai legmagasabb ár"
+      },
+      "today_average_price": {
+        "name": "Mai átlagár"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Holnapi legalacsonyabb ár"
+      },
+      "tomorrow_highest_price": {
+        "name": "Holnapi legmagasabb ár"
+      },
+      "tomorrow_average_price": {
+        "name": "Holnapi átlagár"
+      },
+      "next_planned_run": {
+        "name": "Következő tervezett működés"
+      },
+      "today_cheapest_hours": {
+        "name": "Mai legolcsóbb órák"
+      },
+      "today_most_expensive_hours": {
+        "name": "Mai legdrágább órák"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Holnapi legolcsóbb órák"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Holnapi legdrágább órák"
+      },
+      "today_negative_hours": {
+        "name": "Mai negatív árú órák"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Holnapi negatív árú órák"
+      },
+      "peak_day_today": {
+        "name": "Csúcsnap ma",
+        "state": {
+          "blue": "Kék",
+          "bonus": "Bónusz",
+          "critical": "Kritikus",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-nap",
+          "equilibre": "Équilibre",
+          "event": "Esemény",
+          "high": "Magas",
+          "low": "Alacsony",
+          "no_event": "Nincs esemény",
+          "normal": "Normál",
+          "not_ejp": "Normál nap",
+          "peak": "Csúcs",
+          "red": "Piros",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Normál szint",
+          "white": "Fehér"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Csúcsnap holnap",
+        "state": {
+          "blue": "Kék",
+          "bonus": "Bónusz",
+          "critical": "Kritikus",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-nap",
+          "equilibre": "Équilibre",
+          "event": "Esemény",
+          "high": "Magas",
+          "low": "Alacsony",
+          "no_event": "Nincs esemény",
+          "normal": "Normál",
+          "not_ejp": "Normál nap",
+          "peak": "Csúcs",
+          "red": "Piros",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Normál szint",
+          "white": "Fehér"
+        }
+      },
+      "peak_day_forecast": {
+        "name": "Csúcsnapok előrejelzése",
+        "state": {
+          "blue": "Kék",
+          "white": "Fehér",
+          "red": "Piros"
+        }
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "A(z) {title} új válaszokat igényel",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Válaszoljon újra a kérdésekre",
+            "description": "A Selectra már nem tudja kiszámítani a(z) {title} árát: {reason}\n\nEzután megnyílik az újrakonfigurálás: csak arra kell válaszolnia, ami megváltozott."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Nyissa meg a Beállítások → Eszközök és szolgáltatások → Selectra oldalt, válassza a(z) {title} melletti ⋮ gombot, majd az Újrakonfigurálás lehetőséget."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Az API-tokenje már nem működik. Adjon meg egy újat a Selectra integráció oldalán."
+    },
+    "rate_limited": {
+      "message": "Túl sok kérés érkezett a Selectra API-hoz. Automatikusan újrapróbálja."
+    },
+    "server_error": {
+      "message": "A Selectra API jelenleg nem érhető el (hiba: {status}). Automatikusan újrapróbálja."
+    },
+    "api_error": {
+      "message": "A Selectra API nem tudott válaszolni: {error}"
+    },
+    "processing_error": {
+      "message": "A Selectra API válasza nem olvasható: {error}"
+    }
+  }
+}

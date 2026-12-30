@@ -140,7 +140,7 @@ async def test_day_summary_windows_stay_in_local_time(hass: HomeAssistant) -> No
         ("nl", "Percentage van de dag", "Aantal goedkoopste"),
         ("en", "Percentage of the day", "Number of consecutive"),
         # Not one of ours: English.
-        ("fi", "Percentage of the day", "Number of consecutive"),
+        ("is", "Percentage of the day", "Number of consecutive"),
     ],
 )
 async def test_the_strategy_is_explained_in_the_users_language(

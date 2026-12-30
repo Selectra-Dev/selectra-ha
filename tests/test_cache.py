@@ -1,4 +1,4 @@
-"""Cache coverage: /details for 48 hours, /prices until `next_update`.
+"""Cache coverage: /details for a day, /prices until `next_update`.
 
 The point of the cache is the calls a restart would otherwise repeat, so
 every test here sets an entry up twice and counts what reached the API.
@@ -87,7 +87,7 @@ async def _setup(
 async def test_details_are_reused_across_restarts(
     hass: HomeAssistant, flat_details: dict[str, Any], freezer: FrozenDateTimeFactory
 ) -> None:
-    """A reload within 48 hours doesn't re-fetch the contract details."""
+    """A reload within a day doesn't re-fetch the contract details."""
     freezer.move_to(NOW)
     prices = _prices(
         "2026-08-28T00:00:00+00:00",
@@ -99,12 +99,12 @@ async def test_details_are_reused_across_restarts(
     first = await _setup(hass, entry, flat_details, prices)
     assert first.get_details.await_count == 1
 
-    freezer.move_to("2026-08-30T09:00:00+00:00")  # +47h
+    freezer.move_to("2026-08-29T09:00:00+00:00")  # +23h
     second = await _setup(hass, entry, flat_details, prices)
     assert second.get_details.await_count == 0
 
 
-async def test_details_are_refetched_once_the_48_hours_lapse(
+async def test_details_are_refetched_after_a_day(
     hass: HomeAssistant, flat_details: dict[str, Any], freezer: FrozenDateTimeFactory
 ) -> None:
     """Past the retention window the details are fetched again."""
@@ -118,7 +118,7 @@ async def test_details_are_refetched_once_the_48_hours_lapse(
 
     await _setup(hass, entry, flat_details, prices)
 
-    freezer.move_to("2026-08-30T11:00:00+00:00")  # +49h
+    freezer.move_to("2026-08-29T11:00:00+00:00")  # +25h
     second = await _setup(hass, entry, flat_details, prices)
     assert second.get_details.await_count == 1
 

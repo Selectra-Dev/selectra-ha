@@ -102,7 +102,7 @@ def test_every_card_text_is_in_every_language() -> None:
         block = card[card.index(f"const {table} = {{") : card.index("};", card.index(f"const {table} = {{"))]
         rows = re.findall(r"^  ([a-z]{2}): \{(.*)\},?$", block, re.MULTILINE)
         keys = {lang: set(re.findall(r'(\w+): "', body)) for lang, body in rows}
-        assert len(keys) == 27, table
+        assert len(keys) == 32, table
         for lang, found in keys.items():
             assert found == keys["en"], f"{table}.{lang}: {sorted(found ^ keys['en'])}"
     assert "negative_feed_in" in card
