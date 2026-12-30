@@ -1,0 +1,326 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Selectra API-token",
+        "description": "Skriv inn Selectra API-tokenet ditt for å komme i gang.\n\nHar du ikke et token ennå? Registrer deg på {register_url} for å få din gratis API-nøkkel.\n\nTrenger du hjelp? Kontakt {support_email}",
+        "data": {
+          "token": "API-token"
+        }
+      },
+      "reconfigure": {
+        "title": "Hva er endret?",
+        "description": "API-tokenet ditt beholdes. Hver side med spørsmål bruker ett av dine månedlige API-kall, så du blir bare spurt på nytt om det som er endret.",
+        "menu_options": {
+          "change_offer": "Avtalen min (samme bolig: land og adresse beholdes)",
+          "change_feed_in": "Bare solcellepanelene mine (avtalen beholdes)",
+          "start_over": "Alt (start på nytt fra landet)"
+        }
+      },
+      "qualification": {
+        "title": "Strømavtalen din",
+        "description": "Skriv inn opplysningene om strømavtalen din.\n\n{question_labels}",
+        "data": {
+          "country_code": "Land",
+          "postcode": "Postnummer",
+          "provider_id": "Strømleverandør",
+          "offer_id": "Avtale",
+          "option_id": "Pristype",
+          "province_id": "Fylke / Område",
+          "off_peak_hours_id": "Lavlasttimer",
+          "power_id": "Abonnert effekt",
+          "custom_off_peak_hours": "Egne lavlasttimer",
+          "feed_in": "Betaling for solstrøm",
+          "feed_in_year": "Året anlegget ble satt i drift",
+          "feed_in_month": "Måneden anlegget ble satt i drift",
+          "feed_in_kwp": "Toppeffekt (kWp)",
+          "feed_in_plant_type": "Type anlegg",
+          "feed_in_value_type": "Betalingsmodell",
+          "feed_in_mode": "Innmatingsmåte",
+          "feed_in_basis": "Grunnlag for betaling",
+          "feed_in_production": "Årsproduksjon (kWh)",
+          "feed_in_price": "Innmatingspris",
+          "feed_in_tariff_id": "Innmatingstariff",
+          "feed_in_grid_id": "Periode for innmatingstariff",
+          "zipcode": "Postnummer"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Egne lavlasttimer",
+        "description": "Skriv inn lavlastperiodene dine. Periode 1 er obligatorisk, periode 2 og 3 er valgfrie.",
+        "data": {
+          "off_peak_start_1": "Periode 1 — Start",
+          "off_peak_end_1": "Periode 1 — Slutt",
+          "off_peak_start_2": "Periode 2 — Start (valgfritt)",
+          "off_peak_end_2": "Periode 2 — Slutt (valgfritt)",
+          "off_peak_start_3": "Periode 3 — Start (valgfritt)",
+          "off_peak_end_3": "Periode 3 — Slutt (valgfritt)"
+        }
+      },
+      "select_periods": {
+        "title": "Velg aktive perioder",
+        "description": "Kryss av for periodene da apparatene dine skal kjøre. Sensoren «Planlagt drift» er aktiv i disse periodene.",
+        "data": {
+          "selected_periods": "Aktive perioder"
+        }
+      },
+      "strategy": {
+        "title": "Optimaliseringsstrategi",
+        "description": "Velg hvordan den beste tiden å kjøre apparatene dine skal bestemmes.",
+        "data": {
+          "strategy": "Strategi",
+          "run_when_negative": "Kjør også når prisen er negativ"
+        },
+        "data_description": {
+          "run_when_negative": "Planlagt drift er også på i hver time med negativ pris, selv utenfor timene strategien velger."
+        }
+      },
+      "strategy_value": {
+        "title": "Innstilling av strategien",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Verdi"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Forny API-tokenet ditt",
+        "description": "API-tokenet til {title} virker ikke lenger. Skriv inn et nytt: svarene dine beholdes, og alle avtaler som brukte det gamle tokenet, får det nye.\n\nIkke noe token? Få et på {register_url}. Trenger du hjelp? Kontakt {support_email}.",
+        "data": {
+          "token": "API-token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API-nøkkelen er ugyldig eller mangler. Registrer deg på {register_url} for å få din gratis nøkkel, eller kontakt {support_email} for hjelp.",
+      "cannot_connect": "Kan ikke koble til Selectras API. Prøv igjen senere.",
+      "invalid_percent": "Skriv inn en verdi mellom 1 og 100.",
+      "invalid_hours": "Skriv inn en verdi mellom 1 og 24.",
+      "qualification_error": "Det valgte alternativet er ikke tilgjengelig. Prøv et annet valg.",
+      "incomplete_off_peak_range": "Både start- og sluttid må oppgis for hver lavlastperiode.",
+      "rate_limited": "For mange forespørsler til Selectras API. Vent noen minutter og prøv igjen.",
+      "question_error": "{question_error}",
+      "invalid_answer": "Svaret ble ikke godtatt. Kontroller det og prøv igjen."
+    },
+    "abort": {
+      "api_error": "Det oppstod en feil i kommunikasjonen med Selectras API.",
+      "no_questions": "Ingen spørsmål ble mottatt fra API-et.",
+      "rate_limited": "For mange forespørsler til Selectras API. Vent og prøv igjen senere.",
+      "reconfigure_successful": "Innstillingene er oppdatert.",
+      "feed_in_not_available": "Betaling for solstrøm er ennå ikke tilgjengelig for landet eller tokenet ditt, så det er ingenting å endre. Oppsettet ditt er som før.",
+      "reauth_successful": "Det nye API-tokenet ditt er lagret.",
+      "already_configured": "Denne avtalen er allerede lagt til."
+    }
+  },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Velg aktive perioder",
+        "description": "Kryss av for periodene da apparatene dine skal kjøre. Sensoren «Planlagt drift» er aktiv i disse periodene.",
+        "data": {
+          "selected_periods": "Aktive perioder"
+        }
+      },
+      "strategy": {
+        "title": "Optimaliseringsstrategi",
+        "description": "Velg hvordan den beste tiden å kjøre apparatene dine skal bestemmes.",
+        "data": {
+          "strategy": "Strategi",
+          "run_when_negative": "Kjør også når prisen er negativ"
+        },
+        "data_description": {
+          "run_when_negative": "Planlagt drift er også på i hver time med negativ pris, selv utenfor timene strategien velger."
+        }
+      },
+      "strategy_value": {
+        "title": "Innstilling av strategien",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Verdi"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Skriv inn en verdi mellom 1 og 100.",
+      "invalid_hours": "Skriv inn en verdi mellom 1 og 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Avtalen din har én fast pris, så det er ingenting å stille inn: Planlagt drift er alltid på.",
+      "not_loaded": "Integrasjonen har ikke lastet inn dataene sine ennå. Vent et øyeblikk og prøv igjen."
+    }
+  },
+  "selector": {
+    "strategy": {
+      "options": {
+        "cheapest_percent": "Billigste X % av døgnet",
+        "cheapest_consecutive": "Billigste X timer på rad"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Andel av døgnet som skal dekkes av de billigste timene (1–100).",
+        "cheapest_consecutive": "Antall billigste timer på rad som skal velges (1–24)."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "planned_run": {
+        "name": "Planlagt drift"
+      },
+      "negative_price": {
+        "name": "Negativ pris"
+      },
+      "negative_feed_in_price": {
+        "name": "Negativ innmatingspris"
+      },
+      "critical_peak_now": {
+        "name": "Kritisk topp nå"
+      }
+    },
+    "sensor": {
+      "current_price": {
+        "name": "Gjeldende pris"
+      },
+      "provider": {
+        "name": "Leverandør"
+      },
+      "offer": {
+        "name": "Avtale"
+      },
+      "option": {
+        "name": "Pristype"
+      },
+      "feed_in_price": {
+        "name": "Innmatingspris"
+      },
+      "today_lowest_price": {
+        "name": "Laveste pris i dag"
+      },
+      "today_highest_price": {
+        "name": "Høyeste pris i dag"
+      },
+      "today_average_price": {
+        "name": "Gjennomsnittspris i dag"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Laveste pris i morgen"
+      },
+      "tomorrow_highest_price": {
+        "name": "Høyeste pris i morgen"
+      },
+      "tomorrow_average_price": {
+        "name": "Gjennomsnittspris i morgen"
+      },
+      "next_planned_run": {
+        "name": "Neste planlagte drift"
+      },
+      "today_cheapest_hours": {
+        "name": "Billigste timer i dag"
+      },
+      "today_most_expensive_hours": {
+        "name": "Dyreste timer i dag"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Billigste timer i morgen"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Dyreste timer i morgen"
+      },
+      "today_negative_hours": {
+        "name": "Timer med negativ pris i dag"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Timer med negativ pris i morgen"
+      },
+      "peak_day_today": {
+        "name": "Toppdag i dag",
+        "state": {
+          "blue": "Blå",
+          "bonus": "Bonus",
+          "critical": "Kritisk",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-dag",
+          "equilibre": "Équilibre",
+          "event": "Hendelse",
+          "high": "Høy",
+          "low": "Lav",
+          "no_event": "Ingen hendelse",
+          "normal": "Normal",
+          "not_ejp": "Normal dag",
+          "peak": "Topp",
+          "red": "Rød",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Hvit"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Toppdag i morgen",
+        "state": {
+          "blue": "Blå",
+          "bonus": "Bonus",
+          "critical": "Kritisk",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "EJP-dag",
+          "equilibre": "Équilibre",
+          "event": "Hendelse",
+          "high": "Høy",
+          "low": "Lav",
+          "no_event": "Ingen hendelse",
+          "normal": "Normal",
+          "not_ejp": "Normal dag",
+          "peak": "Topp",
+          "red": "Rød",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standard",
+          "white": "Hvit"
+        }
+      },
+      "peak_day_forecast": {
+        "name": "Prognose for toppdager",
+        "state": {
+          "blue": "Blå",
+          "white": "Hvit",
+          "red": "Rød"
+        }
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} trenger nye svar",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Svar på spørsmålene på nytt",
+            "description": "Selectra kan ikke lenger beregne prisen for {title}: {reason}\n\nDeretter åpnes Konfigurer på nytt: du svarer bare på det som er endret."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Åpne Innstillinger → Enheter og tjenester → Selectra, velg ⋮ ved siden av {title} og deretter Konfigurer på nytt."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "API-tokenet ditt virker ikke lenger. Skriv inn et nytt på siden til Selectra-integrasjonen."
+    },
+    "rate_limited": {
+      "message": "For mange forespørsler til Selectras API. Det prøves på nytt automatisk."
+    },
+    "server_error": {
+      "message": "Selectras API er utilgjengelig akkurat nå (feil {status}). Det prøves på nytt automatisk."
+    },
+    "api_error": {
+      "message": "Selectras API kunne ikke svare: {error}"
+    },
+    "processing_error": {
+      "message": "Svaret fra Selectras API kunne ikke leses: {error}"
+    }
+  }
+}

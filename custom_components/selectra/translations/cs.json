@@ -1,0 +1,326 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "API token Selectra",
+        "description": "Začněte zadáním svého API tokenu Selectra.\n\nJeště nemáte token? Zaregistrujte se na {register_url} a získejte bezplatný API klíč.\n\nPotřebujete pomoc? Napište na {support_email}",
+        "data": {
+          "token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Co se změnilo?",
+        "description": "Váš API token zůstává. Každá stránka s otázkami spotřebuje jedno z vašich měsíčních volání API, takže se znovu ptáme jen na to, co se změnilo.",
+        "menu_options": {
+          "change_offer": "Moje nabídka (stejná domácnost: země a adresa zůstávají)",
+          "change_feed_in": "Jen moje solární panely (smlouva zůstává)",
+          "start_over": "Vše (začít znovu od země)"
+        }
+      },
+      "qualification": {
+        "title": "Vaše smlouva na elektřinu",
+        "description": "Zadejte údaje o své smlouvě na elektřinu.\n\n{question_labels}",
+        "data": {
+          "country_code": "Země",
+          "postcode": "PSČ",
+          "provider_id": "Dodavatel elektřiny",
+          "offer_id": "Nabídka",
+          "option_id": "Typ sazby",
+          "province_id": "Kraj / Oblast",
+          "off_peak_hours_id": "Hodiny nízkého tarifu",
+          "power_id": "Rezervovaný příkon",
+          "custom_off_peak_hours": "Vlastní hodiny nízkého tarifu",
+          "feed_in": "Výkup solární elektřiny",
+          "feed_in_year": "Rok uvedení do provozu",
+          "feed_in_month": "Měsíc uvedení do provozu",
+          "feed_in_kwp": "Špičkový výkon (kWp)",
+          "feed_in_plant_type": "Typ instalace",
+          "feed_in_value_type": "Model odměny",
+          "feed_in_mode": "Způsob dodávky do sítě",
+          "feed_in_basis": "Základ odměny",
+          "feed_in_production": "Roční výroba (kWh)",
+          "feed_in_price": "Výkupní cena",
+          "feed_in_tariff_id": "Výkupní tarif",
+          "feed_in_grid_id": "Období výkupního tarifu",
+          "zipcode": "PSČ"
+        }
+      },
+      "custom_off_peak": {
+        "title": "Vlastní hodiny nízkého tarifu",
+        "description": "Zadejte časové úseky nízkého tarifu. Úsek 1 je povinný, úseky 2 a 3 jsou nepovinné.",
+        "data": {
+          "off_peak_start_1": "Úsek 1 — Začátek",
+          "off_peak_end_1": "Úsek 1 — Konec",
+          "off_peak_start_2": "Úsek 2 — Začátek (nepovinné)",
+          "off_peak_end_2": "Úsek 2 — Konec (nepovinné)",
+          "off_peak_start_3": "Úsek 3 — Začátek (nepovinné)",
+          "off_peak_end_3": "Úsek 3 — Konec (nepovinné)"
+        }
+      },
+      "select_periods": {
+        "title": "Vyberte aktivní období",
+        "description": "Zaškrtněte období, ve kterých mají vaše spotřebiče běžet. Senzor „Plánovaný provoz“ bude v těchto obdobích aktivní.",
+        "data": {
+          "selected_periods": "Aktivní období"
+        }
+      },
+      "strategy": {
+        "title": "Strategie optimalizace",
+        "description": "Zvolte, jak se má určit nejlepší doba pro provoz vašich spotřebičů.",
+        "data": {
+          "strategy": "Strategie",
+          "run_when_negative": "Spustit i při záporné ceně"
+        },
+        "data_description": {
+          "run_when_negative": "Plánovaný provoz je zapnutý i v každé hodině se zápornou cenou, a to i mimo hodiny vybrané strategií."
+        }
+      },
+      "strategy_value": {
+        "title": "Nastavení strategie",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Hodnota"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Obnovte svůj API token",
+        "description": "API token pro {title} už nefunguje. Zadejte nový: vaše odpovědi zůstanou beze změny a všechny smlouvy, které používaly starý token, dostanou nový.\n\nNemáte token? Získáte ho na {register_url}. Potřebujete pomoc? Napište na {support_email}.",
+        "data": {
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API klíč chybí nebo je neplatný. Zaregistrujte se na {register_url} a získejte bezplatný klíč, nebo napište na {support_email} o pomoc.",
+      "cannot_connect": "K API Selectra se nelze připojit. Zkuste to prosím později.",
+      "invalid_percent": "Zadejte hodnotu od 1 do 100.",
+      "invalid_hours": "Zadejte hodnotu od 1 do 24.",
+      "qualification_error": "Vybraná možnost není k dispozici. Zkuste jinou volbu.",
+      "incomplete_off_peak_range": "U každého úseku nízkého tarifu je nutné zadat začátek i konec.",
+      "rate_limited": "Příliš mnoho požadavků na API Selectra. Počkejte několik minut a zkuste to znovu.",
+      "question_error": "{question_error}",
+      "invalid_answer": "Odpověď nebyla přijata. Zkontrolujte ji a zkuste to znovu."
+    },
+    "abort": {
+      "api_error": "Při komunikaci s API Selectra došlo k chybě.",
+      "no_questions": "API neposlalo žádné otázky.",
+      "rate_limited": "Příliš mnoho požadavků na API Selectra. Počkejte a zkuste to později.",
+      "reconfigure_successful": "Nastavení bylo aktualizováno.",
+      "feed_in_not_available": "Výkup solární elektřiny zatím není pro vaši zemi nebo váš token k dispozici, takže není co měnit. Vaše nastavení zůstalo beze změny.",
+      "reauth_successful": "Váš nový API token je uložen.",
+      "already_configured": "Tato smlouva už je přidaná."
+    }
+  },
+  "options": {
+    "step": {
+      "select_periods": {
+        "title": "Vyberte aktivní období",
+        "description": "Zaškrtněte období, ve kterých mají vaše spotřebiče běžet. Senzor „Plánovaný provoz“ bude v těchto obdobích aktivní.",
+        "data": {
+          "selected_periods": "Aktivní období"
+        }
+      },
+      "strategy": {
+        "title": "Strategie optimalizace",
+        "description": "Zvolte, jak se má určit nejlepší doba pro provoz vašich spotřebičů.",
+        "data": {
+          "strategy": "Strategie",
+          "run_when_negative": "Spustit i při záporné ceně"
+        },
+        "data_description": {
+          "run_when_negative": "Plánovaný provoz je zapnutý i v každé hodině se zápornou cenou, a to i mimo hodiny vybrané strategií."
+        }
+      },
+      "strategy_value": {
+        "title": "Nastavení strategie",
+        "description": "{value_description}",
+        "data": {
+          "strategy_value": "Hodnota"
+        }
+      }
+    },
+    "error": {
+      "invalid_percent": "Zadejte hodnotu od 1 do 100.",
+      "invalid_hours": "Zadejte hodnotu od 1 do 24."
+    },
+    "abort": {
+      "nothing_to_configure": "Vaše nabídka má jednu pevnou cenu, takže není co nastavovat: Plánovaný provoz je vždy zapnutý.",
+      "not_loaded": "Integrace ještě nenačetla svá data. Chvíli počkejte a zkuste to znovu."
+    }
+  },
+  "selector": {
+    "strategy": {
+      "options": {
+        "cheapest_percent": "Nejlevnějších X % dne",
+        "cheapest_consecutive": "Nejlevnějších X hodin v řadě"
+      }
+    },
+    "strategy_value": {
+      "options": {
+        "cheapest_percent": "Procento dne, které mají pokrýt nejlevnější hodiny (1–100).",
+        "cheapest_consecutive": "Počet nejlevnějších po sobě jdoucích hodin (1–24)."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "planned_run": {
+        "name": "Plánovaný provoz"
+      },
+      "negative_price": {
+        "name": "Záporná cena"
+      },
+      "negative_feed_in_price": {
+        "name": "Záporná výkupní cena"
+      },
+      "critical_peak_now": {
+        "name": "Kritická špička nyní"
+      }
+    },
+    "sensor": {
+      "current_price": {
+        "name": "Aktuální cena"
+      },
+      "provider": {
+        "name": "Dodavatel"
+      },
+      "offer": {
+        "name": "Nabídka"
+      },
+      "option": {
+        "name": "Typ sazby"
+      },
+      "feed_in_price": {
+        "name": "Výkupní cena"
+      },
+      "today_lowest_price": {
+        "name": "Dnešní nejnižší cena"
+      },
+      "today_highest_price": {
+        "name": "Dnešní nejvyšší cena"
+      },
+      "today_average_price": {
+        "name": "Dnešní průměrná cena"
+      },
+      "tomorrow_lowest_price": {
+        "name": "Zítřejší nejnižší cena"
+      },
+      "tomorrow_highest_price": {
+        "name": "Zítřejší nejvyšší cena"
+      },
+      "tomorrow_average_price": {
+        "name": "Zítřejší průměrná cena"
+      },
+      "next_planned_run": {
+        "name": "Příští plánovaný provoz"
+      },
+      "today_cheapest_hours": {
+        "name": "Dnešní nejlevnější hodiny"
+      },
+      "today_most_expensive_hours": {
+        "name": "Dnešní nejdražší hodiny"
+      },
+      "tomorrow_cheapest_hours": {
+        "name": "Zítřejší nejlevnější hodiny"
+      },
+      "tomorrow_most_expensive_hours": {
+        "name": "Zítřejší nejdražší hodiny"
+      },
+      "today_negative_hours": {
+        "name": "Dnešní hodiny se zápornou cenou"
+      },
+      "tomorrow_negative_hours": {
+        "name": "Zítřejší hodiny se zápornou cenou"
+      },
+      "peak_day_today": {
+        "name": "Špičkový den dnes",
+        "state": {
+          "blue": "Modrý",
+          "bonus": "Bonus",
+          "critical": "Kritický",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Den EJP",
+          "equilibre": "Équilibre",
+          "event": "Událost",
+          "high": "Vysoký",
+          "low": "Nízký",
+          "no_event": "Žádná událost",
+          "normal": "Normální",
+          "not_ejp": "Běžný den",
+          "peak": "Špička",
+          "red": "Červený",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standardní",
+          "white": "Bílý"
+        }
+      },
+      "peak_day_tomorrow": {
+        "name": "Špičkový den zítra",
+        "state": {
+          "blue": "Modrý",
+          "bonus": "Bonus",
+          "critical": "Kritický",
+          "eclair": "Éclair",
+          "eco": "Éco",
+          "ejp": "Den EJP",
+          "equilibre": "Équilibre",
+          "event": "Událost",
+          "high": "Vysoký",
+          "low": "Nízký",
+          "no_event": "Žádná událost",
+          "normal": "Normální",
+          "not_ejp": "Běžný den",
+          "peak": "Špička",
+          "red": "Červený",
+          "serenite": "Sérénité",
+          "sobriete": "Sobriété",
+          "standard": "Standardní",
+          "white": "Bílý"
+        }
+      },
+      "peak_day_forecast": {
+        "name": "Předpověď špičkových dnů",
+        "state": {
+          "blue": "Modrý",
+          "white": "Bílý",
+          "red": "Červený"
+        }
+      }
+    }
+  },
+  "issues": {
+    "requalification": {
+      "title": "{title} potřebuje nové odpovědi",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Odpovězte na otázky znovu",
+            "description": "Selectra už nedokáže určit cenu pro {title}: {reason}\n\nPoté se otevře nová konfigurace: odpovíte jen na to, co se změnilo."
+          }
+        },
+        "abort": {
+          "reconfigure_by_hand": "Otevřete Nastavení → Zařízení a služby → Selectra, u položky {title} zvolte ⋮ a poté Znovu nastavit."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Váš API token už nefunguje. Zadejte nový na stránce integrace Selectra."
+    },
+    "rate_limited": {
+      "message": "Příliš mnoho požadavků na API Selectra. Další pokus proběhne automaticky."
+    },
+    "server_error": {
+      "message": "API Selectra je momentálně nedostupné (chyba {status}). Další pokus proběhne automaticky."
+    },
+    "api_error": {
+      "message": "API Selectra nemohlo odpovědět: {error}"
+    },
+    "processing_error": {
+      "message": "Odpověď API Selectra se nepodařilo přečíst: {error}"
+    }
+  }
+}

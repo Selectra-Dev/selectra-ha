@@ -20,7 +20,6 @@ from homeassistant.util import dt as dt_util
 from .const import (
     DOMAIN,
     FEED_IN_PRICE_KEY,
-    MODE_DYNAMIC,
     MODE_FLAT,
     extract_feed_in_fields,
     ha_language,
@@ -67,7 +66,7 @@ async def async_setup_entry(
         entities.append(SelectraNextRunSensor(coordinator, entry))
 
     # Only a dynamic price can fall below zero.
-    if coordinator.mode == MODE_DYNAMIC:
+    if coordinator.follows_market:
         entities.extend(
             SelectraNegativeHoursSensor(coordinator, entry, day) for day in DAYS
         )
